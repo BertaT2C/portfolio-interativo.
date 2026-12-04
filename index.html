@@ -322,11 +322,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 #open-pdv .video-play svg{width:44px;height:44px;padding:10px}
 @media(min-width:761px){#open-pdv{min-height:330px}#open-pdv .pdv-maquette{max-width:440px}}
 @media(max-width:760px){
- .featured-pair{gap:10px}
- .featured-pair .feature-copy{padding:13px}
- .featured-pair .feature-copy h3{font-size:clamp(17px,4.5vw,24px);overflow-wrap:anywhere}
- .featured-pair .feature-copy p{font-size:14px;line-height:1.5}
- .featured-pair .feature-tag{font-size:9px;letter-spacing:.04em}
  #open-import,#open-pdv{min-height:168px;padding:12px 8px;gap:8px}
  #open-import{grid-template-columns:minmax(0,1fr);justify-items:center}
  #open-import .audit-cover-kicker,#open-import .audit-cover-copy,#open-import .import-cover-stage>span{display:none}
@@ -451,6 +446,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
  #destaques #open-audit .audit-cover-copy{padding:0}
 }
 @media(max-width:760px){
+ #destaques .featured-pair{
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto;
+  grid-row:auto;
+  row-gap:inherit
+ }
+ #destaques .featured-pair > .feature-card{grid-row:auto;grid-template-rows:repeat(3,auto)}
  #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv){padding-right:12px;padding-bottom:66px}
  #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv) .video-play{
   right:12px;top:auto;bottom:10px;transform:none;gap:4px;width:62px;font-size:11px
