@@ -161,7 +161,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .impact-section .impact-intro{font-size:16px;color:var(--muted)}
 .impact-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .impact-project-grid>.executive-panel{margin:0}
-.impact-project-grid>.oracle-project{grid-column:1/-1}
+.impact-project-grid>.oracle-project,.impact-project-grid>.audit-impact{grid-column:1/-1}
 .impact-project-grid .impact-project-card,.impact-project-grid .executive-panel{min-width:0;padding:26px}
 .impact-project-grid h3{font-size:clamp(25px,3vw,34px)}
 .impact-project-grid .impact-lead,.impact-project-grid .impact-project-lead,.fiscal-context{font-size:15px;line-height:1.65}
@@ -596,6 +596,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <div class="oracle-stage-detail" role="region" aria-labelledby="oracle-stage-title"><strong id="oracle-stage-title">Implantação dos módulos</strong><p id="oracle-stage-body">Atuei com a equipe na implantação dos módulos de Compras, Logística, Fiscal, Financeiro, Contas a Receber, Contas a Pagar e Contabilidade.</p></div>
   <div class="oracle-integration"><span>SISTEMAS CONECTADOS</span><p>Oracle R12, Protheus, Synchro Fiscal e Softway Comex no fluxo de importação. O ERP também se conectava ao Kanban da Produção.</p></div>
 </article>
+    <article class="impact-project-card audit-impact" id="resultado-auditoria-continua" aria-labelledby="audit-impact-title">
+      <div class="impact-card-kicker"><span>AUTOMAÇÃO DE PROCESSOS</span><span>COMPRAS · CONTAS A PAGAR</span></div>
+      <h3 id="audit-impact-title">Auditoria Contínua em Compras e Contas a Pagar</h3>
+      <p class="impact-project-lead">O processamento dos arquivos de auditoria, antes manual, passou a ser automatizado.</p>
+      <div class="channel-impact"><strong>70%</strong><div><b>do processo automatizado</b><small>Os 30% restantes envolvem conferência humana e tratamento de exceções.</small></div></div>
+      <div class="impact-contribution"><span>GANHO QUALITATIVO</span><p>A equipe deixou de executar o processamento de rotina e passou a focar na conferência. O responsável baixa o arquivo do OneDrive, verifica as informações e, se identificar alguma inconsistência, solicita o reprocessamento à TI.</p></div>
+    </article>
   </div>
 </section>
 <section id="projetos" aria-labelledby="featured-title">
