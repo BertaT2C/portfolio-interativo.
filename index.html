@@ -212,7 +212,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .portfolio-nav .brand{white-space:nowrap}
 .portfolio-nav .navlinks{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px}
 .portfolio-nav .portfolio-menu{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.portfolio-nav .portfolio-menu a{display:inline-flex;align-items:center;min-height:40px;padding:8px 11px;border:0;background:transparent;color:var(--ink);font-size:13px;line-height:1.2;text-decoration:none;white-space:nowrap}
+.portfolio-nav .portfolio-menu a{display:inline-flex;align-items:center;min-height:52px;padding:10px 12px;border:0;background:transparent;color:var(--ink);font-size:1.125rem;line-height:1.2;text-decoration:none;white-space:nowrap}
 .portfolio-nav .portfolio-menu a:hover{text-decoration:underline;text-underline-offset:4px}
 #projetos .section-top{padding:44px 0 22px}
 #projects-title{font:500 clamp(38px,5vw,54px)/1.1 Georgia,serif;letter-spacing:-.035em}
@@ -224,7 +224,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .gmo-phases button span{font-size:12px}
 .oracle-stage-detail{min-height:126px}
 @media(max-width:1050px){.portfolio-nav{flex-wrap:wrap}.portfolio-nav .navlinks{justify-content:flex-start}}
-@media(max-width:550px){.portfolio-nav .navlinks,.portfolio-nav .portfolio-menu{width:100%}.portfolio-nav .portfolio-menu a{padding:8px!important;font-size:12px!important}.gmo-phases button{padding:12px}.gmo-phases strong{font-size:16px}.oracle-stage-detail{min-height:172px}}
+@media(max-width:550px){.portfolio-nav .navlinks,.portfolio-nav .portfolio-menu{width:100%}.gmo-phases button{padding:12px}.gmo-phases strong{font-size:16px}.oracle-stage-detail{min-height:172px}}
 </style><style id="whatsapp-project-media">
 #telas-whatsapp .video-play{color:#f5f7ed}
 #telas-whatsapp .video-play svg,.whatsapp-next svg{color:#173e35}
@@ -243,13 +243,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .portfolio-nav .mobile-menu-toggle{display:none}
 @media(max-width:760px){
  .portfolio-nav:has(.mobile-menu-toggle:not([hidden])){position:relative;min-height:64px;padding:9px 20px;flex-wrap:nowrap}
- .portfolio-nav .mobile-menu-toggle:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--theme-surface);color:var(--ink);font-weight:700}
+ .portfolio-nav .mobile-menu-toggle:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 15px;border:1px solid var(--line);border-radius:8px;background:var(--theme-surface);color:var(--ink);font-size:1.125rem;font-weight:700}
  .portfolio-nav .mobile-menu-toggle:not([hidden]) + .navlinks{display:none}
  .portfolio-nav .mobile-menu-toggle[aria-expanded="true"]:not([hidden]) + .navlinks{
-  display:flex;position:absolute;z-index:20;right:20px;top:calc(100% + 4px);width:min(290px,calc(100% - 40px));max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--theme-surface);box-shadow:0 12px 28px #0a222333
+  display:flex;position:absolute;z-index:20;right:20px;top:calc(100% + 4px);width:min(290px,calc(100% - 40px));max-height:calc(100dvh - 132px);overflow-y:auto;overscroll-behavior:contain;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--theme-surface);box-shadow:0 12px 28px #0a222333
  }
  .portfolio-nav .mobile-menu-toggle:not([hidden]) + .navlinks .portfolio-menu{width:100%;flex-direction:column;align-items:stretch}
- .portfolio-nav .mobile-menu-toggle:not([hidden]) + .navlinks .portfolio-menu a{min-height:44px;font-size:14px!important;padding:9px 12px!important}
+ .portfolio-nav .mobile-menu-toggle:not([hidden]) + .navlinks .portfolio-menu a{min-height:52px;padding:10px 12px}
 }
 </style><style id="erp-process-illustration">
 
@@ -366,7 +366,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 @media(prefers-reduced-motion:reduce){.project-cover-stage,.project-cover-track::after{animation:none}.project-cover-track::after{display:none}}
 </style><style id="portfolio-contact-layout">
 .portfolio-identity{display:grid;justify-items:end;gap:5px;flex:none}
-.portfolio-identity #theme-toggle{font-size:13px;font-weight:650}
+.portfolio-identity #theme-toggle{font-size:1rem;font-weight:650;min-height:46px;padding:8px 14px}
 .contact-section{
  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;
  gap:0;padding:0;overflow:hidden
@@ -462,6 +462,8 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 }
 </style><style id="portfolio-skill-gallery">
 .hero-copy .hero-cta{margin-top:18px}
+.hero-copy .hero-cta a{min-height:54px;padding:12px 20px;font-size:1rem;justify-content:center;text-align:center}
+@media(max-width:520px){.hero-copy .hero-cta a{padding-inline:12px}}
 .career-numbers strong{font-variant-numeric:tabular-nums}
 .skill-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .skill-gallery-heading .editorial-title{margin:0}
