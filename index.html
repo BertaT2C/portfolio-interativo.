@@ -527,11 +527,11 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .orbit-toggle-label>span{text-decoration:underline;text-underline-offset:4px}
 .orbit-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
 .orbit-gift{display:block;position:relative;width:66px;height:48px;pointer-events:none}
-.hero-orbit.is-stowed .orbit-gift{animation:orbit-gift-wiggle 2.6s ease-in-out infinite}
+.hero-orbit.is-stowed .orbit-gift{animation:orbit-gift-wiggle 1.9s ease-in-out infinite;transform-origin:50% 85%}
 @keyframes orbit-gift-wiggle{
-  0%,30%,100%{transform:none}
-  7%,21%{transform:translateX(-3px) rotate(-7deg)}
-  14%{transform:translateX(3px) rotate(7deg)}
+  0%,55%,100%{transform:none}
+  8%,24%,40%{transform:translateX(-5px) rotate(-14deg)}
+  16%,32%,48%{transform:translateX(5px) rotate(14deg)}
 }
 .orbit-gift-box,.orbit-gift-lid{position:absolute;left:50%;box-shadow:0 5px 10px #102a2266}
 .orbit-gift-box{
