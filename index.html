@@ -493,9 +493,9 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .portfolio-nav .portfolio-menu a[aria-current="location"]{background:var(--paper)}
 @media(max-width:760px){.portfolio-nav .portfolio-menu{border:0;border-radius:0;padding:0}.portfolio-nav .portfolio-menu a{border-radius:8px}}
 .hero-orbit{position:relative;width:min(100%,490px);margin-inline:auto;isolation:isolate;text-align:center}
-.orbit-stage{position:relative;aspect-ratio:1.16}
+.orbit-stage{position:relative;aspect-ratio:1.04}
 .orbit-stage .hero-photo{
-  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:59%;max-width:none;margin:0;
+  position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:78%;max-width:405px;margin:0;
 }
 .orbit-stage .hero-photo img{box-shadow:0 14px 34px #071f1944;border:1px solid #acbc9f}
 .orbit-ring{
@@ -507,7 +507,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .orbit-skills li{position:absolute;left:var(--initial-x);top:var(--initial-y);transform:translate(-50%,-50%);z-index:2}
 .hero-orbit.is-enhanced .orbit-skills li{left:0;top:0}
 .orbit-skills a{
-  display:grid;place-items:center;width:clamp(48px,8vw,72px);aspect-ratio:1;border-radius:50%;
+  display:grid;place-items:center;width:clamp(42px,6.4vw,58px);aspect-ratio:1;border-radius:50%;
   border:1px solid #b9d3bc;pointer-events:auto;text-decoration:none;
   background:radial-gradient(circle at 32% 24%,#f8f6de,#cfdfc3 58%,#638c77);
   box-shadow:inset -5px -5px 12px #28534544,0 8px 14px #0a271e70;
@@ -538,7 +538,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .orbit-gift-lid::before,.orbit-gift-lid::after{content:"";position:absolute;bottom:100%;width:12px;height:7px;border:2px solid #a9ba90;border-radius:70% 70% 0 70%}
 .orbit-gift-lid::before{right:50%;transform:rotate(23deg)}
 .orbit-gift-lid::after{left:50%;transform:scaleX(-1) rotate(23deg)}
-@media(max-width:760px){.hero-orbit{width:min(100%,350px)}.orbit-stage .hero-photo{width:56%}}
+@media(max-width:760px){.hero-orbit{width:min(100%,350px)}.orbit-stage .hero-photo{width:68%}}
 @media(prefers-reduced-motion:reduce){.orbit-gift-lid{transition:none}}
 </style></head><body><header><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#inicio" aria-current="location">Sobre</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo soluções.</em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entenda o negócio, estruture a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
@@ -546,14 +546,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     <div class="orbit-ring" aria-hidden="true"></div>
     <figure class="hero-photo"><img src="assets/berta-batista-retrato.jpg" alt="Berta Batista" width="345" height="345"></figure>
     <ul class="orbit-skills" id="orbit-skills" aria-label="Habilidades em destaque">
-      <li style="--initial-x:87.76%;--initial-y:34.81%"><a href="#habilidades">BPMN</a></li>
-      <li style="--initial-x:87.99%;--initial-y:64.66%"><a href="#habilidades">Jira</a></li>
-      <li style="--initial-x:65.97%;--initial-y:85.92%"><a href="#habilidades">ChatGPT</a></li>
-      <li style="--initial-x:34.59%;--initial-y:86.14%"><a href="#habilidades">Gemini</a></li>
-      <li style="--initial-x:12.24%;--initial-y:65.19%"><a href="#habilidades">Cloud</a></li>
-      <li style="--initial-x:12.01%;--initial-y:35.34%"><a href="#habilidades">Power BI</a></li>
-      <li style="--initial-x:34.03%;--initial-y:14.08%"><a href="#habilidades">API</a></li>
-      <li style="--initial-x:65.41%;--initial-y:13.86%"><a href="#habilidades">RPA</a></li>
+      <li style="--initial-x:89.61%;--initial-y:33.26%"><a href="#habilidades">BPMN</a></li>
+      <li style="--initial-x:87.79%;--initial-y:70.52%"><a href="#habilidades">Jira</a></li>
+      <li style="--initial-x:57.51%;--initial-y:92.34%"><a href="#habilidades">ChatGPT</a></li>
+      <li style="--initial-x:21.58%;--initial-y:82.27%"><a href="#habilidades">Gemini</a></li>
+      <li style="--initial-x:7.05%;--initial-y:47.90%"><a href="#habilidades">Power BI</a></li>
+      <li style="--initial-x:24.86%;--initial-y:15.11%"><a href="#habilidades">API</a></li>
+      <li style="--initial-x:61.60%;--initial-y:8.59%"><a href="#habilidades">RPA</a></li>
     </ul>
   </div>
   <button type="button" class="orbit-toggle" id="orbit-toggle" aria-expanded="true" aria-controls="orbit-skills" hidden>
@@ -619,7 +618,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
       <ul class="skill-card-list">
         <li class="skill-card" style="--card-delay:55ms"><strong>SQL</strong><span>Consultas e validação de dados</span></li>
         <li class="skill-card" style="--card-delay:102ms"><strong>Power BI</strong></li>
-        <li class="skill-card" style="--card-delay:149ms"><strong>Cloud</strong></li>
         <li class="skill-card" style="--card-delay:196ms"><strong>ChatGPT</strong><span>IA generativa</span></li>
         <li class="skill-card" style="--card-delay:243ms"><strong>Lovable</strong></li>
         <li class="skill-card" style="--card-delay:290ms"><strong>GitHub</strong></li>
@@ -1308,7 +1306,7 @@ accessForm.addEventListener('submit',event=>{
  function measure() {
   const bounds = stage.getBoundingClientRect();
   const gift = box.getBoundingClientRect();
-  const ballRadius = satellites[0].firstElementChild.offsetWidth / 2 || Math.min(36, Math.max(24, innerWidth * .04));
+  const ballRadius = satellites[0].firstElementChild.offsetWidth / 2 || Math.min(29, Math.max(21, innerWidth * .032));
   geometry = {
    centerX: bounds.width / 2,
    centerY: bounds.height / 2,
