@@ -1087,7 +1087,7 @@ cycleStages('[data-gmo-phase]',document.querySelector('.gmo-phases'),6500);
    let start;
    function count(time) {
     start ??= time;
-    const progress = reduceMotion.matches ? 1 : Math.min((time - start) / 1250, 1);
+    const progress = reduceMotion.matches ? 1 : Math.min((time - start) / 1750, 1);
     for (const metric of metrics) {
      const target = Number(metric.dataset.count);
      metric.textContent = progress === 1 ? target + '+' : Math.max(1, Math.floor(target * progress));
