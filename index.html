@@ -556,7 +556,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   box-shadow:0 4px 7px #112c2644
 }
 .sx-option:has(button[aria-pressed="true"]) .sx-orb{outline:2px solid #d7aa4f;outline-offset:1px}
-.sx-reset-option button{text-decoration:underline;text-underline-offset:4px}
 .sx-motion{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .sx-option[hidden],.sx-motion[hidden]{display:none}
 .sx-btn{min-height:44px;padding:8px 14px;border:1px solid var(--line,#d9dfd4);border-radius:9px;background:var(--theme-surface,#f8f8f2);color:var(--ink,#173e35);font:700 .875rem Inter,Arial,sans-serif;cursor:pointer}
@@ -566,7 +565,12 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-speed{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.875rem;color:var(--ink,#173e35)}
 .sx-speed input{width:min(35vw,9rem);accent-color:#397150}
 .sx-speed output{min-width:2.4em;font-weight:700;font-variant-numeric:tabular-nums}
-.sx-stage{position:relative;height:clamp(480px,68vh,580px);overflow:hidden;border:1px solid var(--line,#d9dfd4);border-radius:19px;background:var(--theme-surface,#f8f8f2);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.sx-panel{position:relative;padding:0 8px 8px;border:1px solid var(--line,#d9dfd4);border-radius:19px;background:var(--theme-surface,#f8f8f2)}
+.sx-panel[hidden]{display:none}
+.sx-panel-actions{position:sticky;top:8px;z-index:5;display:flex;justify-content:center;padding:8px;pointer-events:none}
+.sx-btn.sx-interact{pointer-events:auto;min-height:52px;width:min(100%,24rem);padding:10px 16px;background:#1d6248;color:#fff;border-color:#184a38;font-size:1rem;box-shadow:0 4px 12px #103b3440}
+.sx-btn.sx-interact:hover,.sx-btn.sx-interact[aria-pressed="true"]{background:#164936;color:#fff}
+.sx-stage{position:relative;height:clamp(480px,68vh,580px);overflow:hidden;border-radius:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .sx-stage.is-grid{height:clamp(600px,82vh,680px)}
 .sx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sx-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:94%;margin:0;padding:7px 14px;border-radius:14px;background:#173e35e6;color:#fff;font-size:.8rem;font-weight:600;text-align:center;pointer-events:none}
@@ -624,11 +628,11 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <h2 id="skills-title" class="editorial-title">Habilidades</h2>
 
   <div class="sx-toolbar" hidden>
-    <p class="sx-intro">Interaja com o painel e escolha como explorar minhas habilidades.</p>
+    <p class="sx-intro">Escolha Arrastar ou Física para mover as bolinhas.</p>
     <div class="sx-modes" role="group" aria-label="Modo de visualização">
       <div class="sx-option">
         <span class="sx-orb" aria-hidden="true"></span>
-        <button type="button" class="sx-btn" data-mode="grid" aria-pressed="true" aria-describedby="sx-grid-desc">Grade arrastável</button>
+        <button type="button" class="sx-btn" data-mode="grid" aria-pressed="false" aria-describedby="sx-grid-desc">Arrastar</button>
         <p id="sx-grid-desc">Arraste as esferas e reorganize as habilidades do seu jeito.</p>
       </div>
       <div class="sx-option">
@@ -636,11 +640,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
         <button type="button" class="sx-btn" data-mode="physics" aria-pressed="false" aria-describedby="sx-physics-desc">Física</button>
         <p id="sx-physics-desc">Solte as esferas e veja como elas se movimentam e colidem.</p>
       </div>
-    </div>
-    <div class="sx-option sx-reset-option" hidden>
-      <span class="sx-orb" aria-hidden="true"></span>
-      <button type="button" class="sx-btn" id="sx-reset" aria-describedby="sx-reset-desc">Resetar grade</button>
-      <p id="sx-reset-desc">Volte tudo para o lugar com um clique.</p>
     </div>
     <div class="sx-motion">
       <label class="sx-speed">Velocidade
@@ -651,9 +650,14 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     </div>
   </div>
 
-    <div class="sx-stage" id="sx-stage" hidden>
-    <canvas class="sx-canvas" id="sx-canvas" aria-label="Esferas interativas de habilidades. A lista completa está disponível para leitores de tela."></canvas>
-    <p class="sx-hint" id="sx-hint" aria-live="polite"></p>
+    <div class="sx-panel" hidden>
+    <div class="sx-panel-actions">
+      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false">Iniciar interação</button>
+    </div>
+    <div class="sx-stage" id="sx-stage">
+      <canvas class="sx-canvas" id="sx-canvas" aria-label="Esferas interativas de habilidades. A lista completa também está disponível abaixo do painel."></canvas>
+      <p class="sx-hint" id="sx-hint" aria-live="polite"></p>
+    </div>
   </div>
 
   <details class="sx-list"><summary>Ver habilidades em lista</summary><ul id="sx-sr"></ul></details>
@@ -1471,7 +1475,8 @@ accessForm.addEventListener('submit',event=>{
   const section = stage.closest('section');
   const modeButtons = [...section.querySelectorAll('.sx-modes [data-mode]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const st = { mode: 'grid', playing: !reduce, speed: 0.5, resetN: 0 };
+  const interaction = $('sx-interact');
+  const st = { mode: 'grid', active: false, playing: !reduce, speed: 0.5, resetN: 0 };
 
   let W = 0, H = 0;
   let hovered = null, dragged = null, start = { x: 0, y: 0 }, moved = false;
@@ -1503,20 +1508,38 @@ accessForm.addEventListener('submit',event=>{
     dialog.showModal();
   }
   function syncUI() {
-    modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === st.mode)));
+    modeButtons.forEach(b => b.setAttribute('aria-pressed', String(st.active && b.dataset.mode === st.mode)));
     stage.classList.toggle('is-grid', st.mode === 'grid');
-    $('sx-speed').closest('.sx-motion').hidden = st.mode === 'grid';
-    stage.style.touchAction = 'none';
-    $('sx-reset').closest('.sx-reset-option').hidden = st.mode !== 'grid';
+    $('sx-speed').closest('.sx-motion').hidden = !st.active || st.mode === 'grid';
+    canvas.style.touchAction = st.active ? 'none' : 'pan-y pinch-zoom';
+    interaction.setAttribute('aria-pressed', String(st.active));
+    interaction.textContent = st.active ? 'Parar interação e voltar a rolar' : 'Iniciar interação';
     $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
     $('sx-play').setAttribute('aria-pressed', String(!st.playing));
-    hint.textContent = st.mode === 'grid'
-      ? 'Arraste para reorganizar ou toque em uma esfera para ver os detalhes.'
-      : 'Arraste e solte uma esfera para lançá-la ou toque para ver os detalhes.';
+    hint.textContent = !st.active
+      ? 'Deslize para rolar a página ou toque em uma esfera para ler os detalhes.'
+      : st.mode === 'grid'
+        ? 'Arraste para reorganizar ou toque em uma esfera para ver os detalhes.'
+        : 'Arraste e solte uma esfera para lançá-la ou toque para ver os detalhes.';
   }
-  modeButtons.forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.mode; syncUI(); resize(); }));
+
+  function selectInteraction(mode) {
+    st.active = Boolean(mode);
+    st.mode = mode || 'grid';
+    if (!st.active) {
+      st.resetN++;
+      if (dragged) dragged.drag = false;
+      dragged = null;
+      hovered = null;
+      pointer = null;
+    }
+    syncUI();
+    resize();
+  }
+
+  modeButtons.forEach(b => b.addEventListener('click', () => selectInteraction(b.dataset.mode)));
+  interaction.addEventListener('click', () => selectInteraction(st.active ? null : 'grid'));
   $('sx-play').addEventListener('click', () => { st.playing = !st.playing; syncUI(); });
-  $('sx-reset').addEventListener('click', () => { st.resetN++; });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
@@ -1537,11 +1560,17 @@ accessForm.addEventListener('submit',event=>{
 
   canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
-    pointer = e.pointerId;
-    const p = pos(e); moved = false; start = p;
-    canvas.setPointerCapture(e.pointerId);
+    const p = pos(e);
     const h = hit(p);
-    if (h) { dragged = h; h.drag = true; }
+    if (!h) return;
+    pointer = e.pointerId;
+    moved = false;
+    start = p;
+    dragged = h;
+    if (st.active) {
+      canvas.setPointerCapture(e.pointerId);
+      h.drag = true;
+    }
   });
 
   canvas.addEventListener('pointermove', (e) => {
@@ -1553,7 +1582,7 @@ accessForm.addEventListener('submit',event=>{
       return;
     }
     if (Math.abs(p.x - start.x) > 3 || Math.abs(p.y - start.y) > 3) moved = true;
-    if (!moved) return;
+    if (!st.active || !moved) return;
     const r = dragged.r, x = Math.min(W - r, Math.max(r, p.x)), y = Math.min(H - 72 - r, Math.max(r, p.y));
     dragged.vx = (x - dragged.x) * 0.4; dragged.vy = (y - dragged.y) * 0.4;
     dragged.x = x; dragged.y = y;
@@ -1575,7 +1604,10 @@ accessForm.addEventListener('submit',event=>{
       if (dragged) { dragged.drag = false; dragged = null; }
     });
   }
-  canvas.addEventListener('pointerleave', () => { hovered = null; });
+  canvas.addEventListener('pointerleave', () => {
+    hovered = null;
+    if (!st.active) { pointer = null; dragged = null; }
+  });
 
   // ---------- desenho ----------
   function label(text, x, y, r) {
@@ -1726,7 +1758,7 @@ accessForm.addEventListener('submit',event=>{
 
   if (!ctx) return;
   section.querySelector('.sx-toolbar').hidden = false;
-  stage.hidden = false;
+  stage.closest('.sx-panel').hidden = false;
   syncUI();
   resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
