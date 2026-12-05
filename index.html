@@ -603,6 +603,17 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .projection-control[aria-pressed="true"]{background:#244e40;color:#fff;border-color:#537865}
 .projection-controls{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;font-size:.875rem}
 .projection-controls[hidden],.skills-projector[hidden]{display:none}
+#projection-hint{margin:0;flex-basis:100%;color:var(--muted)}
+.projection-speed{display:flex;align-items:center;gap:8px;min-height:44px}
+.projection-speed input{width:min(35vw,10rem);accent-color:#397150}
+.is-projecting{touch-action:pan-y;cursor:grab}
+.is-projecting.is-dragging,.is-projecting.is-dragging button{cursor:grabbing;user-select:none}
+.skill-dialog .skill-dialog-role{margin:0 0 5px;font-size:.85rem;color:var(--muted);font-weight:750}
+.skill-dialog h4{margin:12px 0 6px;font-size:1rem}
+.skill-dialog ul{margin:0 0 16px;padding-inline-start:20px;line-height:1.5}
+.skill-dialog li+li{margin-top:6px}
+.skill-dialog .skill-dialog-impact{border-left:3px solid #77a57e;padding:9px 12px;background:var(--paper);border-radius:5px}
+.skill-dialog-impact strong{display:block;margin-bottom:2px}
 .skills-scene.is-projecting{
   position:relative;isolation:isolate;height:clamp(560px,calc(1050px - 42vw),740px);overflow:hidden;
   border:1px solid #d3e4d5;border-radius:19px;
@@ -704,11 +715,21 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </ul>
   </div>
   <div class="projection-controls" id="projection-controls" hidden>
+    <p id="projection-hint">Arraste na horizontal para girar ou toque em uma esfera para ver os detalhes.</p>
+    <label class="projection-speed"><span>Velocidade</span><input type="range" id="projection-speed" min="0" max="1.5" step="0.05" value="0.35"></label>
     <button type="button" class="projection-control" id="projection-motion" aria-pressed="false">Pausar rotação</button>
   </div>
   <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="skill-dialog-title" aria-describedby="skill-dialog-body">
+    <p id="skill-dialog-role" class="skill-dialog-role" hidden></p>
     <h3 id="skill-dialog-title"></h3>
-    <p id="skill-dialog-body"></p>
+    <div id="skill-dialog-body">
+      <p id="skill-dialog-description"></p>
+      <div id="skill-dialog-profile" hidden>
+        <h4>O que foi feito</h4>
+        <ul id="skill-dialog-actions"></ul>
+        <p class="skill-dialog-impact"><strong>Impacto</strong> <span id="skill-dialog-impact"></span></p>
+      </div>
+    </div>
     <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
   </dialog>
 </section>
@@ -1132,12 +1153,94 @@ cycleStages('[data-gmo-phase]',document.querySelector('.gmo-phases'),6500);
  const skills = document.querySelector('.skill-wall');
  const dialog = document.getElementById('skill-dialog');
  const title = document.getElementById('skill-dialog-title');
- const body = document.getElementById('skill-dialog-body');
+ const description = document.getElementById('skill-dialog-description');
+ const role = document.getElementById('skill-dialog-role');
+ const profile = document.getElementById('skill-dialog-profile');
+ const actions = document.getElementById('skill-dialog-actions');
+ const impact = document.getElementById('skill-dialog-impact');
+ const skillProfiles = new Map(Object.entries({
+  "BPMN": [
+    "Processos",
+    "Analista de Processos / Transformação Digital",
+    [
+      "Mapeamento de processos AS-IS e desenho de fluxos futuros TO-BE em notação BPMN 2.0.",
+      "Identificação de gargalos operacionais, retrabalho e pontos de aprovação manual.",
+      "Alinhamento de regras e exceções com áreas de negócio e tecnologia."
+    ],
+    "Mais de 40 processos modelados com clareza de papéis e padronização operacional."
+  ],
+  "Requisitos e BDD": [
+    "Produto",
+    "Business Analyst / Product Discovery",
+    [
+      "Levantamento e refinamento de requisitos funcionais e não funcionais com stakeholders.",
+      "Escrita de critérios de aceite e cenários BDD no formato Dado que / Quando / Então.",
+      "Tradução de necessidades de negócio em histórias prontas para o time de desenvolvimento."
+    ],
+    "Redução de ambiguidade na entrega e menos ajustes tardios durante a homologação."
+  ],
+  "Testes e homologação": [
+    "Qualidade",
+    "QA de Negócio / UAT",
+    [
+      "Elaboração de planos e roteiros de teste baseados em regras de negócio reais.",
+      "Execução de testes de homologação (UAT) e validação de fluxos ponta a ponta.",
+      "Registro e acompanhamento de evidências, priorização e acompanhamento de correções antes do go-live."
+    ],
+    "Maior segurança na entrada em produção e redução de falhas críticas."
+  ],
+  "SQL": [
+    "Dados",
+    "Análise de Dados e Validação",
+    [
+      "Criação de consultas SQL para cruzar bases, auditar dados e investigar inconsistências.",
+      "Extração de indicadores para apoiar o diagnóstico de processos e sistemas.",
+      "Validação de cargas e da integridade das informações entre sistemas."
+    ],
+    "Decisões apoiadas por dados e diagnóstico rápido de divergências."
+  ],
+  "Jira": [
+    "Gestão",
+    "Organização de Backlog e Documentação",
+    [
+      "Gestão de épicos, histórias, bugs e status de fluxo no Jira.",
+      "Centralização da documentação funcional, atas, regras e guias no Confluence.",
+      "Rastreabilidade entre decisões de negócio e entregas técnicas."
+    ],
+    "Visibilidade do andamento e documentação acessível para o time."
+  ],
+  "ERP Oracle": [
+    "Sistemas",
+    "Integração de Negócio, ERP e Rotinas Fiscais",
+    [
+      "Apoio em fluxos integrados envolvendo ERP, rotinas fiscais e operações.",
+      "Validação de regras, parâmetros e impactos operacionais em mudanças de sistema.",
+      "Interface entre áreas fiscais e operacionais e equipes técnicas."
+    ],
+    "Continuidade operacional e aderência às regras do negócio durante mudanças."
+  ]
+}));
+ skillProfiles.set('Confluence', skillProfiles.get('Jira'));
  skills.addEventListener('click', event => {
   const skill = event.target.closest('[data-skill-description]');
   if (!skill || dialog.open) return;
-  title.textContent = skill.textContent.trim();
-  body.textContent = skill.dataset.skillDescription;
+  const name = skill.textContent.trim();
+  const details = skillProfiles.get(name);
+  title.textContent = name;
+  role.hidden = profile.hidden = !details;
+  description.hidden = Boolean(details);
+  if (details) {
+   const [category, work, tasks, result] = details;
+   role.textContent = category + ' · ' + work;
+   actions.replaceChildren(...tasks.map(task => {
+    const item = document.createElement('li');
+    item.textContent = task;
+    return item;
+   }));
+   impact.textContent = result;
+  } else {
+   description.textContent = skill.dataset.skillDescription;
+  }
   dialog.showModal();
  });
 
@@ -1502,6 +1605,9 @@ accessForm.addEventListener('submit',event=>{
  const items = [...scene.querySelector('.skill-wall').children];
  const controls = document.getElementById('projection-controls');
  const pause = document.getElementById('projection-motion');
+ const speedControl = document.getElementById('projection-speed');
+ const hint = document.getElementById('projection-hint');
+ scene.setAttribute('aria-describedby', hint.id);
  const detail = document.getElementById('skill-dialog');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const label = view.querySelector('.projection-trigger-label');
@@ -1512,6 +1618,10 @@ accessForm.addEventListener('submit',event=>{
  let frame = 0;
  let lastTime = 0;
  let phase = 0;
+ let speed = Number(speedControl.value);
+ let drag = null;
+ let suppressClick = false;
+ let velocity = 0;
  let route = [];
  let routeLength = 0;
  let radiusY = 0;
@@ -1572,18 +1682,30 @@ accessForm.addEventListener('submit',event=>{
   draw();
  }
 
+ function mayRotate() {
+  return projected && visible && !paused && !hovering && !drag && !motion.matches &&
+    !detail.open && !scene.contains(document.activeElement) && (speed > 0 || Math.abs(velocity) > .000005);
+ }
+
  function schedule() {
-  if (!frame && projected && visible && !paused && !hovering && !motion.matches &&
-      !detail.open && !scene.contains(document.activeElement)) frame = requestAnimationFrame(tick);
+  if (!frame && mayRotate()) frame = requestAnimationFrame(tick);
+ }
+
+ function advance(delta) {
+  phase = ((phase + delta) % 1 + 1) % 1;
+  draw();
  }
 
  function tick(time) {
   frame = 0;
-  if (!projected) return;
+  if (!mayRotate()) {
+   lastTime = 0;
+   return;
+  }
   const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
   lastTime = time;
-  phase = (phase + elapsed / 47000) % 1;
-  draw();
+  advance(elapsed * (speed / .35 / 47000 + velocity));
+  velocity *= Math.exp(-elapsed / 180);
   schedule();
   if (!frame) lastTime = 0;
  }
@@ -1602,6 +1724,7 @@ accessForm.addEventListener('submit',event=>{
    cancelAnimationFrame(frame);
    frame = 0;
    lastTime = 0;
+   velocity = 0;
   }
  });
  pause.addEventListener('click', () => {
@@ -1610,6 +1733,52 @@ accessForm.addEventListener('submit',event=>{
   pause.textContent = paused ? 'Retomar rotação' : 'Pausar rotação';
   schedule();
  });
+ speedControl.addEventListener('input', () => {
+  speed = Number(speedControl.value);
+  velocity = 0;
+  if (paused && speed > 0) {
+   paused = false;
+   pause.setAttribute('aria-pressed','false');
+   pause.textContent = 'Pausar rotação';
+  }
+  schedule();
+ });
+ scene.addEventListener('pointerdown', event => {
+  if (!projected || !event.isPrimary || event.button !== 0) return;
+  suppressClick = false;
+  velocity = 0;
+  drag = {id:event.pointerId, startX:event.clientX, x:event.clientX, time:event.timeStamp, moved:false};
+ });
+ scene.addEventListener('pointermove', event => {
+  if (!drag || event.pointerId !== drag.id) return;
+  if (!drag.moved && Math.abs(event.clientX - drag.startX) < 7) return;
+  if (!drag.moved) {
+   drag.moved = true;
+   scene.setPointerCapture(event.pointerId);
+   scene.classList.add('is-dragging');
+  }
+  const delta = (event.clientX - drag.x) / Math.max(scene.clientWidth * 1.6, 400);
+  const elapsed = Math.max(8, event.timeStamp - drag.time);
+  velocity = Math.max(-.0015, Math.min(.0015, delta / elapsed * .45));
+  drag.x = event.clientX;
+  drag.time = event.timeStamp;
+  advance(delta);
+ });
+ function finishDrag(event) {
+  if (!drag || event.pointerId !== drag.id) return;
+  suppressClick = drag.moved;
+  if (event.type !== 'pointerup' || event.timeStamp - drag.time > 100 || paused || motion.matches || speed === 0) velocity = 0;
+  drag = null;
+  hovering = false;
+  scene.classList.remove('is-dragging');
+  schedule();
+ }
+ for (const type of ['pointerup','pointercancel','lostpointercapture']) window.addEventListener(type, finishDrag);
+ scene.addEventListener('click', event => {
+  if (!suppressClick || event.detail === 0) return;
+  suppressClick = false;
+  event.stopPropagation();
+ }, {capture:true});
  scene.addEventListener('pointerover', event => {
   if (event.pointerType === 'mouse' && event.target.closest('.skill-dome')) hovering = true;
  });
