@@ -481,13 +481,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .skill-dome span{position:relative;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 1px 3px #081712}
 .skill-dome::before{
   content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(ellipse at 29% 22%,#d8f4c984,transparent 42%);
-  box-shadow:0 0 13px #a8d896c9,inset 0 0 8px #e8f7ce77;
-  opacity:.14;animation:skill-dome-light 26.4s ease-in-out var(--skill-glow-delay) infinite both;
+  background:radial-gradient(circle at 30% 23%,#5e896f 0%,#47775e 48%,#2c5948 77%,#1c4336 100%);
+  box-shadow:0 0 0 1px #d8f3b0,0 0 14px 3px #b7e77dc9,0 0 26px 5px #a8d96a66,inset 0 0 12px #e6f7a999;
+  opacity:0;animation:skill-dome-light 26.4s ease-in-out var(--skill-glow-delay) infinite both;
 }
 .skill-dome:hover::before,.skill-dome:focus-visible::before{animation:none;opacity:.85}
 .skill-dome:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 2px 8px #071f17,0 2px 3px #0a251e66}
-@keyframes skill-dome-light{0%,6%,100%{opacity:.14}2.4%{opacity:.95}}
+@keyframes skill-dome-light{0%,6%,100%{opacity:0}2.2%,3.1%{opacity:1}}
 .skill-dialog{width:min(30rem,calc(100% - 28px));padding:clamp(20px,4vw,32px);background:var(--theme-surface,var(--paper));color:var(--ink)}
 .skill-dialog:open{animation:skill-dialog-in 180ms ease-out}
 .skill-dialog h3{margin:0 0 10px;font:500 clamp(1.5rem,4vw,2rem)/1.15 Georgia,serif}
