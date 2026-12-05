@@ -464,27 +464,37 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .hero-copy .hero-cta a{min-height:54px;padding:12px 20px;font-size:1rem;justify-content:center;text-align:center}
 @media(max-width:520px){.hero-copy .hero-cta a{padding-inline:12px}}
 .career-numbers strong{font-variant-numeric:tabular-nums}
-.skill-gallery-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-.skill-gallery-heading .editorial-title{margin:0}
-#skill-gallery-toggle{min-height:44px;padding:9px 16px;border:1px solid var(--line);border-radius:8px;background:var(--theme-surface,var(--paper));color:var(--ink);font-size:.875rem;font-weight:700}
-#skill-gallery-toggle:hover{text-decoration:underline;text-underline-offset:4px}
-.skill-gallery,.skill-gallery-preview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.skill-gallery[hidden],.skill-gallery-preview[hidden]{display:none}
-.skill-gallery-preview,.skill-card-list{padding:0;margin:0;list-style:none}
-.skill-group,.skill-gallery-preview li{padding:clamp(12px,2.25vw,24px);border:1px solid var(--line);border-radius:14px;background:var(--theme-surface,var(--paper))}
-.skill-group h3,.skill-gallery-preview li{display:flex;align-items:center;gap:10px;font-size:1rem;font-weight:700}
-.skill-group h3{margin:0 0 14px}
-.skill-group svg,.skill-gallery-preview svg{width:24px;height:24px;flex:none}
-.skill-card-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;perspective:650px}
-.skill-card{display:grid;align-content:center;gap:5px;min-width:0;min-height:70px;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);overflow-wrap:anywhere}
-.skill-card strong{font-size:1rem;line-height:1.24}
-.skill-card span{font-size:.875rem;color:var(--muted);line-height:1.3}
-.skill-card:hover{border-color:currentColor}
-.skill-gallery.is-revealing .skill-card{animation:skill-card-open 430ms ease-out var(--card-delay) both}
-@keyframes skill-card-open{from{opacity:0;transform:translateY(10px) rotateX(-58deg)}to{opacity:1;transform:none}}
-@media(max-width:62rem){.skill-card-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:43rem){.skill-gallery{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.skill-gallery.is-revealing .skill-card{animation:none}}
+.skill-wall{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,5.5rem),1fr));
+  gap:clamp(10px,1.6vw,22px);list-style:none;margin:0;padding:clamp(13px,2.4vw,30px);
+  border:1px solid var(--line);border-radius:19px;background:var(--theme-surface,var(--paper));
+}
+.skill-wall li{min-width:0;display:grid;justify-items:center}
+.skill-dome{
+  position:relative;isolation:isolate;display:grid;place-items:center;width:min(100%,6.7rem);
+  aspect-ratio:1;border-radius:50%;border:1px solid #628774;padding:8px;appearance:none;
+  text-align:center;color:#fff;font:750 clamp(.75rem,1.1vw,.9rem)/1.12 Inter,Arial,sans-serif;
+  background:radial-gradient(ellipse at 32% 23%,#729983 0%,#2b5949 43%,#193d33 73%,#112c26 100%);
+  box-shadow:inset 0 2px 3px #ffffff3d,inset 0 -7px 13px #0b221bc4,0 4px 0 #163e3380,0 7px 12px #0a251e42;
+  transition:transform 180ms ease,box-shadow 180ms ease;
+}
+.skill-dome span{position:relative;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 1px 3px #081712}
+.skill-dome::before{
+  content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse at 29% 22%,#d8f4c984,transparent 42%);
+  box-shadow:0 0 13px #a8d896c9,inset 0 0 8px #e8f7ce77;
+  animation:skill-dome-light 7s ease-in-out var(--skill-glow-delay) infinite;
+}
+.skill-dome:hover::before,.skill-dome:focus-visible::before{animation:none;opacity:.85}
+.skill-dome:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 2px 8px #071f17,0 2px 3px #0a251e66}
+@keyframes skill-dome-light{0%,100%{opacity:.12}50%{opacity:.72}}
+.skill-dialog{width:min(30rem,calc(100% - 28px));padding:clamp(20px,4vw,32px);background:var(--theme-surface,var(--paper));color:var(--ink)}
+.skill-dialog:open{animation:skill-dialog-in 180ms ease-out}
+.skill-dialog h3{margin:0 0 10px;font:500 clamp(1.5rem,4vw,2rem)/1.15 Georgia,serif}
+.skill-dialog p{margin:0 0 20px;line-height:1.55}
+.skill-dialog button{min-height:44px;padding:9px 16px;border-radius:8px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:700}
+@keyframes skill-dialog-in{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.skill-dome::before,.skill-dialog:open{animation:none}}
 </style><style id="portrait-skills-orbit">
 .portfolio-nav .portfolio-menu{
   gap:3px;padding:4px;border:1px solid var(--line);border-radius:999px;background:var(--theme-surface,var(--paper));
@@ -597,61 +607,37 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </ul>
 </section>
 <section class="skills-section" id="habilidades" aria-labelledby="skills-title">
-  <div class="skill-gallery-heading">
-    <h2 id="skills-title" class="editorial-title">Habilidades</h2>
-    <button type="button" id="skill-gallery-toggle" aria-controls="skill-gallery" aria-expanded="true" hidden>Recolher todas as cartas</button>
-  </div>
-  <ul class="skill-gallery-preview" id="skill-gallery-preview" hidden>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6h16v12H4z M9 6v12m6-12v12m-9-8h1m5 0h1m4 0h1"/></svg><span>Produto e requisitos</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v5H4z M14 15h6v5h-6z M7 9v8h7m-4-11h7v9"/></svg><span>Processos, testes e mudança</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v5H4z M15 14h5v5h-5z M9 7h5a4 4 0 0 1 4 4v3m-3 3h-5a4 4 0 0 1-4-4v-3"/></svg><span>Integrações e sistemas</span></li>
-    <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16v-4m5 4V8m5 8V5"/></svg><span>Dados, IA e ferramentas</span></li>
+  <h2 id="skills-title" class="editorial-title">Habilidades</h2>
+  <ul class="skill-wall">
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0s" data-skill-description="Conduzo entrevistas, mapeio jornadas e valido com os usuários quais problemas precisam ser resolvidos antes de definir a solução."><span>Discovery</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0.72s" data-skill-description="Organizo e priorizo histórias, regras e melhorias com as áreas de negócio e o time técnico. Refino os itens antes de entrarem em desenvolvimento."><span>Backlog</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-1.44s" data-skill-description="Registro histórias, critérios de aceite e bugs. Acompanho o andamento das entregas e as pendências de homologação."><span>Jira</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.16s" data-skill-description="Organizo iniciativas por prioridade e dependências, alinhando a sequência das entregas com negócio e tecnologia."><span>Roadmap</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.88s" data-skill-description="Documento decisões, requisitos e regras de negócio para manter a equipe alinhada ao longo do projeto."><span>Confluence</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-3.5999999999999996s" data-skill-description="Traduzo regras de negócio em critérios de aceite e cenários BDD para orientar o desenvolvimento e a homologação."><span>Requisitos e BDD</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-4.32s" data-skill-description="Modelo o fluxo atual e o proposto para explicitar decisões, responsabilidades e exceções do processo."><span>BPMN</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.04s" data-skill-description="Desenho e reviso processos em BPMN, incluindo pontos de decisão e caminhos de exceção."><span>Bizagi</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.76s" data-skill-description="Organizo descobertas e mapeio jornadas, processos e pontos de melhoria em quadros colaborativos."><span>Miro</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0s" data-skill-description="Uso quadros colaborativos para reunir contribuições, organizar achados e apoiar discussões com as equipes."><span>Mural</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0.72s" data-skill-description="Preparo cenários, valido regras com os usuários, registro divergências e acompanho os ajustes até a homologação."><span>Testes e homologação</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-1.44s" data-skill-description="Identifico impactos, organizo a comunicação e apoio o treinamento e a adoção pelas equipes."><span>Gestão de mudanças</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.16s" data-skill-description="Mapeio os dados que precisam circular entre sistemas, as regras de validação e os tratamentos de exceção."><span>API</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.88s" data-skill-description="Mapeio tarefas repetitivas e documento regras e exceções para orientar a automação de rotinas fiscais e financeiras."><span>RPA</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-3.5999999999999996s" data-skill-description="Apoiei a implantação na Toyota, com testes, homologação e treinamento em processos de compras, logística e fiscal."><span>Oracle ERP R12</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-4.32s" data-skill-description="Mapeio as interfaces com o ERP para entender de onde vêm os dados e como são usados no processo."><span>Protheus</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.04s" data-skill-description="Apoiei a validação das informações fiscais integradas ao Oracle ERP R12."><span>Synchro Fiscal</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.76s" data-skill-description="Mapeei as trocas de dados do fluxo de importação entre comércio exterior e o ERP."><span>Softway Comex</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0s" data-skill-description="Faço consultas para conferir dados, investigar divergências e apoiar a validação de regras."><span>SQL</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0.72s" data-skill-description="Uso painéis para acompanhar indicadores e analisar variações que merecem investigação."><span>Power BI</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-1.44s" data-skill-description="Uso IA generativa para organizar descobertas, sintetizar informações e revisar rascunhos de requisitos."><span>ChatGPT</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.16s" data-skill-description="Crio protótipos para materializar uma ideia e facilitar a conversa sobre a solução."><span>Lovable</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.88s" data-skill-description="Uso controle de versão para acompanhar alterações e a evolução do portfólio e de seus projetos."><span>GitHub</span></button></li>
   </ul>
-  <div id="skill-gallery" class="skill-gallery">
-    <section class="skill-group" aria-labelledby="skill-group-1">
-      <h3 id="skill-group-1"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V6h16v12H4z M9 6v12m6-12v12m-9-8h1m5 0h1m4 0h1"/></svg>Produto e requisitos</h3>
-      <ul class="skill-card-list">
-        <li class="skill-card" style="--card-delay:0ms"><strong>Discovery</strong><span>Entrevistas e entendimento do problema</span></li>
-        <li class="skill-card" style="--card-delay:47ms"><strong>Roadmap</strong><span>Sequenciamento de iniciativas</span></li>
-        <li class="skill-card" style="--card-delay:94ms"><strong>Backlog</strong><span>Priorização e refinamento</span></li>
-        <li class="skill-card" style="--card-delay:141ms"><strong>Jira</strong></li>
-        <li class="skill-card" style="--card-delay:188ms"><strong>Confluence</strong></li>
-        <li class="skill-card" style="--card-delay:235ms"><strong>Requisitos e cenários BDD</strong><span>Regras de negócio e critérios de aceite</span></li>
-      </ul>
-    </section>
-    <section class="skill-group" aria-labelledby="skill-group-2">
-      <h3 id="skill-group-2"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v5H4z M14 15h6v5h-6z M7 9v8h7m-4-11h7v9"/></svg>Processos, testes e mudança</h3>
-      <ul class="skill-card-list">
-        <li class="skill-card" style="--card-delay:55ms"><strong>BPMN</strong><span>Modelagem de processos</span></li>
-        <li class="skill-card" style="--card-delay:102ms"><strong>Bizagi</strong></li>
-        <li class="skill-card" style="--card-delay:149ms"><strong>Miro</strong></li>
-        <li class="skill-card" style="--card-delay:196ms"><strong>Mural</strong></li>
-        <li class="skill-card" style="--card-delay:243ms"><strong>Testes, homologação e feedback</strong><span>Validação com usuários</span></li>
-        <li class="skill-card" style="--card-delay:290ms"><strong>Gestão de mudanças</strong><span>Impactos, treinamento e adoção</span></li>
-      </ul>
-    </section>
-    <section class="skill-group" aria-labelledby="skill-group-3">
-      <h3 id="skill-group-3"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v5H4z M15 14h5v5h-5z M9 7h5a4 4 0 0 1 4 4v3m-3 3h-5a4 4 0 0 1-4-4v-3"/></svg>Integrações e sistemas</h3>
-      <ul class="skill-card-list">
-        <li class="skill-card" style="--card-delay:0ms"><strong>API</strong><span>Integração entre sistemas</span></li>
-        <li class="skill-card" style="--card-delay:47ms"><strong>RPA</strong><span>Automação de rotinas</span></li>
-        <li class="skill-card" style="--card-delay:94ms"><strong>Oracle ERP R12</strong></li>
-        <li class="skill-card" style="--card-delay:141ms"><strong>Protheus</strong></li>
-        <li class="skill-card" style="--card-delay:188ms"><strong>Synchro Fiscal</strong></li>
-        <li class="skill-card" style="--card-delay:235ms"><strong>Softway Comex</strong></li>
-      </ul>
-    </section>
-    <section class="skill-group" aria-labelledby="skill-group-4">
-      <h3 id="skill-group-4"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16M7 16v-4m5 4V8m5 8V5"/></svg>Dados, IA e ferramentas</h3>
-      <ul class="skill-card-list">
-        <li class="skill-card" style="--card-delay:55ms"><strong>SQL</strong><span>Consultas e validação de dados</span></li>
-        <li class="skill-card" style="--card-delay:102ms"><strong>Power BI</strong></li>
-        <li class="skill-card" style="--card-delay:196ms"><strong>ChatGPT</strong><span>IA generativa</span></li>
-        <li class="skill-card" style="--card-delay:243ms"><strong>Lovable</strong></li>
-        <li class="skill-card" style="--card-delay:290ms"><strong>GitHub</strong></li>
-      </ul>
-    </section>
-  </div>
+  <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="skill-dialog-title" aria-describedby="skill-dialog-body">
+    <h3 id="skill-dialog-title"></h3>
+    <p id="skill-dialog-body"></p>
+    <form method="dialog"><button type="submit" autofocus>Fechar</button></form>
+  </dialog>
 </section>
 <section class="impact-section" id="indicadores-resultados" aria-labelledby="impact-title">
   <div class="impact-heading"><p class="eyebrow">RESULTADOS · TRANSFORMAÇÃO DIGITAL</p><h2 class="editorial-title" id="impact-title">Da mudança operacional ao resultado mensurável.</h2></div>
@@ -1069,34 +1055,20 @@ cycleStages('[data-gmo-phase]',document.querySelector('.gmo-phases'),6500);
  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
  const numbers = document.querySelector('.career-numbers');
  const metrics = [...numbers.querySelectorAll('[data-count]')];
- const gallery = document.getElementById('skill-gallery');
- const gallerySection = document.getElementById('habilidades');
- const preview = document.getElementById('skill-gallery-preview');
- const toggle = document.getElementById('skill-gallery-toggle');
 
- function showGallery(open, animate = false) {
-  gallery.classList.toggle('is-revealing', open && animate);
-  gallery.hidden = !open;
-  preview.hidden = open;
-  toggle.setAttribute('aria-expanded', String(open));
-  toggle.textContent = open ? 'Recolher todas as cartas' : 'Abrir todas as cartas';
- }
+ const skills = document.querySelector('.skill-wall');
+ const dialog = document.getElementById('skill-dialog');
+ const title = document.getElementById('skill-dialog-title');
+ const body = document.getElementById('skill-dialog-body');
+ skills.addEventListener('click', event => {
+  const skill = event.target.closest('[data-skill-description]');
+  if (!skill || dialog.open) return;
+  title.textContent = skill.textContent.trim();
+  body.textContent = skill.dataset.skillDescription;
+  dialog.showModal();
+ });
 
- function whenVisible(element, callback) {
-  const observer = new IntersectionObserver(([entry]) => {
-   if (!entry.isIntersecting) return;
-   observer.disconnect();
-   callback();
-  });
-  observer.observe(element);
-  return observer;
- }
-
- toggle.hidden = false;
- let galleryObserver;
  if (!reduceMotion.matches && 'IntersectionObserver' in window) {
-  showGallery(false);
-  galleryObserver = whenVisible(gallerySection, () => showGallery(true, !reduceMotion.matches));
   const metricObserver = new IntersectionObserver((entries, observer) => {
    for (const entry of entries) {
     if (!entry.isIntersecting || entry.intersectionRatio < .75) continue;
@@ -1118,10 +1090,6 @@ cycleStages('[data-gmo-phase]',document.querySelector('.gmo-phases'),6500);
   metrics.forEach(metric => metricObserver.observe(metric));
  }
 
- toggle.addEventListener('click', () => {
-  galleryObserver?.disconnect();
-  showGallery(gallery.hidden, !reduceMotion.matches);
- });
 })();
 
 
