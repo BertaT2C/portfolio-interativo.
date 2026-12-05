@@ -544,14 +544,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .back-to-top[hidden]{display:none}
 @media(max-width:760px){.footer{padding-bottom:70px}}
 </style><style id="skills-spheres">
-.sx-toolbar{display:grid;gap:16px;margin-bottom:28px}
-.sx-intro{margin:0;font-size:clamp(.94rem,2.7vw,1.125rem);line-height:1.4;font-weight:700;color:var(--ink)}
-.sx-modes{display:grid;gap:16px;min-width:0}
-.sx-option{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:13px;row-gap:5px;align-items:center}
-.sx-option>button{justify-self:start;font-size:1rem}
-.sx-option>p{grid-column:2;margin:0;color:var(--muted);font-size:.94rem;line-height:1.45;max-width:44ch}
+.sx-toolbar{display:grid;gap:10px;margin-bottom:14px}
+.sx-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;min-width:0;width:min(100%,22rem)}
+.sx-option{display:grid;grid-template-columns:18px minmax(0,1fr);column-gap:7px;row-gap:4px;align-items:center}
+.sx-option>button{justify-self:start;font-size:.875rem;padding:6px 10px}
+.sx-option>p{grid-column:2;margin:0;color:var(--muted);font-size:.8rem;line-height:1.35}
 .sx-orb{
-  width:38px;aspect-ratio:1;border-radius:50%;
+  width:16px;aspect-ratio:1;border-radius:50%;
   background:radial-gradient(ellipse at 34% 23%,#92d6ad 0%,#3c8769 23%,#1a614c 49%,#103d31 75%,#0c3026 100%);
   box-shadow:0 4px 7px #112c2644
 }
@@ -567,9 +566,10 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-speed output{min-width:2.4em;font-weight:700;font-variant-numeric:tabular-nums}
 .sx-panel{position:relative;padding:0 8px 8px;border:1px solid var(--line,#d9dfd4);border-radius:19px;background:var(--theme-surface,#f8f8f2)}
 .sx-panel[hidden]{display:none}
-.sx-panel-actions{position:sticky;top:8px;z-index:5;display:flex;justify-content:center;padding:8px;pointer-events:none}
-.sx-btn.sx-interact{pointer-events:auto;min-height:52px;width:min(100%,24rem);padding:10px 16px;background:#1d6248;color:#fff;border-color:#184a38;font-size:1rem;box-shadow:0 4px 12px #103b3440}
-.sx-btn.sx-interact:hover,.sx-btn.sx-interact[aria-pressed="true"]{background:#164936;color:#fff}
+.sx-panel-actions{display:flex;justify-content:flex-end;padding:6px;pointer-events:none}
+.sx-panel-actions:has(.sx-interact[aria-pressed="true"]){position:sticky;top:8px;z-index:5}
+.sx-btn.sx-interact{pointer-events:auto;min-height:44px;padding:6px 12px;font-size:.875rem;background:var(--theme-surface,#f8f8f2);color:var(--ink);border-color:var(--line)}
+.sx-btn.sx-interact[aria-pressed="true"]{background:#1d6248;color:#fff;border-color:#184a38;box-shadow:0 3px 9px #103b3438}
 .sx-stage{position:relative;height:clamp(480px,68vh,580px);overflow:hidden;border-radius:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .sx-stage.is-grid{height:clamp(600px,82vh,680px)}
 .sx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -628,17 +628,16 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <h2 id="skills-title" class="editorial-title">Habilidades</h2>
 
   <div class="sx-toolbar" hidden>
-    <p class="sx-intro">Escolha Arrastar ou Física para mover as bolinhas.</p>
     <div class="sx-modes" role="group" aria-label="Modo de visualização">
       <div class="sx-option">
         <span class="sx-orb" aria-hidden="true"></span>
         <button type="button" class="sx-btn" data-mode="grid" aria-pressed="false" aria-describedby="sx-grid-desc">Arrastar</button>
-        <p id="sx-grid-desc">Arraste as esferas e reorganize as habilidades do seu jeito.</p>
+        <p id="sx-grid-desc">Reorganize as bolinhas.</p>
       </div>
       <div class="sx-option">
         <span class="sx-orb" aria-hidden="true"></span>
         <button type="button" class="sx-btn" data-mode="physics" aria-pressed="false" aria-describedby="sx-physics-desc">Física</button>
-        <p id="sx-physics-desc">Solte as esferas e veja como elas se movimentam e colidem.</p>
+        <p id="sx-physics-desc">Solte as bolinhas em movimento.</p>
       </div>
     </div>
     <div class="sx-motion">
@@ -1513,7 +1512,7 @@ accessForm.addEventListener('submit',event=>{
     $('sx-speed').closest('.sx-motion').hidden = !st.active || st.mode === 'grid';
     canvas.style.touchAction = st.active ? 'none' : 'pan-y pinch-zoom';
     interaction.setAttribute('aria-pressed', String(st.active));
-    interaction.textContent = st.active ? 'Parar interação e voltar a rolar' : 'Iniciar interação';
+    interaction.textContent = st.active ? 'Parar interação' : 'Iniciar interação';
     $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
     $('sx-play').setAttribute('aria-pressed', String(!st.playing));
     hint.textContent = !st.active
