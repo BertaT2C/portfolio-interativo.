@@ -483,11 +483,11 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   content:"";position:absolute;z-index:-1;inset:-1px;border-radius:inherit;pointer-events:none;
   background:radial-gradient(ellipse at 29% 22%,#d8f4c984,transparent 42%);
   box-shadow:0 0 13px #a8d896c9,inset 0 0 8px #e8f7ce77;
-  animation:skill-dome-light 7s ease-in-out var(--skill-glow-delay) infinite;
+  opacity:.14;animation:skill-dome-light 26.4s ease-in-out var(--skill-glow-delay) infinite both;
 }
 .skill-dome:hover::before,.skill-dome:focus-visible::before{animation:none;opacity:.85}
 .skill-dome:active{transform:translateY(3px) scale(.96);box-shadow:inset 0 2px 8px #071f17,0 2px 3px #0a251e66}
-@keyframes skill-dome-light{0%,100%{opacity:.12}50%{opacity:.72}}
+@keyframes skill-dome-light{0%,6%,100%{opacity:.14}2.4%{opacity:.95}}
 .skill-dialog{width:min(30rem,calc(100% - 28px));padding:clamp(20px,4vw,32px);background:var(--theme-surface,var(--paper));color:var(--ink)}
 .skill-dialog:open{animation:skill-dialog-in 180ms ease-out}
 .skill-dialog h3{margin:0 0 10px;font:500 clamp(1.5rem,4vw,2rem)/1.15 Georgia,serif}
@@ -581,16 +581,15 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     <figure class="hero-photo"><img src="assets/berta-batista-retrato.jpg" alt="Berta Batista" width="345" height="345"></figure>
     <ul class="orbit-skills" id="orbit-skills" aria-label="Habilidades em destaque">
       <li style="--initial-x:89.61%;--initial-y:33.26%"><a href="#habilidades">BPMN</a></li>
-      <li style="--initial-x:92.37%;--initial-y:57.33%"><a href="#habilidades">Jira</a></li>
-      <li style="--initial-x:81.68%;--initial-y:79.07%"><a href="#habilidades" class="orbit-label-compact">ChatGPT</a></li>
-      <li style="--initial-x:60.94%;--initial-y:91.59%"><a href="#habilidades">Gemini</a></li>
-      <li style="--initial-x:36.72%;--initial-y:90.90%"><a href="#habilidades">Power BI</a></li>
-      <li style="--initial-x:16.72%;--initial-y:77.22%"><a href="#habilidades">API</a></li>
-      <li style="--initial-x:7.28%;--initial-y:54.91%"><a href="#habilidades">RPA</a></li>
-      <li style="--initial-x:11.41%;--initial-y:31.03%"><a href="#habilidades">Cloud</a></li>
-      <li style="--initial-x:27.79%;--initial-y:13.18%"><a href="#habilidades">BDD</a></li>
-      <li style="--initial-x:51.22%;--initial-y:7.02%"><a href="#habilidades">Miro</a></li>
-      <li style="--initial-x:74.27%;--initial-y:14.50%"><a href="#habilidades">ERP</a></li>
+      <li style="--initial-x:91.88%;--initial-y:59.73%"><a href="#habilidades">Jira</a></li>
+      <li style="--initial-x:78.16%;--initial-y:82.49%"><a href="#habilidades" class="orbit-label-compact">ChatGPT</a></li>
+      <li style="--initial-x:53.69%;--initial-y:92.84%"><a href="#habilidades">Gemini</a></li>
+      <li style="--initial-x:27.80%;--initial-y:86.83%"><a href="#habilidades">API</a></li>
+      <li style="--initial-x:10.39%;--initial-y:66.74%"><a href="#habilidades">RPA</a></li>
+      <li style="--initial-x:8.12%;--initial-y:40.27%"><a href="#habilidades">Cloud</a></li>
+      <li style="--initial-x:21.84%;--initial-y:17.51%"><a href="#habilidades">BDD</a></li>
+      <li style="--initial-x:46.31%;--initial-y:7.16%"><a href="#habilidades">Miro</a></li>
+      <li style="--initial-x:72.20%;--initial-y:13.17%"><a href="#habilidades">ERP Oracle</a></li>
     </ul>
   </div>
   <button type="button" class="orbit-toggle" id="orbit-toggle" aria-expanded="false" aria-controls="orbit-skills" hidden>
@@ -609,29 +608,28 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 <section class="skills-section" id="habilidades" aria-labelledby="skills-title">
   <h2 id="skills-title" class="editorial-title">Habilidades</h2>
   <ul class="skill-wall">
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0s" data-skill-description="Conduzo entrevistas, mapeio jornadas e valido com os usuários quais problemas precisam ser resolvidos antes de definir a solução."><span>Discovery</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0.72s" data-skill-description="Organizo e priorizo histórias, regras e melhorias com as áreas de negócio e o time técnico. Refino os itens antes de entrarem em desenvolvimento."><span>Backlog</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-1.44s" data-skill-description="Registro histórias, critérios de aceite e bugs. Acompanho o andamento das entregas e as pendências de homologação."><span>Jira</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.16s" data-skill-description="Organizo iniciativas por prioridade e dependências, alinhando a sequência das entregas com negócio e tecnologia."><span>Roadmap</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.88s" data-skill-description="Documento decisões, requisitos e regras de negócio para manter a equipe alinhada ao longo do projeto."><span>Confluence</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-3.5999999999999996s" data-skill-description="Traduzo regras de negócio em critérios de aceite e cenários BDD para orientar o desenvolvimento e a homologação."><span>Requisitos e BDD</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-4.32s" data-skill-description="Modelo o fluxo atual e o proposto para explicitar decisões, responsabilidades e exceções do processo."><span>BPMN</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.04s" data-skill-description="Desenho e reviso processos em BPMN, incluindo pontos de decisão e caminhos de exceção."><span>Bizagi</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.76s" data-skill-description="Organizo descobertas e mapeio jornadas, processos e pontos de melhoria em quadros colaborativos."><span>Miro</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0s" data-skill-description="Uso quadros colaborativos para reunir contribuições, organizar achados e apoiar discussões com as equipes."><span>Mural</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0.72s" data-skill-description="Preparo cenários, valido regras com os usuários, registro divergências e acompanho os ajustes até a homologação."><span>Testes e homologação</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-1.44s" data-skill-description="Identifico impactos, organizo a comunicação e apoio o treinamento e a adoção pelas equipes."><span>Gestão de mudanças</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.16s" data-skill-description="Mapeio os dados que precisam circular entre sistemas, as regras de validação e os tratamentos de exceção."><span>API</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.88s" data-skill-description="Mapeio tarefas repetitivas e documento regras e exceções para orientar a automação de rotinas fiscais e financeiras."><span>RPA</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-3.5999999999999996s" data-skill-description="Apoiei a implantação na Toyota, com testes, homologação e treinamento em processos de compras, logística e fiscal."><span>Oracle ERP R12</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-4.32s" data-skill-description="Mapeio as interfaces com o ERP para entender de onde vêm os dados e como são usados no processo."><span>Protheus</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.04s" data-skill-description="Apoiei a validação das informações fiscais integradas ao Oracle ERP R12."><span>Synchro Fiscal</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-5.76s" data-skill-description="Mapeei as trocas de dados do fluxo de importação entre comércio exterior e o ERP."><span>Softway Comex</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0s" data-skill-description="Faço consultas para conferir dados, investigar divergências e apoiar a validação de regras."><span>SQL</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-0.72s" data-skill-description="Uso painéis para acompanhar indicadores e analisar variações que merecem investigação."><span>Power BI</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-1.44s" data-skill-description="Uso IA generativa para organizar descobertas, sintetizar informações e revisar rascunhos de requisitos."><span>ChatGPT</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.16s" data-skill-description="Crio protótipos para materializar uma ideia e facilitar a conversa sobre a solução."><span>Lovable</span></button></li>
-    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:-2.88s" data-skill-description="Uso controle de versão para acompanhar alterações e a evolução do portfólio e de seus projetos."><span>GitHub</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:0.0s" data-skill-description="Conduzo entrevistas, mapeio jornadas e valido com os usuários quais problemas precisam ser resolvidos antes de definir a solução."><span>Discovery</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:1.2s" data-skill-description="Organizo e priorizo histórias, regras e melhorias com as áreas de negócio e o time técnico. Refino os itens antes de entrarem em desenvolvimento."><span>Backlog</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:2.4s" data-skill-description="Registro histórias, critérios de aceite e bugs. Acompanho o andamento das entregas e as pendências de homologação."><span>Jira</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:3.6s" data-skill-description="Organizo iniciativas por prioridade e dependências, alinhando a sequência das entregas com negócio e tecnologia."><span>Roadmap</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:4.8s" data-skill-description="Documento decisões, requisitos e regras de negócio para manter a equipe alinhada ao longo do projeto."><span>Confluence</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:6.0s" data-skill-description="Traduzo regras de negócio em critérios de aceite e cenários BDD para orientar o desenvolvimento e a homologação."><span>Requisitos e BDD</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:7.2s" data-skill-description="Modelo o fluxo atual e o proposto para explicitar decisões, responsabilidades e exceções do processo."><span>BPMN</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:8.4s" data-skill-description="Desenho e reviso processos em BPMN, incluindo pontos de decisão e caminhos de exceção."><span>Bizagi</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:9.6s" data-skill-description="Organizo descobertas e mapeio jornadas, processos e pontos de melhoria em quadros colaborativos."><span>Miro</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:10.8s" data-skill-description="Uso quadros colaborativos para reunir contribuições, organizar achados e apoiar discussões com as equipes."><span>Mural</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:12.0s" data-skill-description="Preparo cenários, valido regras com os usuários, registro divergências e acompanho os ajustes até a homologação."><span>Testes e homologação</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:13.2s" data-skill-description="Identifico impactos, organizo a comunicação e apoio o treinamento e a adoção pelas equipes."><span>Gestão de mudanças</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:14.4s" data-skill-description="Mapeio os dados que precisam circular entre sistemas, as regras de validação e os tratamentos de exceção."><span>API</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:15.6s" data-skill-description="Mapeio tarefas repetitivas e documento regras e exceções para orientar a automação de rotinas fiscais e financeiras."><span>RPA</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:16.8s" data-skill-description="Apoiei a implantação na Toyota, com testes, homologação e treinamento em processos de compras, logística e fiscal."><span>ERP Oracle</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:18.0s" data-skill-description="Mapeio as interfaces com o ERP para entender de onde vêm os dados e como são usados no processo."><span>Protheus</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:19.2s" data-skill-description="Apoiei a validação das informações fiscais integradas ao Oracle ERP R12."><span>Synchro Fiscal</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:20.4s" data-skill-description="Mapeei as trocas de dados do fluxo de importação entre comércio exterior e o ERP."><span>Softway Comex</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:21.6s" data-skill-description="Faço consultas para conferir dados, investigar divergências e apoiar a validação de regras."><span>SQL</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:22.8s" data-skill-description="Uso IA generativa para organizar descobertas, sintetizar informações e revisar rascunhos de requisitos."><span>ChatGPT</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:24.0s" data-skill-description="Crio protótipos para materializar uma ideia e facilitar a conversa sobre a solução."><span>Lovable</span></button></li>
+    <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:25.2s" data-skill-description="Uso controle de versão para acompanhar alterações e a evolução do portfólio e de seus projetos."><span>GitHub</span></button></li>
   </ul>
   <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="skill-dialog-title" aria-describedby="skill-dialog-body">
     <h3 id="skill-dialog-title"></h3>
