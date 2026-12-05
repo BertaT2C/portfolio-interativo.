@@ -574,6 +574,52 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .back-to-top:focus-visible{outline:3px solid #efcf78;outline-offset:3px}
 .back-to-top[hidden]{display:none}
 @media(max-width:760px){.footer{padding-bottom:70px}}
+</style><style id="portfolio-skills-projection">
+.skills-heading{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:20px}
+.skills-heading .editorial-title{margin:0}
+.projection-control{
+  min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:9px;
+  background:var(--theme-surface,var(--paper));color:var(--ink);font-weight:700
+}
+.projection-control:hover{text-decoration:underline;text-underline-offset:4px}
+.projection-control[aria-pressed="true"]{background:#244e40;color:#fff;border-color:#537865}
+.projection-controls{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:12px;font-size:.875rem}
+.projection-controls[hidden],.skills-projector[hidden]{display:none}
+.skills-scene.is-projecting{
+  position:relative;isolation:isolate;height:clamp(330px,36vw,430px);overflow:hidden;border:1px solid #466254;border-radius:19px;
+  background:radial-gradient(ellipse at 50% 85%,#284a3c 0%,#172e27 41%,#101f1a 78%)
+}
+.skills-projector{
+  position:absolute;z-index:30;left:50%;bottom:20px;width:100px;height:49px;transform:translateX(-50%);
+  border-radius:100px 100px 7px 7px;border:1px solid #a9ca9a;
+  background:radial-gradient(ellipse at 50% 0%,#f2ffd8 2%,#a0c484 13%,#4e725b 44%,#203c32 79%);
+  box-shadow:0 -7px 25px #a8d67e80,inset 0 -7px 10px #132920,0 7px 18px #080e0b;
+}
+.is-projecting .skill-wall{display:block;position:absolute;inset:0;padding:0;border:0;background:none}
+.is-projecting .skill-wall li{
+  position:absolute;display:block;left:50%;top:calc(100% - 66px);width:0;height:0;z-index:var(--depth,1)
+}
+.is-projecting .skill-wall li[hidden]{display:none}
+.is-projecting .skill-wall li::before{
+  content:"";pointer-events:none;position:absolute;left:0;top:-11px;width:var(--beam-length,0px);height:22px;
+  transform-origin:0 50%;transform:rotate(var(--beam-angle,0rad));opacity:var(--beam-opacity,.55);
+  background:linear-gradient(90deg,#e4ffc7,#b9e58d88 40%,#adedae55);
+  clip-path:polygon(0 45%,0 55%,100% 100%,100% 0)
+}
+.is-projecting .skill-wall li::after{
+  content:"";pointer-events:none;position:absolute;left:0;top:-1px;width:var(--beam-length,0px);height:2px;
+  transform-origin:0 50%;transform:rotate(var(--beam-angle,0rad));
+  background:linear-gradient(90deg,#efffd4,#bee794b0 50%,#c7fbac44);opacity:var(--beam-opacity,.55)
+}
+.is-projecting .skill-dome{
+  position:absolute;z-index:1;width:clamp(58px,7vw,80px);
+  transform:translate(var(--ball-x,0px),var(--ball-y,0px)) translate(-50%,-50%) scale(var(--ball-scale,1));
+  transition:none;box-shadow:inset 0 2px 4px #ffffff78,inset 0 -9px 17px #0b221bc4,0 0 16px #b8e58e9c
+}
+.is-projecting .skill-dome::before{animation:none;opacity:.42}
+.is-projecting .skill-dome:hover::before,.is-projecting .skill-dome:focus-visible::before{opacity:.93}
+.is-projecting .skill-dome:focus-visible{outline:3px solid #e9f7cf;outline-offset:3px}
+@media(max-width:760px){.projection-controls{gap:6px}.projection-control{padding-inline:10px}}
 </style></head><body><header id="topo" tabindex="-1"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#inicio" aria-current="location">Sobre</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo soluções.</em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
@@ -606,7 +652,12 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </ul>
 </section>
 <section class="skills-section" id="habilidades" aria-labelledby="skills-title">
-  <h2 id="skills-title" class="editorial-title">Habilidades</h2>
+  <div class="skills-heading">
+    <h2 id="skills-title" class="editorial-title">Habilidades</h2>
+    <button type="button" id="skills-view" class="projection-control" aria-controls="skills-scene" aria-pressed="false" hidden>Ver em outro ângulo</button>
+  </div>
+  <div class="skills-scene" id="skills-scene">
+    <div class="skills-projector" aria-hidden="true" hidden></div>
   <ul class="skill-wall">
     <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:0.0s" data-skill-description="Conduzo entrevistas, mapeio jornadas e valido com os usuários quais problemas precisam ser resolvidos antes de definir a solução."><span>Discovery</span></button></li>
     <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:1.2s" data-skill-description="Organizo e priorizo histórias, regras e melhorias com as áreas de negócio e o time técnico. Refino os itens antes de entrarem em desenvolvimento."><span>Backlog</span></button></li>
@@ -631,6 +682,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:24.0s" data-skill-description="Crio protótipos para materializar uma ideia e facilitar a conversa sobre a solução."><span>Lovable</span></button></li>
     <li><button type="button" class="skill-dome" aria-haspopup="dialog" aria-controls="skill-dialog" style="--skill-glow-delay:25.2s" data-skill-description="Uso controle de versão para acompanhar alterações e a evolução do portfólio e de seus projetos."><span>GitHub</span></button></li>
   </ul>
+  </div>
+  <div class="projection-controls" id="projection-controls" hidden>
+    <button type="button" class="projection-control" id="projection-prev">Grupo anterior</button>
+    <span id="projection-position" role="status"></span>
+    <button type="button" class="projection-control" id="projection-next">Próximo grupo</button>
+    <button type="button" class="projection-control" id="projection-motion" aria-pressed="false">Pausar rotação</button>
+  </div>
   <dialog id="skill-dialog" class="skill-dialog" aria-labelledby="skill-dialog-title" aria-describedby="skill-dialog-body">
     <h3 id="skill-dialog-title"></h3>
     <p id="skill-dialog-body"></p>
@@ -1418,5 +1476,123 @@ accessForm.addEventListener('submit',event=>{
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(orbit);
  }
  schedule();
+})();
+</script><script>
+(() => {
+ const scene = document.getElementById('skills-scene');
+ const view = document.getElementById('skills-view');
+ const projector = scene.querySelector('.skills-projector');
+ const items = [...scene.querySelector('.skill-wall').children];
+ const controls = document.getElementById('projection-controls');
+ const position = document.getElementById('projection-position');
+ const previous = document.getElementById('projection-prev');
+ const next = document.getElementById('projection-next');
+ const pause = document.getElementById('projection-motion');
+ const detail = document.getElementById('skill-dialog');
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const groupSize = 5;
+ const total = Math.ceil(items.length / groupSize);
+ let group = 0;
+ let displayed = [];
+ let projected = false;
+ let visible = true;
+ let paused = false;
+ let hovering = false;
+ let frame = 0;
+ let lastTime = 0;
+ let phase = -Math.PI / 2;
+ let radiusX = 0;
+ let radiusY = 0;
+ let centerY = 0;
+
+ function draw() {
+  displayed.forEach((item, index) => {
+   const angle = phase + index * Math.PI * 2 / displayed.length;
+   const depth = (1 + Math.sin(angle)) / 2;
+   const x = Math.cos(angle) * radiusX;
+   const y = centerY + Math.sin(angle) * radiusY;
+   item.style.setProperty('--ball-x', x + 'px');
+   item.style.setProperty('--ball-y', y + 'px');
+   item.style.setProperty('--ball-scale', .83 + depth * .17);
+   item.style.setProperty('--beam-length', Math.hypot(x, y) + 'px');
+   item.style.setProperty('--beam-angle', Math.atan2(y, x) + 'rad');
+   item.style.setProperty('--beam-opacity', .36 + depth * .56);
+   item.style.setProperty('--depth', Math.round(depth * 18) + 1);
+  });
+ }
+
+ function measure() {
+  if (!projected) return;
+  radiusX = Math.max(0, scene.clientWidth / 2 - 44);
+  radiusY = Math.min(94, scene.clientHeight * .22);
+  centerY = -scene.clientHeight * .48;
+  draw();
+ }
+
+ function schedule() {
+  if (!frame && projected && visible && !paused && !hovering && !motion.matches &&
+      !detail.open && !scene.contains(document.activeElement)) frame = requestAnimationFrame(tick);
+ }
+
+ function tick(time) {
+  frame = 0;
+  if (!projected) return;
+  const elapsed = lastTime ? Math.min(time - lastTime, 50) : 0;
+  lastTime = time;
+  phase = (phase + elapsed * 2 * Math.PI / 23000) % (2 * Math.PI);
+  draw();
+  schedule();
+  if (!frame) lastTime = 0;
+ }
+
+ function showGroup() {
+  const first = group * groupSize;
+  const last = first + groupSize;
+  displayed = items.slice(first,last);
+  items.forEach((item,index) => { item.hidden = projected && (index < first || index >= last); });
+  position.textContent = 'Grupo ' + (group + 1) + ' de ' + total;
+  measure();
+ }
+
+ view.addEventListener('click', () => {
+  projected = !projected;
+  view.setAttribute('aria-pressed', String(projected));
+  view.textContent = projected ? 'Voltar às esferas em grade' : 'Ver em outro ângulo';
+  scene.classList.toggle('is-projecting',projected);
+  projector.hidden = !projected;
+  controls.hidden = !projected;
+  if (projected) {
+   showGroup();
+   schedule();
+  } else {
+   cancelAnimationFrame(frame);
+   frame = 0;
+   lastTime = 0;
+   items.forEach(item => { item.hidden = false; });
+  }
+ });
+ previous.addEventListener('click', () => { group = (group + total - 1) % total; showGroup(); });
+ next.addEventListener('click', () => { group = (group + 1) % total; showGroup(); });
+ pause.addEventListener('click', () => {
+  paused = !paused;
+  pause.setAttribute('aria-pressed', String(paused));
+  pause.textContent = paused ? 'Retomar rotação' : 'Pausar rotação';
+  schedule();
+ });
+ scene.addEventListener('pointerover', event => {
+  if (event.pointerType === 'mouse' && event.target.closest('.skill-dome')) hovering = true;
+ });
+ scene.addEventListener('pointerout', event => {
+  if (!event.relatedTarget?.closest?.('.skill-dome')) { hovering = false; schedule(); }
+ });
+ scene.addEventListener('focusout', () => setTimeout(schedule,0));
+ detail.addEventListener('close', () => { hovering = false; schedule(); });
+ window.addEventListener('resize',measure);
+ motion.addEventListener('change', () => { pause.hidden = motion.matches; schedule(); });
+ pause.hidden = motion.matches;
+ if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(scene);
+ }
+ view.hidden = false;
 })();
 </script></body></html>
