@@ -550,7 +550,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-btn:hover{text-decoration:underline;text-underline-offset:4px}
 .sx-btn[aria-pressed="true"]{background:#244e40;color:#fff;border-color:#537865}
 .sx-btn[hidden]{display:none}
-.sx-gold{background:var(--gold,#efc24d);border-color:var(--gold,#efc24d);color:#173e35}
 .sx-speed{display:flex;align-items:center;gap:8px;min-height:44px;font-size:.875rem;color:var(--ink,#173e35)}
 .sx-speed input{width:min(35vw,9rem);accent-color:#397150}
 .sx-speed output{min-width:2.4em;font-weight:700;font-variant-numeric:tabular-nums}
@@ -570,9 +569,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-dialog ul{margin:0 0 18px;padding-inline-start:20px}
 .sx-btn:focus-visible,.sx-list summary:focus-visible{outline:3px solid var(--focus,#8c6212);outline-offset:3px}
 @media(max-width:760px){.sx-stage{height:clamp(460px,72svh,560px)}.sx-stage.is-grid{height:640px}}
-.sx-stage.is-carousel{height:clamp(560px,calc(1050px - 42vw),740px)}
 .sx-toolbar[hidden],.sx-stage[hidden],.sx-speed[hidden]{display:none}
-@media(max-width:640px){.sx-stage.is-carousel{height:clamp(850px,calc(1140px - 45vw),1000px)}}
 @media(max-width:600px){
 .sx-toolbar{gap:8px}
 .sx-modes{width:100%;flex-wrap:nowrap}
@@ -618,17 +615,15 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 
   <div class="sx-toolbar" hidden>
     <div class="sx-modes" role="group" aria-label="Modo de visualização">
-      <button type="button" class="sx-btn" data-mode="carousel" aria-pressed="true">Carrossel 3D</button>
       <button type="button" class="sx-btn" data-mode="physics" aria-pressed="false">Física</button>
-      <button type="button" class="sx-btn" data-mode="grid" aria-pressed="false">Grade arrastável</button>
+      <button type="button" class="sx-btn" data-mode="grid" aria-pressed="true">Grade arrastável</button>
     </div>
-    <button type="button" class="sx-btn sx-gold" id="sx-surprise-btn" hidden>Ver surpresa</button>
     <button type="button" class="sx-btn" id="sx-reset" hidden>Resetar grade</button>
     <label class="sx-speed">Velocidade
       <input type="range" id="sx-speed" min="0.1" max="1.5" step="0.1" value="0.5">
       <output id="sx-speed-out">0.5x</output>
     </label>
-    <button type="button" class="sx-btn" id="sx-play" aria-pressed="false">Pausar rotação</button>
+    <button type="button" class="sx-btn" id="sx-play" aria-pressed="false">Pausar movimento</button>
   </div>
 
   <div class="sx-stage" id="sx-stage" hidden>
@@ -644,16 +639,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     <form method="dialog"><button type="submit" class="sx-btn" autofocus>Fechar</button></form>
   </dialog>
 
-  <dialog id="sx-surprise" class="skill-dialog sx-dialog" aria-labelledby="sx-surprise-title">
-    <h3 id="sx-surprise-title">Você reorganizou os processos!</h3>
-    <p>Ao alterar a ordem das esferas, você mostrou exatamente o meu diferencial: adaptabilidade e flexibilidade na gestão de processos e produtos.</p>
-    <ul>
-      <li>Capacidade de reorganizar fluxos de trabalho diante de mudanças de escopo.</li>
-      <li>Visão modular de competências conectando Negócio, TI e Fiscal.</li>
-      <li>Foco em soluções customizadas para a necessidade do cliente.</li>
-    </ul>
-    <form method="dialog"><button type="submit" class="sx-btn" autofocus>Continuar explorando</button></form>
-  </dialog>
 </section>
 <section class="impact-section" id="indicadores-resultados" aria-labelledby="impact-title">
   <div class="impact-heading"><p class="eyebrow">RESULTADOS · TRANSFORMAÇÃO DIGITAL</p><h2 class="editorial-title" id="impact-title">Da mudança operacional ao resultado mensurável.</h2></div>
@@ -1456,58 +1441,32 @@ accessForm.addEventListener('submit',event=>{
 
   const $ = (id) => document.getElementById(id);
   const stage = $('sx-stage'), canvas = $('sx-canvas'), ctx = canvas.getContext('2d');
-  const dialog = $('skill-dialog'), surprise = $('sx-surprise'), hint = $('sx-hint');
+  const dialog = $('skill-dialog'), hint = $('sx-hint');
   const section = stage.closest('section');
   const modeButtons = [...section.querySelectorAll('.sx-modes [data-mode]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const st = { mode: 'carousel', playing: !reduce, speed: 0.5, resetN: 0 };
+  const st = { mode: 'grid', playing: !reduce, speed: 0.5, resetN: 0 };
 
-  let W = 0, H = 0, rot = 0, spinVel = 0, spinning = false, lastX = 0;
-  let hovered = null, dragged = null, start = { x: 0, y: 0 }, moved = false, moves = 0;
+  let W = 0, H = 0;
+  let hovered = null, dragged = null, start = { x: 0, y: 0 }, moved = false;
 
   const nodes = SKILLS.map(([name, desc]) => ({
-    name, desc, x: 0, y: 0, z: 0, r: 0, hoverT: 0, drag: false,
+    name, desc, x: 0, y: 0, r: 0, hoverT: 0, drag: false,
     vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2,
     cx: null, cy: null // posição na grade em proporção (0-1)
   }));
-
-  let route = [], routeLength = 0;
-  function prepareRoute() {
-    const rx = W / 2 - 44, ry = (H - 72) / 2 - 43;
-    route = []; routeLength = 0;
-    for (let step = 0; step <= 160; step++) {
-      const angle = step * Math.PI / 80 - Math.PI / 2;
-      const cos = Math.cos(angle), sin = Math.sin(angle);
-      const x = W / 2 + Math.sign(cos) * Math.abs(cos) ** .59 * rx;
-      const y = (H - 72) / 2 + Math.sign(sin) * Math.abs(sin) ** .59 * ry;
-      const prev = route.at(-1);
-      if (prev) routeLength += Math.hypot(x - prev.x,y - prev.y);
-      route.push({x,y,distance:routeLength});
-    }
-  }
-  function orbitPoint(fraction) {
-    const distance = ((fraction % 1 + 1) % 1) * routeLength;
-    let left = 1, right = route.length - 1;
-    while (left < right) {
-      const middle = Math.floor((left + right) / 2);
-      if (route[middle].distance < distance) left = middle + 1;
-      else right = middle;
-    }
-    const end = route[left], start = route[left - 1];
-    const t = (distance - start.distance) / (end.distance - start.distance);
-    return {x:start.x + (end.x - start.x) * t,y:start.y + (end.y - start.y) * t};
-  }
 
   // ---------- tamanho ----------
   function resize() {
     const b = stage.getBoundingClientRect();
     if (!b.width) return;
-    const d = Math.min(devicePixelRatio || 1, 2), first = W === 0;
+    const d = Math.min(devicePixelRatio || 1, 2);
+    if (W && H && (W !== b.width || H !== b.height)) {
+      nodes.forEach(n => { n.x *= b.width / W; n.y *= b.height / H; });
+    }
     W = b.width; H = b.height;
     canvas.width = W * d; canvas.height = H * d;
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    prepareRoute();
-    if (first) nodes.forEach((n,i) => Object.assign(n,orbitPoint(i / nodes.length)));
   }
   let visible = true, frameId = 0, pointer = null;
 
@@ -1520,26 +1479,20 @@ accessForm.addEventListener('submit',event=>{
   function syncUI() {
     modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === st.mode)));
     stage.classList.toggle('is-grid', st.mode === 'grid');
-    stage.classList.toggle('is-carousel', st.mode === 'carousel');
     $('sx-speed').closest('label').hidden = $('sx-play').hidden = st.mode === 'grid';
-    stage.style.touchAction = st.mode === 'carousel' ? 'pan-y' : 'none'; // no carrossel a página ainda rola na vertical
+    stage.style.touchAction = 'none';
     $('sx-reset').hidden = st.mode !== 'grid';
-    $('sx-surprise-btn').hidden = !(st.mode === 'grid' && moves >= 3);
-    $('sx-play').textContent = (st.playing ? 'Pausar ' : 'Retomar ') + (st.mode === 'physics' ? 'movimento' : 'rotação');
+    $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
     $('sx-play').setAttribute('aria-pressed', String(!st.playing));
     hint.textContent = st.mode === 'grid'
-      ? (moves >= 3 ? 'Surpresa desbloqueada! Continue reorganizando'
-                    : `Arraste uma esfera: as outras abrem espaço (${Math.min(moves, 3)}/3 para a surpresa)`)
-      : st.mode === 'carousel'
-        ? 'Toque numa esfera para ver detalhes · arraste o fundo para girar'
-        : 'Toque numa esfera para ver detalhes · arraste para jogá-la';
+      ? 'Arraste para reorganizar ou toque em uma esfera para ver os detalhes.'
+      : 'Arraste e solte uma esfera para lançá-la ou toque para ver os detalhes.';
   }
-  modeButtons.forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.mode; spinVel = 0; syncUI(); resize(); }));
-  $('sx-play').addEventListener('click', () => { st.playing = !st.playing; spinVel = 0; syncUI(); });
-  $('sx-reset').addEventListener('click', () => { moves = 0; st.resetN++; syncUI(); });
-  $('sx-surprise-btn').addEventListener('click', () => surprise.showModal());
+  modeButtons.forEach((b) => b.addEventListener('click', () => { st.mode = b.dataset.mode; syncUI(); resize(); }));
+  $('sx-play').addEventListener('click', () => { st.playing = !st.playing; syncUI(); });
+  $('sx-reset').addEventListener('click', () => { st.resetN++; });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
-  [dialog, surprise].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
   // lista invisível para teclado e leitor de tela
   $('sx-sr').append(...nodes.map((n) => {
@@ -1552,27 +1505,25 @@ accessForm.addEventListener('submit',event=>{
   const pos = (e) => { const b = canvas.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
   const hit = (p) => {
     let best = null;
-    nodes.forEach((n) => { if (Math.hypot(p.x - n.x, p.y - n.y) <= n.r && (!best || n.z >= best.z)) best = n; });
+    nodes.forEach((n) => { if (Math.hypot(p.x - n.x, p.y - n.y) <= n.r) best = n; });
     return best;
   };
 
   canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary || e.button !== 0) return;
-    pointer = e.pointerId; spinVel = 0;
+    pointer = e.pointerId;
     const p = pos(e); moved = false; start = p;
     canvas.setPointerCapture(e.pointerId);
     const h = hit(p);
     if (h) { dragged = h; h.drag = true; }
-    else if (st.mode === 'carousel') { spinning = true; lastX = p.x; }
   });
 
   canvas.addEventListener('pointermove', (e) => {
     if (pointer !== null && e.pointerId !== pointer) return;
     const p = pos(e);
-    if (spinning) { spinVel = (p.x - lastX) * 0.006; rot += spinVel; lastX = p.x; return; }
     if (!dragged) {
       hovered = hit(p);
-      canvas.style.cursor = hovered ? 'pointer' : st.mode === 'carousel' ? 'grab' : 'default';
+      canvas.style.cursor = hovered ? 'pointer' : 'default';
       return;
     }
     if (Math.abs(p.x - start.x) > 3 || Math.abs(p.y - start.y) > 3) moved = true;
@@ -1585,18 +1536,16 @@ accessForm.addEventListener('submit',event=>{
 
   const up = (e) => {
     if (pointer !== e.pointerId) return;
-    pointer = null; spinning = false;
-    if (!st.playing || reduce) spinVel = 0;
+    pointer = null;
     if (!dragged) return;
     const n = dragged; dragged = null; n.drag = false;
     if (!moved) open(n);
-    else if (st.mode === 'grid') { moves++; syncUI(); if (moves === 3) surprise.showModal(); }
   };
   canvas.addEventListener('pointerup', up);
   for (const type of ['pointercancel','lostpointercapture']) {
     canvas.addEventListener(type, (e) => {
       if (pointer !== e.pointerId) return;
-      pointer = null; spinning = false; spinVel = 0;
+      pointer = null;
       if (dragged) { dragged.drag = false; dragged = null; }
     });
   }
@@ -1620,7 +1569,6 @@ accessForm.addEventListener('submit',event=>{
 
   function drawSphere(n) {
     ctx.save();
-    ctx.globalAlpha = st.mode === 'carousel' ? 0.55 + 0.45 * ((n.z + 1) / 2) : 1;
     // sombra
     ctx.beginPath(); ctx.arc(n.x + 3, n.y + 5, n.r, 0, Math.PI * 2);
     ctx.fillStyle = 'rgba(8,30,25,.28)'; ctx.fill();
@@ -1638,13 +1586,13 @@ accessForm.addEventListener('submit',event=>{
   }
 
   // ---------- loop ----------
-  let lastMode = st.mode, lastReset = 0;
+  let lastMode = null, lastReset = 0;
 
   function frame() {
     frameId = 0;
     if (!W || !visible) return;
     frameId = requestAnimationFrame(frame);
-    if (dialog.open || surprise.open) return;
+    if (dialog.open) return;
 
     const resetPositions = st.resetN !== lastReset;
     const enteringGrid = st.mode === 'grid' && lastMode !== st.mode;
@@ -1663,27 +1611,15 @@ accessForm.addEventListener('submit',event=>{
     const padBottom = mobile ? 72 : 52;
     const N = nodes.length;
 
-    if (!spinning) {
-      if (st.playing && !hovered && !dragged) rot += 0.008 * st.speed;
-      rot += spinVel; spinVel *= 0.94;
-    }
-
     nodes.forEach((n, i) => {
       if (n.drag) return;
 
-      if (st.mode === 'carousel') {
-        const {x,y} = orbitPoint(i / N + rot / (2 * Math.PI));
-        n.z = 2 * y / (H - 72) - 1;
-        n.x += (x - n.x) * .22; n.y += (y - n.y) * .22;
-        n.r = Math.min(39, routeLength / N * .44) * (.94 + n.z * .06);
-
-      } else if (st.mode === 'grid') {
+      if (st.mode === 'grid') {
         const padTop = 20;
         const cols = Math.max(3, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
         const rows = Math.ceil(N / cols), cw = W / cols, ch = (H - padTop - padBottom) / rows;
         const tx = n.cx !== null ? n.cx * W : cw * ((i % cols) + 0.5);
         const ty = n.cy !== null ? n.cy * H : padTop + ch * (Math.floor(i / cols) + 0.5);
-        n.z = 0;
         if (resetPositions || enteringGrid) {
           n.x = tx; n.y = ty;
         } else {
@@ -1740,7 +1676,8 @@ accessForm.addEventListener('submit',event=>{
       });
     }
 
-    [...nodes].sort((a, b) => a.z - b.z).forEach(drawSphere);
+    nodes.forEach(n => { if (n !== dragged) drawSphere(n); });
+    if (dragged) drawSphere(dragged);
   }
 
   if (!ctx) return;
