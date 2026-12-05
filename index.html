@@ -544,8 +544,21 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .back-to-top[hidden]{display:none}
 @media(max-width:760px){.footer{padding-bottom:70px}}
 </style><style id="skills-spheres">
-.sx-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:14px}
-.sx-modes{display:flex;flex-wrap:wrap;gap:6px}
+.sx-toolbar{display:grid;gap:16px;margin-bottom:28px}
+.sx-intro{margin:0;font-size:clamp(.94rem,2.7vw,1.125rem);line-height:1.4;font-weight:700;color:var(--ink)}
+.sx-modes{display:grid;gap:16px;min-width:0}
+.sx-option{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:13px;row-gap:5px;align-items:center}
+.sx-option>button{justify-self:start;font-size:1rem}
+.sx-option>p{grid-column:2;margin:0;color:var(--muted);font-size:.94rem;line-height:1.45;max-width:44ch}
+.sx-orb{
+  width:38px;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(ellipse at 34% 23%,#92d6ad 0%,#3c8769 23%,#1a614c 49%,#103d31 75%,#0c3026 100%);
+  box-shadow:0 4px 7px #112c2644
+}
+.sx-option:has(button[aria-pressed="true"]) .sx-orb{outline:2px solid #d7aa4f;outline-offset:1px}
+.sx-reset-option button{text-decoration:underline;text-underline-offset:4px}
+.sx-motion{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.sx-option[hidden],.sx-motion[hidden]{display:none}
 .sx-btn{min-height:44px;padding:8px 14px;border:1px solid var(--line,#d9dfd4);border-radius:9px;background:var(--theme-surface,#f8f8f2);color:var(--ink,#173e35);font:700 .875rem Inter,Arial,sans-serif;cursor:pointer}
 .sx-btn:hover{text-decoration:underline;text-underline-offset:4px}
 .sx-btn[aria-pressed="true"]{background:#244e40;color:#fff;border-color:#537865}
@@ -571,9 +584,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 @media(max-width:760px){.sx-stage{height:clamp(460px,72svh,560px)}.sx-stage.is-grid{height:640px}}
 .sx-toolbar[hidden],.sx-stage[hidden],.sx-speed[hidden]{display:none}
 @media(max-width:600px){
-.sx-toolbar{gap:8px}
-.sx-modes{width:100%;flex-wrap:nowrap}
-.sx-modes .sx-btn{flex:1;padding:8px 4px;font-size:.78rem}
 .sx-speed{width:100%}.sx-speed input{flex:1;width:auto}
 .sx-hint{font-size:.74rem;padding:6px 11px}
 .sx-dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:18px 18px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
@@ -614,19 +624,34 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <h2 id="skills-title" class="editorial-title">Habilidades</h2>
 
   <div class="sx-toolbar" hidden>
+    <p class="sx-intro">Interaja com o painel e escolha como explorar minhas habilidades.</p>
     <div class="sx-modes" role="group" aria-label="Modo de visualização">
-      <button type="button" class="sx-btn" data-mode="physics" aria-pressed="false">Física</button>
-      <button type="button" class="sx-btn" data-mode="grid" aria-pressed="true">Grade arrastável</button>
+      <div class="sx-option">
+        <span class="sx-orb" aria-hidden="true"></span>
+        <button type="button" class="sx-btn" data-mode="grid" aria-pressed="true" aria-describedby="sx-grid-desc">Grade arrastável</button>
+        <p id="sx-grid-desc">Arraste as esferas e reorganize as habilidades do seu jeito.</p>
+      </div>
+      <div class="sx-option">
+        <span class="sx-orb" aria-hidden="true"></span>
+        <button type="button" class="sx-btn" data-mode="physics" aria-pressed="false" aria-describedby="sx-physics-desc">Física</button>
+        <p id="sx-physics-desc">Solte as esferas e veja como elas se movimentam e colidem.</p>
+      </div>
     </div>
-    <button type="button" class="sx-btn" id="sx-reset" hidden>Resetar grade</button>
-    <label class="sx-speed">Velocidade
-      <input type="range" id="sx-speed" min="0.1" max="1.5" step="0.1" value="0.5">
-      <output id="sx-speed-out">0.5x</output>
-    </label>
-    <button type="button" class="sx-btn" id="sx-play" aria-pressed="false">Pausar movimento</button>
+    <div class="sx-option sx-reset-option" hidden>
+      <span class="sx-orb" aria-hidden="true"></span>
+      <button type="button" class="sx-btn" id="sx-reset" aria-describedby="sx-reset-desc">Resetar grade</button>
+      <p id="sx-reset-desc">Volte tudo para o lugar com um clique.</p>
+    </div>
+    <div class="sx-motion">
+      <label class="sx-speed">Velocidade
+        <input type="range" id="sx-speed" min="0.1" max="1.5" step="0.1" value="0.5">
+        <output id="sx-speed-out">0.5x</output>
+      </label>
+      <button type="button" class="sx-btn" id="sx-play" aria-pressed="false">Pausar movimento</button>
+    </div>
   </div>
 
-  <div class="sx-stage" id="sx-stage" hidden>
+    <div class="sx-stage" id="sx-stage" hidden>
     <canvas class="sx-canvas" id="sx-canvas" aria-label="Esferas interativas de habilidades. A lista completa está disponível para leitores de tela."></canvas>
     <p class="sx-hint" id="sx-hint" aria-live="polite"></p>
   </div>
@@ -1480,9 +1505,9 @@ accessForm.addEventListener('submit',event=>{
   function syncUI() {
     modeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mode === st.mode)));
     stage.classList.toggle('is-grid', st.mode === 'grid');
-    $('sx-speed').closest('label').hidden = $('sx-play').hidden = st.mode === 'grid';
+    $('sx-speed').closest('.sx-motion').hidden = st.mode === 'grid';
     stage.style.touchAction = 'none';
-    $('sx-reset').hidden = st.mode !== 'grid';
+    $('sx-reset').closest('.sx-reset-option').hidden = st.mode !== 'grid';
     $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
     $('sx-play').setAttribute('aria-pressed', String(!st.playing));
     hint.textContent = st.mode === 'grid'
@@ -1569,20 +1594,38 @@ accessForm.addEventListener('submit',event=>{
   }
 
   function drawSphere(n) {
+    const {x,y,r} = n;
     ctx.save();
-    // sombra
-    ctx.beginPath(); ctx.arc(n.x + 3, n.y + 5, n.r, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(8,30,25,.28)'; ctx.fill();
-    // corpo 3D (mesmo gradiente verde das bolinhas do portfólio)
-    const g = ctx.createRadialGradient(n.x - n.r * 0.3, n.y - n.r * 0.3, n.r * 0.08, n.x, n.y, n.r);
-    g.addColorStop(0, '#729983'); g.addColorStop(0.35, '#2b5949'); g.addColorStop(0.75, '#193d33'); g.addColorStop(1, '#112c26');
-    ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
-    ctx.lineWidth = n.drag ? 3 : 1.5;
-    ctx.strokeStyle = n.drag ? '#efc24d' : 'rgba(255,255,255,.45)'; ctx.stroke();
-    // reflexo
-    ctx.beginPath(); ctx.arc(n.x - n.r * 0.35, n.y - n.r * 0.35, n.r * 0.22, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
-    label(n.name, n.x, n.y, n.r);
+    ctx.translate(x + r * .07, y + r * .96);
+    ctx.scale(1,.25);
+    const shadow = ctx.createRadialGradient(0,0,0,0,0,r * 1.12);
+    shadow.addColorStop(0,'#102f30a0');
+    shadow.addColorStop(.6,'#102f3040');
+    shadow.addColorStop(1,'#102f3000');
+    ctx.fillStyle = shadow;
+    ctx.beginPath(); ctx.arc(0,0,r * 1.12,0,Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    const body = ctx.createRadialGradient(x - r * .29,y - r * .31,r * .05,x,y,r);
+    body.addColorStop(0,'#9ddcbd');
+    body.addColorStop(.28,'#458c73');
+    body.addColorStop(.59,'#1a614d');
+    body.addColorStop(.83,'#124437');
+    body.addColorStop(1,'#0b3428');
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI * 2); ctx.fillStyle = body; ctx.fill();
+    ctx.save(); ctx.clip();
+    const gloss = ctx.createLinearGradient(x,y-r,x,y);
+    gloss.addColorStop(0,'#adf2c73d');
+    gloss.addColorStop(1,'#adf2c715');
+    ctx.beginPath(); ctx.ellipse(x-r*.1,y-r*.52,r*.75,r*.40,-.20,0,Math.PI*2);
+    ctx.fillStyle = gloss; ctx.fill();
+    ctx.restore();
+    if (n.drag) {
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = '#efc24d'; ctx.stroke();
+    }
+    label(n.name,x,y,r);
     ctx.restore();
   }
 
@@ -1617,7 +1660,7 @@ accessForm.addEventListener('submit',event=>{
 
       if (st.mode === 'grid') {
         const padTop = 20;
-        const cols = Math.max(3, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
+        const cols = W >= 265 && W < 500 ? 4 : Math.max(3, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
         const rows = Math.ceil(N / cols), cw = W / cols, ch = (H - padTop - padBottom) / rows;
         const tx = n.cx !== null ? n.cx * W : cw * ((i % cols) + 0.5);
         const ty = n.cy !== null ? n.cy * H : padTop + ch * (Math.floor(i / cols) + 0.5);
