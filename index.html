@@ -1634,7 +1634,7 @@ accessForm.addEventListener('submit',event=>{
     soundStarting = true;
     try {
       if (!impactGain) prepareImpactSound();
-      impactGain.gain.value = .20;
+      impactGain.gain.value = .24;
       await audio.resume();
     } catch {
       // A interação visual continua quando o navegador não libera o áudio.
@@ -1647,7 +1647,7 @@ accessForm.addEventListener('submit',event=>{
     soundButton.hidden = false;
     soundButton.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      if (impactGain) impactGain.gain.value = soundEnabled ? .20 : 0;
+      if (impactGain) impactGain.gain.value = soundEnabled ? .24 : 0;
       soundButton.setAttribute('aria-pressed', String(soundEnabled));
       soundButton.title = (soundEnabled ? 'Silenciar' : 'Ativar') + ' som das colisões';
       if (soundEnabled) unlockImpactSound();
