@@ -130,9 +130,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-message-user .chat-message-content{justify-content:flex-end}
 #telas-whatsapp .chat-message .bubble{box-sizing:border-box;margin-top:8px;padding:7px 9px;text-align:left;font-size:clamp(12px,1.3vw,14px);line-height:1.38}
 .chat-cnpj{display:inline-block;font-family:ui-monospace,monospace;white-space:nowrap}
-.chat-message[hidden],.chat-loop-toggle[hidden]{display:none}
-.chat-loop-toggle{margin-top:12px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--theme-surface);color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
-.chat-loop-toggle:focus-visible{outline:3px solid var(--focus,#8c6212);outline-offset:3px}
+.chat-message[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){
  #telas-whatsapp .chat-transcript.is-playing .chat-message:not([hidden]){animation:chat-message-rise .56s ease-out both}
  #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing 1.65s steps(18,end) .38s both}
@@ -827,7 +825,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="chat-message" data-chat-wait="4400"><span class="chat-message-content"><span class="bubble incoming">Que bom que você voltou, já tenho seus dados!<br>Então vamos continuar.</span></span></span>
   <span class="chat-message" data-chat-wait="5600"><span class="chat-message-content"><span class="bubble incoming">Sobre qual assunto você quer falar?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
  </span>
-</div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p><button type="button" class="chat-loop-toggle" aria-controls="chat-demo-transcript" hidden>Pausar animação</button></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
+</div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
   <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da importação no ERP Oracle R12">
     <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
     <span class="import-cover-art" aria-hidden="true">
@@ -1916,8 +1914,7 @@ accessForm.addEventListener('submit',event=>{
 <script>
 (() => {
  const transcript = document.getElementById('chat-demo-transcript');
- const toggle = document.querySelector('.chat-loop-toggle');
- if (!transcript || !toggle || !('IntersectionObserver' in window)) return;
+ if (!transcript || !('IntersectionObserver' in window)) return;
 
  const thread = transcript.querySelector('.chat-thread');
  if (!thread) return;
@@ -1925,7 +1922,7 @@ accessForm.addEventListener('submit',event=>{
  const loopStart = messages.findIndex(message => message.hasAttribute('data-chat-loop-start'));
  if (loopStart < 0) return;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
- let index = 0, timer = null, inView = false, paused = false, replaying = false;
+ let index = 0, timer = null, inView = false, replaying = false;
 
  function showNext() {
   timer = null;
@@ -1946,13 +1943,12 @@ accessForm.addEventListener('submit',event=>{
  function schedule(delay) {
   clearTimeout(timer);
   timer = null;
-  if (inView && !paused && !motion.matches && !document.hidden) {
+  if (inView && !motion.matches && !document.hidden) {
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
   }
  }
 
  function syncMotion() {
-  toggle.hidden = motion.matches;
   if (motion.matches && !replaying) {
    messages.forEach(message => { message.hidden = false; });
    index = messages.length;
@@ -1960,11 +1956,6 @@ accessForm.addEventListener('submit',event=>{
   schedule();
  }
 
- toggle.addEventListener('click', () => {
-  paused = !paused;
-  toggle.textContent = paused ? 'Retomar animação' : 'Pausar animação';
-  schedule();
- });
  new IntersectionObserver(([entry]) => {
   inView = entry.intersectionRatio >= .5;
   schedule();
