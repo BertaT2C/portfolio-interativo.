@@ -1920,8 +1920,10 @@ accessForm.addEventListener('submit',event=>{
  if (!transcript || !toggle || !('IntersectionObserver' in window)) return;
 
  const thread = transcript.querySelector('.chat-thread');
+ if (!thread) return;
  const messages = [...thread.querySelectorAll('.chat-message')];
  const loopStart = messages.findIndex(message => message.hasAttribute('data-chat-loop-start'));
+ if (loopStart < 0) return;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  let index = 0, timer = null, inView = false, paused = false, replaying = false;
 
