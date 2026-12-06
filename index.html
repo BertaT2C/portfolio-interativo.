@@ -130,14 +130,12 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-message-user .chat-message-content{justify-content:flex-end}
 #telas-whatsapp .chat-message .bubble{box-sizing:border-box;margin-top:8px;padding:7px 9px;text-align:left;font-size:clamp(12px,1.3vw,14px);line-height:1.38}
 .chat-cnpj{display:inline-block;font-family:ui-monospace,monospace;white-space:nowrap}
+.chat-message[hidden],.chat-loop-toggle[hidden]{display:none}
+.chat-loop-toggle{margin-top:12px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--theme-surface);color:var(--ink);font:inherit;font-size:.86rem;font-weight:700;cursor:pointer}
+.chat-loop-toggle:focus-visible{outline:3px solid var(--focus,#8c6212);outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){
- #telas-whatsapp .chat-transcript.is-playing .chat-message{animation:chat-message-rise .38s ease-out var(--chat-delay,.15s) both}
- #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(2){--chat-delay:.75s}
- #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(3){--chat-delay:1.50s}
- #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(4){--chat-delay:2.65s}
- #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(5){--chat-delay:3.55s}
- #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(6){--chat-delay:4.42s}
- #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing .85s steps(18,end) 1.75s both}
+ #telas-whatsapp .chat-transcript.is-playing .chat-message:not([hidden]){animation:chat-message-rise .56s ease-out both}
+ #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing 1.65s steps(18,end) .38s both}
 }
 @keyframes chat-message-rise{
  from{grid-template-rows:0fr;opacity:0;transform:translateY(8px)}
@@ -813,16 +811,23 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </div>
 </section>
 <section id="projetos" aria-labelledby="featured-title">
-<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><button type="button" class="chat-preview" id="telas-whatsapp" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript">
+<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><button type="button" class="chat-preview" id="telas-whatsapp" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
  <span class="chat-thread">
-  <span class="chat-message chat-message-user"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
-  <span class="chat-message"><span class="chat-message-content"><span class="bubble incoming">Olá! Boas vindas ao WhatsApp<br>Para seguir com o atendimento valide seu acesso.</span></span></span>
-  <span class="chat-message chat-message-user"><span class="chat-message-content"><span class="bubble outgoing"><span class="chat-cnpj">43.823.338/0005-67</span></span></span></span>
-  <span class="chat-message"><span class="chat-message-content"><span class="bubble incoming">Que bom tê-lo por aqui. Sobre qual assunto quer tratar hoje?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
-  <span class="chat-message chat-message-user"><span class="chat-message-content"><span class="bubble outgoing">Seguro Auto</span></span></span>
-  <span class="chat-message"><span class="chat-message-content"><span class="bubble incoming">Escolha uma das opções<span class="chat-option"><span aria-hidden="true">→</span>Abrir Sinistro</span><span class="chat-option"><span aria-hidden="true">→</span>Acompanhar sinistro</span><span class="chat-option"><span aria-hidden="true">←</span>Voltar</span></span></span></span>
+  <span class="chat-message chat-message-user" data-chat-wait="1700"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
+  <span class="chat-message" data-chat-wait="3700"><span class="chat-message-content"><span class="bubble incoming">Olá! Boas vindas ao WhatsApp<br>Para seguir com o atendimento valide seu acesso.</span></span></span>
+  <span class="chat-message chat-message-user" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble outgoing"><span class="chat-cnpj">43.823.338/0005-67</span></span></span></span>
+  <span class="chat-message" data-chat-wait="3500"><span class="chat-message-content"><span class="bubble incoming">Que bom tê-lo por aqui. Sobre qual assunto quer tratar hoje?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
+  <span class="chat-message chat-message-user" data-chat-wait="2200"><span class="chat-message-content"><span class="bubble outgoing">Seguro Auto</span></span></span>
+  <span class="chat-message" data-chat-wait="4500"><span class="chat-message-content"><span class="bubble incoming">Escolha uma das opções<span class="chat-option"><span aria-hidden="true">→</span>Abrir Sinistro</span><span class="chat-option"><span aria-hidden="true">→</span>Acompanhar sinistro</span><span class="chat-option"><span aria-hidden="true">←</span>Voltar</span></span></span></span>
+  <span class="chat-message" data-chat-wait="2400"><span class="chat-message-content"><span class="bubble incoming">Estamos aguardando sua resposta</span></span></span>
+  <span class="chat-message" data-chat-wait="4000"><span class="chat-message-content"><span class="bubble incoming">Escolha um assunto que quer mais informações sobre Seguro Auto.</span></span></span>
+  <span class="chat-message" data-chat-wait="3500" data-chat-loop-start><span class="chat-message-content"><span class="bubble incoming">Seu atendimento foi encerrado por falta de resposta</span></span></span>
+  <span class="chat-message" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble incoming">Pra começar, é só chamar por aqui</span></span></span>
+  <span class="chat-message chat-message-user" data-chat-wait="1900"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
+  <span class="chat-message" data-chat-wait="4400"><span class="chat-message-content"><span class="bubble incoming">Que bom que você voltou, já tenho seus dados<br>Então vamos continuar</span></span></span>
+  <span class="chat-message" data-chat-wait="5600"><span class="chat-message-content"><span class="bubble incoming">Sobre qual assunto você quer falar?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
  </span>
-</div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
+</div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p><button type="button" class="chat-loop-toggle" aria-controls="chat-demo-transcript" hidden>Pausar animação</button></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
   <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da importação no ERP Oracle R12">
     <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
     <span class="import-cover-art" aria-hidden="true">
@@ -1910,10 +1915,54 @@ accessForm.addEventListener('submit',event=>{
 </script>
 <script>
 (() => {
- const transcript = document.querySelector('#telas-whatsapp .chat-transcript');
- if (!transcript || !('IntersectionObserver' in window)) return;
+ const transcript = document.getElementById('chat-demo-transcript');
+ const toggle = document.querySelector('.chat-loop-toggle');
+ if (!transcript || !toggle || !('IntersectionObserver' in window)) return;
+
+ const messages = [...transcript.querySelectorAll('.chat-message')];
+ const loopStart = messages.findIndex(message => message.hasAttribute('data-chat-loop-start'));
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ let index = 0, timer = null, inView = false, paused = false;
+
+ function showNext() {
+  timer = null;
+  if (index === messages.length) {
+   messages.forEach(message => { message.hidden = true; });
+   index = loopStart;
+  }
+
+  const message = messages[index++];
+  message.hidden = false;
+  schedule(Number(message.dataset.chatWait));
+ }
+
+ function schedule(delay) {
+  clearTimeout(timer);
+  timer = null;
+  if (inView && !paused && !motion.matches && !document.hidden) {
+   timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
+  }
+ }
+
+ function syncMotion() {
+  index = 0;
+  toggle.hidden = motion.matches;
+  transcript.classList.toggle('is-playing', !motion.matches);
+  messages.forEach(message => { message.hidden = !motion.matches; });
+  schedule();
+ }
+
+ toggle.addEventListener('click', () => {
+  paused = !paused;
+  toggle.textContent = paused ? 'Retomar animação' : 'Pausar animação';
+  schedule();
+ });
  new IntersectionObserver(([entry]) => {
-  transcript.classList.toggle('is-playing', entry.intersectionRatio >= .5);
+  inView = entry.intersectionRatio >= .5;
+  schedule();
  }, {threshold: .5}).observe(transcript);
+ document.addEventListener('visibilitychange', () => schedule());
+ motion.addEventListener('change', syncMotion);
+ syncMotion();
 })();
 </script></body></html>
