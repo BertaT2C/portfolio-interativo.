@@ -116,7 +116,28 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 @media(max-width:760px){.audit-cover{min-height:300px;padding:26px 20px;grid-template-columns:1fr;gap:0}.audit-illustration{height:160px;width:100%;max-width:330px;margin:16px auto 0}.audit-cover-copy{gap:8px}.audit-cover-copy strong{font-size:25px}.about-me p,.about-me .typing-paragraph{font-size:18px;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){.audit-gear,.audit-comparison figure img{animation:none!important}}
 </style><style id="portfolio-requested-adjustments">.project-illustration{display:block;width:150px;height:116px;max-width:100%;flex-shrink:0}.contact-options a,.contact-options a span,[data-theme="dark"] .contact-options a,[data-theme="dark"] .contact-options a span{color:#173e35}.contact-options a{background:#e5ecdc;border-radius:7px;padding:12px 14px;border-bottom-color:#a6bcab}.contact-options a:hover{background:#d4e2d7}.contact-options a span{font-weight:700}.hero-cta a{position:relative;z-index:1}@media(max-width:480px){.project-illustration{width:108px;height:110px}}</style>
-<style id="recruiter-readability-tweaks">.skills-grid>article.skill-block:first-of-type{order:-1}.chat-top{display:flex;align-items:center;gap:12px}.chat-top>span:last-child{display:flex;flex-direction:column;gap:3px}.audit-cover-copy small{display:block;margin-top:3px}.gmo-phases button{row-gap:10px}.gmo-phases button strong+small{display:block;margin-top:3px}</style><style id="impact-results-styles">
+<style id="recruiter-readability-tweaks">.skills-grid>article.skill-block:first-of-type{order:-1}.chat-top{display:flex;align-items:center;gap:12px}.chat-top>span:last-child{display:flex;flex-direction:column;gap:3px}.audit-cover-copy small{display:block;margin-top:3px}.gmo-phases button{row-gap:10px}.gmo-phases button strong+small{display:block;margin-top:3px}</style><style id="chat-transcript-styles">
+#telas-whatsapp .chat-transcript{box-sizing:border-box;min-height:172px;justify-content:flex-end;gap:0;padding:6px 9px 10px}
+.chat-message{display:grid;grid-template-rows:1fr}
+.chat-message-content{display:flex;min-height:0;overflow:hidden}
+.chat-message-user .chat-message-content{justify-content:flex-end}
+#telas-whatsapp .chat-message .bubble{box-sizing:border-box;margin-top:8px;padding:7px 9px;text-align:left;line-height:1.38}
+.chat-cnpj{display:inline-block;font-family:ui-monospace,monospace;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ #telas-whatsapp .chat-transcript.is-playing .chat-message{animation:chat-message-rise .38s ease-out var(--chat-delay,.15s) both}
+ #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(2){--chat-delay:1.1s}
+ #telas-whatsapp .chat-transcript.is-playing .chat-message:nth-child(3){--chat-delay:2.4s}
+ #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing 1.3s steps(18,end) 2.7s both}
+}
+@keyframes chat-message-rise{
+ from{grid-template-rows:0fr;opacity:0;transform:translateY(8px)}
+ to{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
+}
+@keyframes chat-cnpj-typing{
+ from{clip-path:inset(0 100% 0 0)}
+ to{clip-path:inset(0)}
+}
+</style><style id="impact-results-styles">
 .impact-section{padding:70px 0 76px}
 .impact-intro{max-width:760px;color:var(--muted);font-size:14px;line-height:1.7;margin:-4px 0 28px}
 .impact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
@@ -782,7 +803,11 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </div>
 </section>
 <section id="projetos" aria-labelledby="featured-title">
-<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><button type="button" class="chat-preview" id="telas-whatsapp" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body"><span class="bubble incoming">Olá! Como posso ajudar?</span><span class="bubble outgoing">Quero acessar meus serviços.</span><span class="bubble incoming">Escolha o que você precisa:<br><b>Boletos · Serviços · Atendimento</b></span></div><span class="chat-foot">Representação da jornada de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
+<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><button type="button" class="chat-preview" id="telas-whatsapp" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript">
+  <span class="chat-message chat-message-user"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
+  <span class="chat-message"><span class="chat-message-content"><span class="bubble incoming">Olá! Boas vindas ao WhatsApp<br>Para seguir com o atendimento valide seu acesso.</span></span></span>
+  <span class="chat-message chat-message-user"><span class="chat-message-content"><span class="bubble outgoing"><span class="chat-cnpj">43.823.338/0005-67</span></span></span></span>
+</div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
   <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da importação no ERP Oracle R12">
     <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
     <span class="import-cover-art" aria-hidden="true">
@@ -1866,5 +1891,14 @@ accessForm.addEventListener('submit',event=>{
       else if (!frameId) frameId = requestAnimationFrame(frame);
     }).observe(stage);
   }
+})();
+</script>
+<script>
+(() => {
+ const transcript = document.querySelector('#telas-whatsapp .chat-transcript');
+ if (!transcript || !('IntersectionObserver' in window)) return;
+ new IntersectionObserver(([entry]) => {
+  transcript.classList.toggle('is-playing', entry.intersectionRatio >= .5);
+ }, {threshold: .5}).observe(transcript);
 })();
 </script></body></html>
