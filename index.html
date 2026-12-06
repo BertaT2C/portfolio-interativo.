@@ -185,6 +185,8 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .impact-project-grid .channel-impact{background:#173e35;color:#f4f6eb;border:0;border-radius:12px;padding:20px;margin:22px 0}
 .impact-project-grid .channel-impact>strong{color:#efcf78;font:500 clamp(55px,7vw,90px)/1 Georgia,serif}
 .impact-project-grid .channel-impact b,.impact-project-grid .channel-impact small{color:#f4f6eb}
+#resultado-rpa-transferencias .channel-impact{flex-wrap:wrap}
+#resultado-rpa-transferencias .channel-impact>strong{font-size:clamp(44px,6vw,70px)}
 .channel-impact b{font-size:16px;line-height:1.45}
 .oracle-stage-controls,.process-controls{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px}
 .oracle-stage-controls{margin-top:20px}
@@ -741,6 +743,16 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
       <p class="impact-project-lead">O processamento dos arquivos de auditoria, antes manual, passou a ser automatizado.</p>
       <div class="channel-impact"><strong>70%</strong><div><b>do processo automatizado</b><small>Os 30% restantes envolvem conferência humana e tratamento de exceções.</small></div></div>
       <div class="impact-contribution"><span>GANHO QUALITATIVO</span><p>A equipe deixou de executar o processamento de rotina e passou a focar na conferência. O responsável baixa o arquivo do OneDrive, verifica as informações e, se identificar alguma inconsistência, solicita o reprocessamento à TI.</p></div>
+    </article>
+    <article class="impact-project-card" id="resultado-rpa-transferencias" aria-labelledby="rpa-transferencias-title">
+      <div class="impact-card-kicker"><span>AUTOMAÇÃO FISCAL</span><span>RPA</span></div>
+      <h3 id="rpa-transferencias-title">Lançamento de notas fiscais de transferência com RPA</h3>
+      <p class="impact-project-lead">A automação foi desenhada para extrair os arquivos XML e registrar a entrada das notas fiscais no sistema de gestão.</p>
+      <div class="channel-impact">
+        <strong>20h25</strong>
+        <div><b>de trabalho manual estimado por mês</b><small>175 lançamentos por mês × 7 minutos por nota.</small></div>
+      </div>
+      <div class="impact-contribution"><span>CAPACIDADE ANTES DA AUTOMAÇÃO</span><p>O esforço mapeado equivalia a 0,18 FTE, cerca de 18% da capacidade de uma pessoa em tempo integral, considerando a ociosidade prevista no cálculo.</p></div>
     </article>
   </div>
 </section>
