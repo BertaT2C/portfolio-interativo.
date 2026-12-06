@@ -568,10 +568,22 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-panel[hidden]{display:none}
 .sx-panel-actions{display:flex;justify-content:flex-end;padding:6px;pointer-events:none}
 .sx-panel-actions:has(.sx-interact[aria-pressed="true"]){position:sticky;top:8px;z-index:5}
-.sx-btn.sx-interact{pointer-events:auto;min-height:44px;padding:6px 12px;font-size:.875rem;background:var(--theme-surface,#f8f8f2);color:var(--ink);border-color:var(--line)}
+.sx-btn.sx-interact{display:inline-flex;align-items:center;gap:8px;pointer-events:auto;min-height:44px;padding:6px 14px;font-size:.875rem;background:#f8ce70;color:#302006;border-color:#bd8524;box-shadow:0 3px 10px #ba851f38}
+.sx-btn.sx-interact:hover{background:#ffdc89}
+.sx-interact svg{width:18px;height:18px;flex:none}
+.sx-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;padding:0 6px;list-style:none;color:var(--ink);font-size:.78rem}
+.sx-legend li{display:inline-flex;align-items:center;gap:6px}
+.sx-legend li::before{content:"";width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--skill-light),var(--skill-dark));box-shadow:0 0 0 1px var(--line)}
+.sx-category-produto{--skill-light:#4a5c9c;--skill-dark:#172042}
+.sx-category-sistemas{--skill-light:#2f6a5d;--skill-dark:#0c2923}
+.sx-category-tech{--skill-light:#674b94;--skill-dark:#25173d}
+.sx-dialog .sx-category-tag{display:inline-block;margin:0 0 10px;padding:4px 9px;border-radius:999px;background:linear-gradient(135deg,var(--skill-light),var(--skill-dark));color:#fff;font-size:.75rem;font-weight:700}
+.sx-detail-impact{padding:12px;border:1px solid var(--line);border-radius:10px}
+.sx-dialog .sx-detail-impact p{margin:4px 0 0}
+.sx-dialog .sx-detail-impact{margin:0 0 16px}
 .sx-btn.sx-interact[aria-pressed="true"]{background:#1d6248;color:#fff;border-color:#184a38;box-shadow:0 3px 9px #103b3438}
-.sx-stage{position:relative;height:clamp(480px,68vh,580px);overflow:hidden;border-radius:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.sx-stage.is-grid{height:clamp(600px,82vh,680px)}
+.sx-stage{position:relative;height:clamp(545px,74vh,660px);overflow:hidden;border-radius:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.sx-stage.is-grid{height:clamp(735px,94vh,810px)}
 .sx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sx-hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:94%;margin:0;padding:7px 14px;border-radius:14px;background:#173e35e6;color:#fff;font-size:.8rem;font-weight:600;text-align:center;pointer-events:none}
 .sx-list{margin-top:12px;color:var(--ink)}
@@ -585,7 +597,8 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-dialog p{margin:0 0 18px}
 .sx-dialog ul{margin:0 0 18px;padding-inline-start:20px}
 .sx-btn:focus-visible,.sx-list summary:focus-visible{outline:3px solid var(--focus,#8c6212);outline-offset:3px}
-@media(max-width:760px){.sx-stage{height:clamp(460px,72svh,560px)}.sx-stage.is-grid{height:640px}}
+@media(max-width:760px){.sx-stage{height:clamp(510px,78svh,620px)}.sx-stage.is-grid{height:clamp(860px,248vw,1090px)}}
+@media(min-width:500px) and (max-width:760px){.sx-stage.is-grid{height:820px}}
 .sx-toolbar[hidden],.sx-stage[hidden],.sx-speed[hidden]{display:none}
 @media(max-width:600px){
 .sx-speed{width:100%}.sx-speed input{flex:1;width:auto}
@@ -651,8 +664,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 
     <div class="sx-panel" hidden>
     <div class="sx-panel-actions">
-      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false">Iniciar interação</button>
+      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span id="sx-interact-label">Iniciar interação</span></button>
     </div>
+    <ul class="sx-legend" aria-label="Categorias das habilidades">
+      <li class="sx-category-produto">Produto &amp; Processos</li>
+      <li class="sx-category-sistemas">Sistemas &amp; Negócios</li>
+      <li class="sx-category-tech">IA &amp; Tech</li>
+    </ul>
     <div class="sx-stage" id="sx-stage">
       <canvas class="sx-canvas" id="sx-canvas" aria-label="Esferas interativas de habilidades. A lista completa também está disponível abaixo do painel."></canvas>
       <p class="sx-hint" id="sx-hint" aria-live="polite"></p>
@@ -662,8 +680,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <details class="sx-list"><summary>Ver habilidades em lista</summary><ul id="sx-sr"></ul></details>
 
   <dialog id="skill-dialog" class="skill-dialog sx-dialog" aria-labelledby="skill-dialog-title">
+    <p id="skill-dialog-category" class="sx-category-tag"></p>
     <h3 id="skill-dialog-title"></h3>
     <p id="skill-dialog-description"></p>
+    <div class="sx-detail-impact">
+      <strong>Impacto na prática</strong>
+      <p id="skill-dialog-impact"></p>
+    </div>
     <form method="dialog"><button type="submit" class="sx-btn" autofocus>Fechar</button></form>
   </dialog>
 
@@ -1441,31 +1464,36 @@ accessForm.addEventListener('submit',event=>{
 })();
 </script><script>
 (() => {
+  const CATEGORIES = {
+    produto: {"name":"Produto & Processos","colors":["#4a5c9c","#3c4d87","#2e3e74","#222e59","#172042"],"rim":"#b3c6ff"},
+    sistemas: {"name":"Sistemas & Negócios","colors":["#2f6a5d","#24594e","#1b493f","#12372f","#0c2923"],"rim":"#a2ecd8"},
+    tech: {"name":"IA & Tech","colors":["#674b94","#563c81","#442e6a","#342154","#25173d"],"rim":"#dcc1ff"}
+  };
   const SKILLS = [
-    ['Discovery','Conduzo entrevistas, mapeio jornadas e valido com os usuários quais problemas precisam ser resolvidos antes de definir a solução.'],
-    ['Backlog','Organizo e priorizo histórias, regras e melhorias com as áreas de negócio e o time técnico. Refino os itens antes de entrarem em desenvolvimento.'],
-    ['Jira','Registro histórias, critérios de aceite e bugs. Acompanho o andamento das entregas e as pendências de homologação.'],
-    ['Roadmap','Organizo iniciativas por prioridade e dependências, alinhando a sequência das entregas com negócio e tecnologia.'],
-    ['Confluence','Documento decisões, requisitos e regras de negócio para manter a equipe alinhada ao longo do projeto.'],
-    ['Requisitos e BDD','Traduzo regras de negócio em critérios de aceite e cenários BDD para orientar o desenvolvimento e a homologação.'],
-    ['BPMN','Modelo o fluxo atual e o proposto para explicitar decisões, responsabilidades e exceções do processo.'],
-    ['Bizagi','Desenho e reviso processos em BPMN, incluindo pontos de decisão e caminhos de exceção.'],
-    ['Miro','Organizo descobertas e mapeio jornadas, processos e pontos de melhoria em quadros colaborativos.'],
-    ['Mural','Uso quadros colaborativos para reunir contribuições, organizar achados e apoiar discussões com as equipes.'],
-    ['Testes','Preparo e executo cenários de teste com base nas regras de negócio, registro divergências e acompanho as correções.'],
-    ['Homologação','Valido as entregas com os usuários, conferindo se os fluxos e as regras atendem aos critérios de aceite.'],
-    ['Gestão de mudanças','Identifico impactos, organizo a comunicação e apoio o treinamento e a adoção pelas equipes.'],
-    ['API','Mapeio os dados que precisam circular entre sistemas, as regras de validação e os tratamentos de exceção.'],
-    ['RPA','Mapeio tarefas repetitivas e documento regras e exceções para orientar a automação de rotinas fiscais e financeiras.'],
-    ['ERP Oracle','Apoiei a implantação na Toyota, com testes, homologação e treinamento em processos de compras, logística e fiscal.'],
-    ['Protheus','Mapeio as interfaces com o ERP para entender de onde vêm os dados e como são usados no processo.'],
-    ['Synchro Fiscal','Apoiei a validação das informações fiscais integradas ao Oracle ERP R12.'],
-    ['Softway Comex','Mapeei as trocas de dados do fluxo de importação entre comércio exterior e o ERP.'],
-    ['SQL','Faço consultas para conferir dados, investigar divergências e apoiar a validação de regras.'],
-    ['ChatGPT','Uso IA generativa para organizar descobertas, sintetizar informações e revisar rascunhos de requisitos.'],
-    ['Claude','Uso o Claude como apoio no dia a dia e estou aprofundando meus estudos na ferramenta.'],
-    ['Lovable','Crio protótipos para materializar uma ideia e facilitar a conversa sobre a solução.'],
-    ['GitHub','Uso controle de versão para acompanhar alterações e a evolução do portfólio e de seus projetos.']
+    ["Discovery","Conduzo entrevistas, mapeio jornadas e valido com os usuários quais problemas precisam ser resolvidos antes de definir a solução.","produto","Ajuda a validar a necessidade antes de investir no desenvolvimento e reduz o risco de retrabalho."],
+    ["Backlog","Organizo e priorizo histórias, regras e melhorias com as áreas de negócio e o time técnico. Refino os itens antes de entrarem em desenvolvimento.","produto","Direciona o esforço da equipe para as entregas de maior valor e torna as prioridades visíveis."],
+    ["Jira","Registro histórias, critérios de aceite e bugs. Acompanho o andamento das entregas e as pendências de homologação.","produto","Facilita identificar bloqueios e acompanhar pendências até a validação da entrega."],
+    ["Roadmap","Organizo iniciativas por prioridade e dependências, alinhando a sequência das entregas com negócio e tecnologia.","produto","Ajuda a antecipar dependências e a negociar a sequência das entregas."],
+    ["Confluence","Documento decisões, requisitos e regras de negócio para manter a equipe alinhada ao longo do projeto.","produto","Preserva o contexto das decisões e dá à equipe uma referência comum para consultar."],
+    ["Requisitos e BDD","Traduzo regras de negócio em critérios de aceite e cenários BDD para orientar o desenvolvimento e a homologação.","produto","Reduz interpretações divergentes e dá à equipe uma base objetiva para validar a entrega."],
+    ["BPMN","Modelo o fluxo atual e o proposto para explicitar decisões, responsabilidades e exceções do processo.","produto","Torna gargalos e exceções visíveis antes de propor mudanças no processo."],
+    ["Bizagi","Desenho e reviso processos em BPMN, incluindo pontos de decisão e caminhos de exceção.","produto","Facilita a revisão do fluxo com quem o executa e ajuda a identificar lacunas nas regras."],
+    ["Miro","Organizo descobertas e mapeio jornadas, processos e pontos de melhoria em quadros colaborativos.","produto","Acelera o alinhamento sobre a jornada e torna as oportunidades de melhoria mais visíveis."],
+    ["Mural","Uso quadros colaborativos para reunir contribuições, organizar achados e apoiar discussões com as equipes.","produto","Reúne contribuições em um só lugar e facilita comparar propostas antes de decidir."],
+    ["Testes","Preparo e executo cenários de teste com base nas regras de negócio, registro divergências e acompanho as correções.","produto","Ajuda a encontrar falhas nas regras antes que cheguem à operação."],
+    ["Homologação","Valido as entregas com os usuários, conferindo se os fluxos e as regras atendem aos critérios de aceite.","produto","Dá aos usuários a oportunidade de confirmar que a solução atende à operação antes da implantação."],
+    ["Gestão de mudanças","Identifico impactos, organizo a comunicação e apoio o treinamento e a adoção pelas equipes.","produto","Prepara as equipes para a transição e reduz o risco de interrupções na rotina."],
+    ["ERP Oracle","Apoiei a implantação na Toyota, com testes, homologação e treinamento em processos de compras, logística e fiscal.","sistemas","Ajuda a verificar se os fluxos do ERP estão prontos para uso antes da entrada em produção."],
+    ["Protheus","Mapeio as interfaces com o ERP para entender de onde vêm os dados e como são usados no processo.","sistemas","Facilita identificar a origem de divergências e definir quais interfaces precisam de validação."],
+    ["Synchro Fiscal","Apoiei a validação das informações fiscais integradas ao Oracle ERP R12.","sistemas","Ajuda a identificar divergências fiscais antes que elas afetem as rotinas integradas."],
+    ["Softway Comex","Mapeei as trocas de dados do fluxo de importação entre comércio exterior e o ERP.","sistemas","Facilita localizar inconsistências entre as informações de importação e os registros no ERP."],
+    ["SQL","Faço consultas para conferir dados, investigar divergências e apoiar a validação de regras.","sistemas","Dá evidências para investigar inconsistências e apoiar decisões sobre as regras do negócio."],
+    ["API","Mapeio os dados que precisam circular entre sistemas, as regras de validação e os tratamentos de exceção.","tech","Ajuda a evitar perda de dados e deixa claro como tratar falhas nas integrações."],
+    ["RPA","Mapeio tarefas repetitivas e documento regras e exceções para orientar a automação de rotinas fiscais e financeiras.","tech","Reduz trabalho repetitivo e preserva a revisão humana nos casos que exigem análise."],
+    ["ChatGPT","Uso IA generativa para organizar descobertas, sintetizar informações e revisar rascunhos de requisitos.","tech","Agiliza a consolidação de informações e libera tempo para a revisão crítica dos requisitos."],
+    ["Claude","Uso o Claude como apoio no dia a dia e estou aprofundando meus estudos na ferramenta.","tech","Apoia a comparação de alternativas e a revisão de rascunhos no trabalho do dia a dia."],
+    ["Lovable","Crio protótipos para materializar uma ideia e facilitar a conversa sobre a solução.","tech","Permite testar a compreensão da proposta cedo e ajustar a solução antes de desenvolvê-la."],
+    ["GitHub","Uso controle de versão para acompanhar alterações e a evolução do portfólio e de seus projetos.","tech","Mantém o histórico das mudanças e facilita localizar a origem de um ajuste."]
   ];
 
   const $ = (id) => document.getElementById(id);
@@ -1480,8 +1508,8 @@ accessForm.addEventListener('submit',event=>{
   let W = 0, H = 0;
   let hovered = null, dragged = null, start = { x: 0, y: 0 }, moved = false;
 
-  const nodes = SKILLS.map(([name, desc]) => ({
-    name, desc, x: 0, y: 0, r: 0, hoverT: 0, drag: false,
+  const nodes = SKILLS.map(([name, desc, category, impact]) => ({
+    name, desc, category, impact, x: 0, y: 0, r: 0, hoverT: 0, drag: false,
     vx: (Math.random() - 0.5) * 2, vy: (Math.random() - 0.5) * 2,
     cx: null, cy: null // posição na grade em proporção (0-1)
   }));
@@ -1504,6 +1532,10 @@ accessForm.addEventListener('submit',event=>{
   function open(n) {
     $('skill-dialog-title').textContent = n.name;
     $('skill-dialog-description').textContent = n.desc;
+    const category = $('skill-dialog-category');
+    category.textContent = CATEGORIES[n.category].name;
+    category.className = 'sx-category-tag sx-category-' + n.category;
+    $('skill-dialog-impact').textContent = n.impact;
     dialog.showModal();
   }
   function syncUI() {
@@ -1512,7 +1544,7 @@ accessForm.addEventListener('submit',event=>{
     $('sx-speed').closest('.sx-motion').hidden = !st.active || st.mode === 'grid';
     canvas.style.touchAction = st.active ? 'none' : 'pan-y pinch-zoom';
     interaction.setAttribute('aria-pressed', String(st.active));
-    interaction.textContent = st.active ? 'Parar interação' : 'Iniciar interação';
+    $('sx-interact-label').textContent = st.active ? 'Parar interação' : 'Iniciar interação';
     $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
     $('sx-play').setAttribute('aria-pressed', String(!st.playing));
     hint.textContent = !st.active
@@ -1610,22 +1642,37 @@ accessForm.addEventListener('submit',event=>{
 
   // ---------- desenho ----------
   function label(text, x, y, r) {
-    const w = text.split(' ');
-    let lines;
-    if (w.length <= 2) lines = w;
-    else if (w.length === 3) lines = w[0].length + w[1].length < 10 ? [w[0] + ' ' + w[1], w[2]] : [w[0], w[1] + ' ' + w[2]];
-    else { const m = Math.ceil(w.length / 2); lines = [w.slice(0, m).join(' '), w.slice(m).join(' ')]; }
-    let fs = Math.max(10, Math.min(17, r * 0.35));
+    const words = text.split(' ');
+    let fs = Math.min(19, r * .33);
     ctx.font = `700 ${fs}px Inter, Arial, sans-serif`;
-    const widest = Math.max(...lines.map((l) => ctx.measureText(l).width)), max = r * 1.62;
-    if (widest > max) { fs = Math.max(9, Math.floor(fs * (max / widest))); ctx.font = `700 ${fs}px Inter, Arial, sans-serif`; }
-    const lh = fs * 1.15, y0 = y - ((lines.length - 1) * lh) / 2;
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    lines.forEach((l, i) => ctx.fillText(l, x, y0 + i * lh));
+    const width = (line) => ctx.measureText(line).width;
+    const maxWidth = r * 1.64;
+    let lines = [text];
+    if (words.length > 1 && width(text) > maxWidth) {
+      let bestWidth = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const candidate = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+        const candidateWidth = Math.max(...candidate.map(width));
+        if (candidateWidth < bestWidth) {
+          lines = candidate;
+          bestWidth = candidateWidth;
+        }
+      }
+    }
+    const widest = Math.max(...lines.map(width));
+    fs *= Math.min(1, maxWidth / widest);
+    ctx.font = `700 ${fs}px Inter, Arial, sans-serif`;
+    const lineHeight = fs * 1.14;
+    ctx.fillStyle = '#fff';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    lines.forEach((line, i) => ctx.fillText(line, x, y + (i - (lines.length - 1) / 2) * lineHeight, maxWidth));
   }
 
   function drawSphere(n) {
-    const {x,y,r} = n;
+    const {x, y} = n;
+    const r = n.r * (1 + .055 * n.hoverT);
+    const palette = CATEGORIES[n.category];
     ctx.save();
     ctx.translate(x + r * .07, y + r * .96);
     ctx.scale(1,.25);
@@ -1639,22 +1686,24 @@ accessForm.addEventListener('submit',event=>{
 
     ctx.save();
     const body = ctx.createRadialGradient(x - r * .29,y - r * .31,r * .05,x,y,r);
-    body.addColorStop(0,'#9ddcbd');
-    body.addColorStop(.28,'#458c73');
-    body.addColorStop(.59,'#1a614d');
-    body.addColorStop(.83,'#124437');
-    body.addColorStop(1,'#0b3428');
+    [0, .28, .59, .83, 1].forEach((stop, i) => body.addColorStop(stop, palette.colors[i]));
     ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI * 2); ctx.fillStyle = body; ctx.fill();
     ctx.save(); ctx.clip();
     const gloss = ctx.createLinearGradient(x,y-r,x,y);
-    gloss.addColorStop(0,'#adf2c73d');
-    gloss.addColorStop(1,'#adf2c715');
+    gloss.addColorStop(0,'#ffffff1a');
+    gloss.addColorStop(1,'#ffffff05');
     ctx.beginPath(); ctx.ellipse(x-r*.1,y-r*.52,r*.75,r*.40,-.20,0,Math.PI*2);
     ctx.fillStyle = gloss; ctx.fill();
     ctx.restore();
-    if (n.drag) {
-      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
-      ctx.lineWidth = 2.5; ctx.strokeStyle = '#efc24d'; ctx.stroke();
+    if (n.drag || n.hoverT > .01) {
+      ctx.save();
+      ctx.globalAlpha = n.drag ? 1 : n.hoverT;
+      ctx.strokeStyle = n.drag ? '#efc24d' : palette.rim;
+      ctx.shadowColor = ctx.strokeStyle;
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(x,y,r-1.5,0,Math.PI*2); ctx.stroke();
+      ctx.restore();
     }
     label(n.name,x,y,r);
     ctx.restore();
@@ -1682,16 +1731,17 @@ accessForm.addEventListener('submit',event=>{
 
     ctx.clearRect(0, 0, W, H);
     const mobile = W < 500;
-    const R = Math.min(52, Math.sqrt(W * (H - 70) / nodes.length) * .39);
+    const R = st.mode === 'grid' ? 64 : Math.min(64, Math.sqrt(W * (H - 72) / nodes.length) * .43);
     const padBottom = mobile ? 72 : 52;
     const N = nodes.length;
 
     nodes.forEach((n, i) => {
+      n.hoverT += ((n === hovered && !reduce ? 1 : 0) - n.hoverT) * .2;
       if (n.drag) return;
 
       if (st.mode === 'grid') {
         const padTop = 20;
-        const cols = W >= 265 && W < 500 ? 4 : Math.max(3, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
+        const cols = W < 425 ? 3 : W < 570 ? 4 : Math.max(4, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
         const rows = Math.ceil(N / cols), cw = W / cols, ch = (H - padTop - padBottom) / rows;
         const tx = n.cx !== null ? n.cx * W : cw * ((i % cols) + 0.5);
         const ty = n.cy !== null ? n.cy * H : padTop + ch * (Math.floor(i / cols) + 0.5);
@@ -1723,8 +1773,6 @@ accessForm.addEventListener('submit',event=>{
         }
       }
 
-      n.hoverT += ((n === hovered ? 1 : 0) - n.hoverT) * 0.2;
-      n.r *= 1 + 0.07 * n.hoverT;
     });
 
     // Grade: a esfera segurada empurra as vizinhas, que ficam onde foram empurradas
