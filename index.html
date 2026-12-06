@@ -1731,7 +1731,8 @@ accessForm.addEventListener('submit',event=>{
 
     ctx.clearRect(0, 0, W, H);
     const mobile = W < 500;
-    const R = st.mode === 'grid' ? 64 : Math.min(64, Math.sqrt(W * (H - 72) / nodes.length) * .43);
+    const gridRadius = W < 425 ? Math.min(64, W * .145) : 64;
+    const R = st.mode === 'grid' ? gridRadius : Math.min(64, Math.sqrt(W * (H - 72) / nodes.length) * .43);
     const padBottom = mobile ? 72 : 52;
     const N = nodes.length;
 
