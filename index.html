@@ -1504,6 +1504,33 @@ accessForm.addEventListener('submit',event=>{
   if (!frame) previousTime = 0;
  }
 
+ let audio;
+ async function playGiftSound(opening) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+   audio ??= new Audio();
+   if (audio.state !== 'running') await audio.resume();
+   if (audio.state !== 'running') return;
+   const notes = opening ? [523.25, 659.25, 783.99] : [659.25, 523.25];
+   const now = audio.currentTime;
+   notes.forEach((frequency, index) => {
+    const start = now + index * .075;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.frequency.value = frequency;
+    volume.gain.setValueAtTime(.001, start);
+    volume.gain.exponentialRampToValueAtTime(.07, start + .018);
+    volume.gain.exponentialRampToValueAtTime(.001, start + .16);
+    tone.connect(volume).connect(audio.destination);
+    tone.start(start);
+    tone.stop(start + .17);
+   });
+  } catch {
+   // The gift still works when audio playback is unavailable.
+  }
+ }
+
  orbit.classList.add('is-enhanced', 'is-stowed');
  list.hidden = true;
  list.inert = true;
@@ -1518,6 +1545,7 @@ accessForm.addEventListener('submit',event=>{
   list.inert = !open;
   if (open) orbit.classList.remove('is-stowed');
   measure();
+  playGiftSound(open);
   schedule();
  });
  stage.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') paused = true; });
