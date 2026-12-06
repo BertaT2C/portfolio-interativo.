@@ -824,7 +824,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="chat-message" data-chat-wait="3500" data-chat-loop-start><span class="chat-message-content"><span class="bubble incoming">Seu atendimento foi encerrado por falta de resposta</span></span></span>
   <span class="chat-message" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble incoming">Pra começar, é só chamar por aqui</span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="1900"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
-  <span class="chat-message" data-chat-wait="4400"><span class="chat-message-content"><span class="bubble incoming">Que bom que você voltou, já tenho seus dados<br>Então vamos continuar</span></span></span>
+  <span class="chat-message" data-chat-wait="4400"><span class="chat-message-content"><span class="bubble incoming">Que bom que você voltou, já tenho seus dados!<br>Então vamos continuar.</span></span></span>
   <span class="chat-message" data-chat-wait="5600"><span class="chat-message-content"><span class="bubble incoming">Sobre qual assunto você quer falar?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
  </span>
 </div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p><button type="button" class="chat-loop-toggle" aria-controls="chat-demo-transcript" hidden>Pausar animação</button></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
@@ -1919,20 +1919,25 @@ accessForm.addEventListener('submit',event=>{
  const toggle = document.querySelector('.chat-loop-toggle');
  if (!transcript || !toggle || !('IntersectionObserver' in window)) return;
 
- const messages = [...transcript.querySelectorAll('.chat-message')];
+ const thread = transcript.querySelector('.chat-thread');
+ const messages = [...thread.querySelectorAll('.chat-message')];
  const loopStart = messages.findIndex(message => message.hasAttribute('data-chat-loop-start'));
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
- let index = 0, timer = null, inView = false, paused = false;
+ let index = 0, timer = null, inView = false, paused = false, replaying = false;
 
  function showNext() {
   timer = null;
   if (index === messages.length) {
-   messages.forEach(message => { message.hidden = true; });
    index = loopStart;
+   replaying = true;
   }
 
   const message = messages[index++];
-  message.hidden = false;
+  if (replaying) {
+   thread.append(message.cloneNode(true));
+  } else {
+   message.hidden = false;
+  }
   schedule(Number(message.dataset.chatWait));
  }
 
@@ -1945,10 +1950,11 @@ accessForm.addEventListener('submit',event=>{
  }
 
  function syncMotion() {
-  index = 0;
   toggle.hidden = motion.matches;
-  transcript.classList.toggle('is-playing', !motion.matches);
-  messages.forEach(message => { message.hidden = !motion.matches; });
+  if (motion.matches && !replaying) {
+   messages.forEach(message => { message.hidden = false; });
+   index = messages.length;
+  }
   schedule();
  }
 
@@ -1962,6 +1968,8 @@ accessForm.addEventListener('submit',event=>{
   schedule();
  }, {threshold: .5}).observe(transcript);
  document.addEventListener('visibilitychange', () => schedule());
+ if (!motion.matches) messages.forEach(message => { message.hidden = true; });
+ transcript.classList.add('is-playing');
  motion.addEventListener('change', syncMotion);
  syncMotion();
 })();
