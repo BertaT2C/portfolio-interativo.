@@ -620,7 +620,11 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-speed output{min-width:2.4em;font-weight:700;font-variant-numeric:tabular-nums}
 .sx-panel{position:relative;padding:0 8px 8px;border:1px solid var(--line,#d9dfd4);border-radius:19px;background:var(--theme-surface,#f8f8f2)}
 .sx-panel[hidden]{display:none}
-.sx-panel-actions{display:flex;justify-content:flex-end;padding:6px;pointer-events:none}
+.sx-panel-actions{display:flex;justify-content:flex-end;gap:8px;padding:6px;pointer-events:none}
+.sx-btn.sx-sound{width:44px;padding:0;display:grid;place-items:center;pointer-events:auto}
+.sx-btn.sx-sound[hidden]{display:none}
+.sx-sound svg{width:18px;height:18px}
+.sx-sound[aria-pressed="false"] .sx-sound-on,.sx-sound[aria-pressed="true"] .sx-sound-off{display:none}
 .sx-panel-actions:has(.sx-interact[aria-pressed="true"]){position:sticky;top:8px;z-index:5}
 .sx-btn.sx-interact{display:inline-flex;align-items:center;gap:8px;pointer-events:auto;min-height:44px;padding:6px 14px;font-size:.875rem;background:#f8ce70;color:#302006;border-color:#bd8524;box-shadow:0 3px 10px #ba851f38}
 .sx-btn.sx-interact:hover{background:#ffdc89}
@@ -718,6 +722,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 
     <div class="sx-panel" hidden>
     <div class="sx-panel-actions">
+      <button type="button" id="sx-sound" class="sx-btn sx-sound" aria-label="Som das colisões" aria-pressed="true" title="Silenciar som das colisões" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H3v6h3l5 4Z"/>
+          <path class="sx-sound-off" d="m16 10 5 5m0-5-5 5"/>
+          <path class="sx-sound-on" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
+        </svg>
+      </button>
       <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span id="sx-interact-label">Iniciar interação</span></button>
     </div>
     <ul class="sx-legend" aria-label="Categorias das habilidades">
@@ -1493,42 +1504,12 @@ accessForm.addEventListener('submit',event=>{
   if (!frame) previousTime = 0;
  }
 
- let audio;
- async function playGiftSound(opening) {
-  const Audio = window.AudioContext || window.webkitAudioContext;
-  if (!Audio) return;
-  try {
-   audio ??= new Audio();
-   if (audio.state !== 'running') await audio.resume();
-   if (audio.state !== 'running') return;
-   const notes = opening ? [523.25, 659.25, 783.99] : [659.25, 523.25];
-   const now = audio.currentTime;
-   notes.forEach((frequency, index) => {
-    const start = now + index * .075;
-    const tone = audio.createOscillator();
-    const volume = audio.createGain();
-    tone.frequency.value = frequency;
-    volume.gain.setValueAtTime(.001, start);
-    volume.gain.exponentialRampToValueAtTime(.07, start + .018);
-    volume.gain.exponentialRampToValueAtTime(.001, start + .16);
-    tone.connect(volume).connect(audio.destination);
-    tone.start(start);
-    tone.stop(start + .17);
-   });
-  } catch {
-   // The gift still works when audio playback is unavailable.
-  }
- }
-
  orbit.classList.add('is-enhanced', 'is-stowed');
  list.hidden = true;
  list.inert = true;
  button.hidden = false;
  measure();
  draw();
- document.addEventListener('click', event => {
-  if (!open && visible && !button.contains(event.target)) playGiftSound(false);
- }, {once: true});
  button.addEventListener('click', () => {
   open = !open;
   button.setAttribute('aria-expanded', String(open));
@@ -1537,7 +1518,6 @@ accessForm.addEventListener('submit',event=>{
   list.inert = !open;
   if (open) orbit.classList.remove('is-stowed');
   measure();
-  playGiftSound(open);
   schedule();
  });
  stage.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') paused = true; });
@@ -1628,6 +1608,71 @@ accessForm.addEventListener('submit',event=>{
     $('skill-dialog-impact').textContent = n.impact;
     dialog.showModal();
   }
+  const soundButton = $('sx-sound');
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  let audio, impactSample, impactGain;
+  let soundEnabled = Boolean(Audio), soundStarting = false, nextImpactTime = 0;
+
+  function prepareImpactSound() {
+    audio ??= new Audio();
+    impactSample = audio.createBuffer(1, Math.round(audio.sampleRate * .085), audio.sampleRate);
+    const samples = impactSample.getChannelData(0);
+    for (let i = 0; i < samples.length; i++) {
+      const time = i / audio.sampleRate;
+      const envelope = Math.min(1, time / .004, (samples.length - 1 - i) / (audio.sampleRate * .008));
+      const body = .28 * Math.sin(2 * Math.PI * 174 * time) * Math.exp(-time / .016);
+      const tap = .11 * Math.sin(2 * Math.PI * 337 * time) * Math.exp(-time / .008);
+      samples[i] = (body + tap) * envelope;
+    }
+    impactGain = audio.createGain();
+    impactGain.gain.value = 0;
+    impactGain.connect(audio.destination);
+  }
+
+  async function unlockImpactSound() {
+    if (!soundEnabled || soundStarting || audio?.state === 'running') return;
+    soundStarting = true;
+    try {
+      if (!impactGain) prepareImpactSound();
+      impactGain.gain.value = .20;
+      await audio.resume();
+    } catch {
+      // A interação visual continua quando o navegador não libera o áudio.
+    } finally {
+      soundStarting = false;
+    }
+  }
+
+  if (Audio) {
+    soundButton.hidden = false;
+    soundButton.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      if (impactGain) impactGain.gain.value = soundEnabled ? .20 : 0;
+      soundButton.setAttribute('aria-pressed', String(soundEnabled));
+      soundButton.title = (soundEnabled ? 'Silenciar' : 'Ativar') + ' som das colisões';
+      if (soundEnabled) unlockImpactSound();
+    });
+    section.addEventListener('click', event => {
+      if (!soundButton.contains(event.target)) unlockImpactSound();
+    });
+    canvas.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse') unlockImpactSound();
+    });
+    canvas.addEventListener('pointerup', unlockImpactSound);
+  }
+
+  function playImpact(strength) {
+    if (!soundEnabled || document.hidden || strength < .35 || audio?.state !== 'running') return;
+    const now = audio.currentTime;
+    if (now < nextImpactTime) return;
+    nextImpactTime = now + .10;
+    const source = audio.createBufferSource();
+    source.buffer = impactSample;
+    source.playbackRate.value = .9 + Math.random() * .2;
+    source.connect(impactGain);
+    source.start(now);
+  }
+
   function syncUI() {
     modeButtons.forEach(b => b.setAttribute('aria-pressed', String(st.active && b.dataset.mode === st.mode)));
     stage.classList.toggle('is-grid', st.mode === 'grid');
@@ -1825,6 +1870,7 @@ accessForm.addEventListener('submit',event=>{
     const R = st.mode === 'grid' ? gridRadius : Math.min(64, Math.sqrt(W * (H - 72) / nodes.length) * .43);
     const padBottom = mobile ? 72 : 52;
     const N = nodes.length;
+    let impact = 0;
 
     nodes.forEach((n, i) => {
       n.hoverT += ((n === hovered && !reduce ? 1 : 0) - n.hoverT) * .2;
@@ -1849,14 +1895,16 @@ accessForm.addEventListener('submit',event=>{
         n.x += n.vx * st.speed * 2; n.y += n.vy * st.speed * 2;
         n.vx *= 0.99; n.vy *= 0.99;
         n.vx += (Math.random() - 0.5) * 0.3; n.vy += (Math.random() - 0.5) * 0.3;
-        if (n.x - n.r < 0) { n.x = n.r; n.vx *= -1; }
-        if (n.x + n.r > W) { n.x = W - n.r; n.vx *= -1; }
-        if (n.y - n.r < 0) { n.y = n.r; n.vy *= -1; }
-        if (n.y + n.r > H - padBottom) { n.y = H - padBottom - n.r; n.vy *= -1; }
+        if (n.x - n.r < 0) { impact = Math.max(impact, -n.vx * st.speed); n.x = n.r; n.vx *= -1; }
+        if (n.x + n.r > W) { impact = Math.max(impact, n.vx * st.speed); n.x = W - n.r; n.vx *= -1; }
+        if (n.y - n.r < 0) { impact = Math.max(impact, -n.vy * st.speed); n.y = n.r; n.vy *= -1; }
+        if (n.y + n.r > H - padBottom) { impact = Math.max(impact, n.vy * st.speed); n.y = H - padBottom - n.r; n.vy *= -1; }
         for (let j = i + 1; j < N; j++) {
           const o = nodes[j], dx = o.x - n.x, dy = o.y - n.y, d = Math.hypot(dx, dy), min = n.r + o.r;
           if (d < min && d > 0) {
             const ov = min - d, nx = dx / d, ny = dy / d;
+            const approach = (n.vx - o.vx) * nx + (n.vy - o.vy) * ny;
+            impact = Math.max(impact, approach * st.speed);
             n.x -= nx * ov * 0.5; n.y -= ny * ov * 0.5; o.x += nx * ov * 0.5; o.y += ny * ov * 0.5;
             const tx = n.vx, ty = n.vy;
             n.vx = o.vx * 0.85; n.vy = o.vy * 0.85; o.vx = tx * 0.85; o.vy = ty * 0.85;
@@ -1875,6 +1923,7 @@ accessForm.addEventListener('submit',event=>{
           const d = Math.hypot(dx, dy) || 0.01, min = p.r + q.r + 2;
           if (d >= min) continue;
           const push = min - d, nx = dx / d, ny = dy / d;
+          if (pass === 0 && moved && (p.drag || q.drag)) impact = Math.max(impact, push);
           const share = p.drag ? 0 : q.drag ? 1 : 0.5; // fatia de p
           p.x -= nx * push * share; p.y -= ny * push * share;
           q.x += nx * push * (1 - share); q.y += ny * push * (1 - share);
@@ -1890,6 +1939,7 @@ accessForm.addEventListener('submit',event=>{
       });
     }
 
+    playImpact(impact);
     nodes.forEach(n => { if (n !== dragged) drawSphere(n); });
     if (dragged) drawSphere(dragged);
   }
