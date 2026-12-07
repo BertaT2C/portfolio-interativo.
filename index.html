@@ -385,38 +385,40 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 }
 #open-pdv:hover .video-play svg{background:#ffe7a0}
 .more-row:has(> .more[hidden]){display:none}
-#grid .project-cover{height:auto;aspect-ratio:9 / 4;min-height:min-content;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(9px,2vw,22px);padding:clamp(13px,2.5vw,26px);background:radial-gradient(ellipse at 38% 20%,#315f4d,#102f27 75%);color:#f4f5e8}
-.project-cover-flow{min-width:0;position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:14px}
-.project-cover-stage{min-width:0;display:grid;align-content:start;justify-items:center;gap:6px;padding:9px 3px;color:#e5ede1;border:1px solid #739480;border-radius:10px;background:#254c3e;text-align:center;animation:project-cover-glow 6s ease infinite backwards;animation-delay:var(--stage-offset)}
-.project-cover-stage svg{display:block;width:clamp(27px,6vw,58px);max-width:100%;height:auto;aspect-ratio:1;color:#edd68c}
-.project-cover-stage>span{font:700 clamp(11px,1.15vw,14px)/1.25 Arial,sans-serif;overflow-wrap:anywhere}
-.project-cover-track{position:absolute;bottom:1px;left:16.67%;right:16.67%;height:2px;background:#849f8e;border-radius:2px}
-.project-cover-track::after{content:"";position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:#f6d886;box-shadow:0 0 9px #f6d886;animation:project-cover-signal 6s linear infinite}
-#grid .project-cover .video-play{justify-self:center;color:#f4f5e8;gap:6px}
-#grid .project-cover .video-play svg{width:clamp(34px,5vw,50px);height:clamp(34px,5vw,50px);padding:8px;box-sizing:border-box}
+#grid .project-cover{
+ position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;
+ width:100%;height:auto;min-height:0;gap:4px;padding:10px 14px 12px;
+ background:radial-gradient(ellipse at var(--art-light),var(--art-glow),#102d26 76%);
+ color:#f4f5e8
+}
+.cover-oracle{--art-accent:#8fe0b9;--art-glow:#295548;--art-light:30% 24%}
+.cover-ia{--art-accent:#d6b8ff;--art-glow:#36465a;--art-light:48% 26%}
+.cover-rpa{--art-accent:#f3cc83;--art-glow:#4e5238;--art-light:55% 48%}
+.cover-refinamento{--art-accent:#95d6f1;--art-glow:#284f52;--art-light:30% 55%}
+.project-cover-art{display:block;width:100%;height:auto;color:var(--art-accent)}
+.project-cover-art .route{fill:none;stroke:currentColor;stroke-width:2;stroke-dasharray:2 6;opacity:.86;animation:cover-route 3s linear infinite}
+.project-cover-art .arrowhead{fill:none;stroke:currentColor;stroke-width:2.5}
+.project-cover-art .paper{fill:#f4f0df;stroke:#173c33;stroke-width:2}
+.project-cover-art .ink{fill:none;stroke:#28564a;stroke-width:2.5}
+.project-cover-art .accent{fill:currentColor}
+.project-cover-art .outline{fill:none;stroke:currentColor;stroke-width:2.5}
+.project-cover-art .soft{fill:currentColor;opacity:.16}
+#grid .project-cover .video-play{justify-self:end;flex-direction:row;gap:6px;max-width:none;color:#f4f5e8;font-size:13px}
+#grid .project-cover .video-play svg{width:29px;height:29px;padding:6px;box-sizing:border-box}
 #grid .card:hover .project-cover .video-play svg{background:#ffe7a0}
-@keyframes project-cover-glow{0%,32%,100%{border-color:#739480}9%,24%{border-color:#f6d886;color:#fff2c9;background:#3c6452;box-shadow:0 0 0 2px #f6d88635}}
-@keyframes project-cover-signal{0%{left:0;opacity:0}8%,88%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes cover-route{to{stroke-dashoffset:-16}}
 @media(max-width:760px){
  #grid{grid-template-columns:minmax(0,1fr);gap:20px}
  #grid .card{display:block;width:100%;border-radius:18px}
- #grid .project-cover{
-  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
-  aspect-ratio:auto;min-height:0;
-  gap:18px;padding:24px clamp(12px,4vw,28px) 22px
- }
- .project-cover-flow{width:100%;gap:8px}
- .project-cover-stage{padding:12px 4px;gap:9px}
- .project-cover-stage svg{width:clamp(26px,9vw,54px)}
- .project-cover-stage>span{font-size:clamp(12px,3.35vw,16px);overflow-wrap:normal}
- #grid .project-cover .video-play{flex-direction:row;gap:10px;max-width:none;font-size:14px}
- #grid .project-cover .video-play svg{width:44px;height:44px;padding:10px}
+ #grid .project-cover{padding:12px clamp(12px,4vw,24px)}
+ #grid .project-cover .video-play{font-size:14px}
+ #grid .project-cover .video-play svg{width:34px;height:34px;padding:7px}
  #grid .card-bottom{padding:23px}
  #grid .card-bottom .tag{font-size:10px}
  #grid .card-bottom h3{font:500 clamp(24px,6.2vw,28px)/1.2 Georgia,serif;margin:13px 0}
  #grid .card-bottom p{font-size:16px;line-height:1.65}
 }
-@media(prefers-reduced-motion:reduce){.project-cover-stage,.project-cover-track::after{animation:none}.project-cover-track::after{display:none}}
+@media(prefers-reduced-motion:reduce){.project-cover-art .route{animation:none}}
 </style><style id="portfolio-contact-layout">
 .portfolio-identity{display:grid;justify-items:end;gap:5px;flex:none}
 .portfolio-identity #theme-toggle{font-size:1rem;font-weight:650;min-height:46px;padding:8px 14px}
@@ -903,84 +905,106 @@ const projects=[
 {id:'rpa',group:'processos',tag:'Processos · Automação fiscal',title:'Documentos de transporte com RPA',line:'BPMN · CT-e · MDF-e',context:'A emissão de documentos de transporte envolvia tarefas manuais e diferentes sistemas.',role:'Levantei necessidades com usuários, participei dos refinamentos e modelei o processo em BPMN no Bizagi.',deliver:'<div class="evidence">Processo mapeado em BPMN</div><p>Solução documentada com planilhas auxiliares, integração dos dados do manifesto e quatro robôs RPA.</p>',url:'processos-rpa.html'},
 {id:'refinamento',group:'backlog',tag:'Backlog · Colaboração',title:'Requisitos mais claros para o time',line:'Antes · durante · depois do refinamento',context:'Dúvidas recorrentes sobre regras de negócio fragmentavam a comunicação durante o refinamento.',role:'Analisei as causas e estruturei uma rotina colaborativa com registro de decisões e indicadores.',deliver:'<div class="evidence">Roteiro de refinamento + checklist</div><p>Documento de OKR com fórmulas e proposta de acompanhamento.</p>',url:'refinamento.html'}];
 const grid=document.getElementById('grid'),dialog=document.getElementById('detail'),more=document.getElementById('more');let filter='todos',expanded=false,opener;
-const projectCoverStages={
- "oracle": [
-  [
-   "Dados fiscais",
-   "document"
-  ],
-  [
-   "DataLoad",
-   "transfer"
-  ],
-  [
-   "Oracle R12",
-   "gear"
-  ]
- ],
- "ia": [
-  [
-   "Requisitos",
-   "checklist"
-  ],
-  [
-   "Apoio de IA",
-   "spark"
-  ],
-  [
-   "Portfólio",
-   "browser"
-  ]
- ],
- "rpa": [
-  [
-   "Manifesto",
-   "document"
-  ],
-  [
-   "Automação",
-   "gear"
-  ],
-  [
-   "CT-e e MDF-e",
-   "files"
-  ]
- ],
- "refinamento": [
-  [
-   "Dúvidas",
-   "chat"
-  ],
-  [
-   "Alinhamento",
-   "people"
-  ],
-  [
-   "Requisitos",
-   "checklist"
-  ]
- ]
+const projectCoverArt = {
+ oracle: `
+    <circle class="soft" cx="197" cy="89" r="58"/>
+    <path class="route" d="M103 88h51m91 0h50"/>
+    <path class="arrowhead" d="m145 81 8 7-8 7m140-14 8 7-8 7"/>
+    <g transform="translate(35 42)">
+     <path class="paper" d="M3 9 41 1l14 11 13 63-49 10Z"/>
+     <path class="paper" d="M15 4h43l14 14v66H15Z"/>
+     <path class="ink" d="M58 5v14h13M26 28h31m-31 11h35m-35 11h26m-26 11h15m6 5h14m-14 5h14m-14 5h14"/>
+    </g>
+    <g transform="translate(162 59)">
+     <rect x="0" y="0" width="76" height="59" rx="7" class="paper"/>
+     <path d="M2 16V7a5 5 0 0 1 5-5h62a5 5 0 0 1 5 5v9Z" class="accent"/>
+     <path class="ink" d="M1 16h74M13 28h49m-49 11h49m-49 11h49M27 22v31m16-31v31"/>
+     <path d="m59 32 4 4 9-10" fill="none" stroke="#28564a" stroke-width="3"/>
+    </g>
+    <g transform="translate(305 44)">
+     <rect x="0" y="0" width="95" height="63" rx="8" class="paper"/>
+     <path class="ink" d="M2 11h91M43 63v13m9-13v13m-19 0h29"/>
+     <path class="ink" d="M11 22h25m-25 9h18m-18 9h20m-20 9h13"/>
+     <path class="accent" d="M49 25c0-10 32-10 32 0v22c0 10-32 10-32 0Z"/>
+     <ellipse class="ink" cx="65" cy="25" rx="16" ry="6"/>
+     <path class="ink" d="M49 25v22c0 8 32 8 32 0V25M49 36c0 8 32 8 32 0"/>
+    </g>`,
+ ia: `
+    <path class="route" d="M104 60h47q19 0 19 18v22q0 14 17 14h10m76 4h21q15 0 15-14V73q0-14 14-14h10"/>
+    <path class="arrowhead" d="m187 107 9 7-9 7m135-69 9 7-9 7"/>
+    <circle class="soft" cx="235" cy="114" r="44"/>
+    <g transform="translate(37 20)">
+     <path class="accent" d="m4 17 49-12 14 55L18 72Z"/>
+     <path class="paper" d="M20 8h42l11 11v58H20Z"/>
+     <path class="ink" d="M62 9v11h10M30 33l4 4 6-8m5 6h16M30 50l4 4 6-8m5 6h16M30 65h29"/>
+    </g>
+    <g class="accent" transform="translate(235 114)">
+     <path d="M0-32C4-11 11-4 32 0 11 4 4 11 0 32-4 11-11 4-32 0-11-4-4-11 0-32Z"/>
+     <path d="M30-32q2 9 11 11-9 2-11 11-2-9-11-11 9-2 11-11Zm-57-3q2 6 8 8-6 2-8 8-2-6-8-8 6-2 8-8Z"/>
+    </g>
+    <g transform="translate(340 30)">
+     <rect class="paper" width="85" height="65" rx="7"/>
+     <path class="ink" d="M1 14h83M9 7h1m6 0h1m6 0h1M48 25h23m-23 8h17M12 55h15m9 0h15m9 0h13"/>
+     <rect class="accent" x="10" y="21" width="31" height="24" rx="4"/>
+     <path class="ink" d="m17 39 6-7 4 4 5-7"/>
+    </g>`,
+ rpa: `
+    <circle class="soft" cx="216" cy="88" r="58"/>
+    <path class="route" d="M133 90h42m82-1h22q19 0 19-20v-8q0-12 14-12h20m-75 40h22q19 0 19 19v8q0 13 14 13h20"/>
+    <path class="arrowhead" d="m165 83 9 7-9 7m155-55 9 7-9 7m0 66 9 7-9 7"/>
+    <g transform="translate(22 51)">
+     <path class="paper" d="M7 2h70v49H7z"/>
+     <path class="accent" d="M76 19h21l15 17v15H76Z"/>
+     <path class="ink" d="M80 25h13l10 11H80M8 50h103M17 17h48m-48 11h40"/>
+     <circle cx="26" cy="52" r="10" fill="#173c33"/><circle cx="26" cy="52" r="4" class="accent"/>
+     <circle cx="90" cy="52" r="10" fill="#173c33"/><circle cx="90" cy="52" r="4" class="accent"/>
+     <path class="outline" d="M11 63h99"/>
+    </g>
+    <g transform="translate(183 45)">
+     <path class="outline" d="M33 0v12m-25 44L0 67m58-11 8 11"/>
+     <circle class="accent" cx="33" cy="0" r="4"/>
+     <rect class="accent" x="6" y="12" width="54" height="44" rx="13"/>
+     <rect x="14" y="21" width="38" height="21" rx="8" fill="#173c33"/>
+     <circle class="paper" cx="24" cy="31" r="3.5"/><circle class="paper" cx="42" cy="31" r="3.5"/>
+     <path class="paper" d="M20 57h26l5 19H15Z"/>
+     <path class="ink" d="M27 66h12"/>
+    </g>
+    <g transform="translate(342 24)">
+     <path class="paper" d="M0 0h47l12 12v42H0Z"/>
+     <path class="ink" d="M47 1v12h11M9 14h26m-26 9h33m-33 9h20"/>
+     <circle class="accent" cx="47" cy="45" r="13"/>
+     <path class="ink" d="m40 45 5 5 8-9"/>
+    </g>
+    <g transform="translate(342 102)">
+     <path class="paper" d="M0 0h47l12 12v42H0Z"/>
+     <path class="ink" d="M47 1v12h11M9 14h26m-26 9h33m-33 9h20"/>
+     <path class="accent" d="m47 31 12 7v14l-12 7-12-7V38Z"/>
+     <path class="ink" d="m35 38 12 7 12-7m-12 7v14"/>
+    </g>`,
+ refinamento: `
+    <ellipse class="soft" cx="90" cy="91" rx="73" ry="62"/>
+    <path class="route" d="M154 65q36 0 54 21h20m-74 41q36 0 54-21h20m58-10h35"/>
+    <path class="arrowhead" d="m218 79 9 7-9 7m0 6 9 7-9 7m94-14 9 7-9 7"/>
+    <path class="paper" d="M35 35h48v26H63L51 72V61H35Z"/>
+    <path class="accent" d="M82 31h54v30h-17l-10 10V61H82Z"/>
+    <path class="ink" d="M45 47h24m23-4h31m-31 7h20"/>
+    <g fill="#f4f0df"><circle cx="51" cy="97" r="12"/><circle cx="87" cy="88" r="13"/><circle cx="123" cy="97" r="12"/></g>
+    <path class="accent" d="M29 133v-4c0-22 44-22 44 0v4zm72 0v-4c0-22 44-22 44 0v4z"/>
+    <path class="paper" d="M63 137v-9c0-25 48-25 48 0v9Z"/>
+    <g transform="translate(237 71)">
+     <path class="accent" d="M0 0h47v33H32L22 45V33H0Z"/>
+     <path class="ink" d="m13 16 7 7 13-14"/>
+    </g>
+    <g transform="translate(331 45)">
+     <rect class="paper" width="69" height="98" rx="8"/>
+     <rect class="accent" x="18" y="-5" width="33" height="13" rx="5"/>
+     <path class="ink" d="m11 25 4 4 7-8m8 4h28m-28 7h20M11 47l4 4 7-8m8 4h28m-28 7h20M11 69l4 4 7-8m8 4h28m-28 7h20"/>
+    </g>`
 };
-const projectCoverIcons={
- "document": "<path d=\"M17 7h24l11 11v38H17zM41 7v12h11M24 29h21m-21 8h21m-21 8h14\"/>",
- "transfer": "<rect x=\"5\" y=\"11\" width=\"20\" height=\"15\" rx=\"4\"/><rect x=\"39\" y=\"39\" width=\"20\" height=\"15\" rx=\"4\"/><path d=\"M25 18h16a8 8 0 0 1 8 8v8m-5-5 5 5 5-5M39 47H23a8 8 0 0 1-8-8v-8m-5 5 5-5 5 5\"/>",
- "gear": "<path d=\"M27 6h10l2 8 6 3 8-2 5 9-6 6v6l6 6-5 9-8-2-6 3-2 8H27l-2-8-6-3-8 2-5-9 6-6v-6l-6-6 5-9 8 2 6-3z\"/><circle cx=\"32\" cy=\"33\" r=\"10\"/>",
- "checklist": "<rect x=\"13\" y=\"10\" width=\"38\" height=\"47\" rx=\"4\"/><path d=\"M24 10V7h16v3M20 27l3 3 5-6m6 4h10M20 41l3 3 5-6m6 4h10\"/>",
- "spark": "<path d=\"M27 9l5 15 15 5-15 5-5 15-5-15-15-5 15-5zM49 7l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM48 37l3 7 7 3-7 3-3 7-3-7-7-3 7-3z\"/>",
- "browser": "<rect x=\"7\" y=\"11\" width=\"50\" height=\"42\" rx=\"5\"/><path d=\"M7 21h50M15 16h2m4 0h2m4 0h2M14 29h14v16H14zM34 31h15m-15 7h15m-15 7h10\"/>",
- "files": "<path d=\"M20 8h24l9 9v32H20zM44 8v10h9M14 16h-4v41h33v-8M27 27h19m-19 8h19m-19 7h12\"/>",
- "chat": "<path d=\"M9 11h46v31H28L15 52V42H9zM22 22h8a5 5 0 1 1 0 10h-2m0 5h.1\"/>",
- "people": "<circle cx=\"20\" cy=\"21\" r=\"8\"/><circle cx=\"44\" cy=\"21\" r=\"8\"/><path d=\"M6 52v-6a14 14 0 0 1 28 0v6m-4 0v-6a14 14 0 0 1 28 0v6\"/>"
-};
-function projectCover(id){
- const stages=projectCoverStages[id].map(([label,icon],index)=>`
-  <span class="project-cover-stage" style="--stage-offset:${index*2}s">
-   <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">${projectCoverIcons[icon]}</svg>
-   <span>${label}</span>
-  </span>`).join('');
- return `<div class="card-visual project-cover" aria-hidden="true">
-  <div class="project-cover-flow">${stages}<span class="project-cover-track"></span></div>
-  <span class="video-play"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span>
+function projectCover(id) {
+ return `<div class="card-visual project-cover cover-${id}" aria-hidden="true">
+  <svg class="project-cover-art" viewBox="0 0 440 176" fill="none" stroke-linecap="round" stroke-linejoin="round" focusable="false">${projectCoverArt[id]}</svg>
+  <span class="video-play"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill-opacity="0"/></svg><span>Explorar</span></span>
  </div>`;
 }
 function render(){const items=projects.filter((p,i)=>filter==='todos'?(expanded||i<4):p.group===filter);grid.innerHTML=items.map(p=>`<button class="card" data-project="${p.id}" aria-label="Explorar: ${p.title}">${projectCover(p.id)}<div class="card-bottom"><div><span class="tag">${p.tag}</span><h3>${p.title}</h3><p>${p.line}</p></div><span class="arrow" aria-hidden="true"></span></div></button>`).join('');more.hidden=filter!=='todos'||projects.length<=4;more.textContent=expanded?'Recolher projetos −':'Ver outros projetos +';more.setAttribute('aria-expanded',String(expanded));document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));}
