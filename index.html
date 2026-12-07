@@ -845,7 +845,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
         <input type="range" id="sx-speed" min="0.1" max="1.5" step="0.1" value="0.5">
         <output id="sx-speed-out">0.5x</output>
       </label>
-      <button type="button" class="sx-btn" id="sx-play" aria-pressed="false">Pausar movimento</button>
     </div>
   </div>
 
@@ -1846,7 +1845,7 @@ accessForm.addEventListener('submit',event=>{
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interaction = $('sx-interact');
   const compactSkills = matchMedia('(max-width: 760px)');
-  const st = { mode: 'grid', active: false, playing: !reduce, speed: 0.5, resetN: 0 };
+  const st = { mode: 'grid', active: false, speed: 0.5, resetN: 0 };
 
   let W = 0, H = 0;
   let hovered = null, dragged = null, start = { x: 0, y: 0 }, moved = false;
@@ -1955,8 +1954,6 @@ accessForm.addEventListener('submit',event=>{
     interaction.setAttribute('aria-pressed', String(st.active));
     interaction.title = st.active ? 'Parar interação' : 'Iniciar interação';
     $('sx-interact-label').textContent = interaction.title;
-    $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
-    $('sx-play').setAttribute('aria-pressed', String(!st.playing));
     hint.textContent = !st.active
       ? 'Deslize para rolar a página ou toque em uma esfera para ler os detalhes.'
       : st.mode === 'grid'
@@ -1987,7 +1984,6 @@ accessForm.addEventListener('submit',event=>{
     glowButton.title = glowEnabled ? 'Acender luzes' : 'Apagar luzes';
     $('sx-glow-label').textContent = glowButton.title;
   });
-  $('sx-play').addEventListener('click', () => { st.playing = !st.playing; syncUI(); });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
@@ -2191,7 +2187,6 @@ accessForm.addEventListener('submit',event=>{
 
       } else {
         n.r = R;
-        if (!st.playing) return;
         n.x += n.vx * st.speed * 2; n.y += n.vy * st.speed * 2;
         n.vx *= 0.99; n.vy *= 0.99;
         n.vx += (Math.random() - 0.5) * 0.3; n.vy += (Math.random() - 0.5) * 0.3;
