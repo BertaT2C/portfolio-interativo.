@@ -855,12 +855,13 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
           <output id="sx-speed-out" for="sx-speed">0.5x</output>
         </div>
       </div>
-      <button type="button" id="sx-glow" class="panel-light-toggle" aria-controls="sx-panel" aria-pressed="false" title="Apagar luzes">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18v-2c0-1.1-.7-2-1.5-2.8a6 6 0 1 1 9 0c-.8.8-1.5 1.7-1.5 2.8v2zm1 3h4"/>
-          <path class="panel-light-rays" d="M3 9H1m22 0h-2M5 4 3.5 2.5M19 4l1.5-1.5"/>
+      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false" title="Iniciar interação">
+        <svg class="sx-interact-start" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4.5v15L20 12Z"/></svg>
+        <svg class="sx-interact-stop" aria-hidden="true" viewBox="0 0 24 24">
+          <path fill="#ad201e" stroke="#fff1e8" stroke-width="1" d="M8 1h8l7 7v8l-7 7H8l-7-7V8Z"/>
+          <path fill="#fff" d="M8.1 18c-1.3-1-2.4-3.6-3.1-5a1 1 0 0 1 1.7-1l1.2 1.6V7.7a1 1 0 0 1 2 0v3.4h.5V5.8a1 1 0 0 1 2 0v5.3h.5V6.7a1 1 0 0 1 2 0v4.8h.5V8.9a1 1 0 0 1 2 0v5.5c0 3-1.8 5.4-4.6 5.4-2.1 0-3.5-.6-4.7-1.8Z"/>
         </svg>
-        <span id="sx-glow-label" class="icon-control-label">Apagar luzes</span>
+        <span id="sx-interact-label" class="icon-control-label">Iniciar interação</span>
       </button>
       <button type="button" id="sx-sound" class="sx-btn sx-sound" aria-label="Som das colisões" aria-pressed="true" title="Silenciar som das colisões" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -869,13 +870,12 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
           <path class="sx-sound-on" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
         </svg>
       </button>
-      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false" title="Iniciar interação">
-        <svg class="sx-interact-start" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4.5v15L20 12Z"/></svg>
-        <svg class="sx-interact-stop" aria-hidden="true" viewBox="0 0 24 24">
-          <path fill="#ad201e" stroke="#fff1e8" stroke-width="1" d="M8 1h8l7 7v8l-7 7H8l-7-7V8Z"/>
-          <path fill="#fff" d="M8.1 18c-1.3-1-2.4-3.6-3.1-5a1 1 0 0 1 1.7-1l1.2 1.6V7.7a1 1 0 0 1 2 0v3.4h.5V5.8a1 1 0 0 1 2 0v5.3h.5V6.7a1 1 0 0 1 2 0v4.8h.5V8.9a1 1 0 0 1 2 0v5.5c0 3-1.8 5.4-4.6 5.4-2.1 0-3.5-.6-4.7-1.8Z"/>
+      <button type="button" id="sx-glow" class="panel-light-toggle" aria-controls="sx-panel" aria-pressed="false" title="Apagar luzes">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 18v-2c0-1.1-.7-2-1.5-2.8a6 6 0 1 1 9 0c-.8.8-1.5 1.7-1.5 2.8v2zm1 3h4"/>
+          <path class="panel-light-rays" d="M3 9H1m22 0h-2M5 4 3.5 2.5M19 4l1.5-1.5"/>
         </svg>
-        <span id="sx-interact-label" class="icon-control-label">Iniciar interação</span>
+        <span id="sx-glow-label" class="icon-control-label">Apagar luzes</span>
       </button>
     </div>
     <ul class="sx-legend" aria-label="Categorias das habilidades">
