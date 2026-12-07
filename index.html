@@ -195,19 +195,43 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .fiscal-context{margin:10px 0 0;color:var(--muted)}
 .fiscal-dashboard{display:block;padding:18px 0 0}
 .fiscal-selector{margin-bottom:16px}
-.fiscal-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
-.fiscal-actions[hidden]{display:none}
-.fiscal-action{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--theme-surface,#f8f8f2);color:var(--ink);font-size:.85rem;font-weight:700}
-.fiscal-action:hover{text-decoration:underline;text-underline-offset:3px}
-.fiscal-action[aria-pressed="true"]{background:#f5d880;border-color:#be9333;color:#302006}
-.fiscal-action svg{width:16px;height:16px;flex:none}
+.fiscal-gain-toggle{
+ display:flex;align-items:center;gap:9px;min-height:44px;margin:10px 0 0;padding:0;
+ border:0;background:none;color:var(--ink);font-size:.87rem;font-weight:700
+}
+.fiscal-gain-toggle[hidden]{display:none}
+.fiscal-gain-toggle:hover .fiscal-gain-label{text-decoration:underline;text-underline-offset:3px}
+.fiscal-gain-orb{
+ width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;
+ background:radial-gradient(circle at 32% 25%,#82bc9d,#326756 42%,#163f35 68%,#102c27);
+ color:#fff5cd;border:1px solid #3e6c57;box-shadow:0 4px 8px #112c263f
+}
+.fiscal-gain-orb svg{width:19px;height:19px}
+.fiscal-gain-toggle[aria-pressed="true"] .fiscal-gain-orb{
+ background:radial-gradient(circle at 32% 25%,#fff5bd,#f3cc66 42%,#bd8b32 72%,#8a5c20);
+ color:#3d2609;border-color:#b38331;box-shadow:0 0 12px #ecbe5cbc
+}
 .fiscal-gain-range{position:absolute;inset:0 0 26px;pointer-events:none;visibility:hidden}
 .fiscal-gain-range::before{content:"";position:absolute;left:50%;bottom:var(--nf-gain-start);height:var(--nf-gain-size);width:10px;transform:translateX(-50%);border:2px solid #fff0b7;border-left:0;border-radius:0 4px 4px 0;filter:drop-shadow(0 0 5px #ffd66b)}
 .fiscal-result.is-gain-highlighted .fiscal-gain-range{visibility:visible}
 .fiscal-result.is-gain-highlighted #nf-delta{background:#f5d880;color:#302006;box-shadow:0 0 0 2px #fff0b780,0 0 22px #ffce6290}
-.fiscal-result.is-gain-highlighted #nf-after-bar{box-shadow:0 0 0 1px #fff0b7,0 0 16px #ffce62a0}
+.fiscal-result.is-gain-highlighted #nf-after-bar{box-shadow:0 0 0 1px #fff0b7,0 0 10px #ffce6255}
+.fiscal-result.is-gain-highlighted #nf-after-bar::after{
+ content:"";position:absolute;top:0;left:50%;width:68%;height:20px;
+ border-radius:50%;pointer-events:none;
+ background:radial-gradient(ellipse,#fffbe7 4%,#ffe594a8 28%,#ffd05938 52%,transparent 72%);
+ transform:translate(-50%,-50%);
+ animation:fiscal-gain-light 1.35s ease-in-out infinite alternate
+}
+@keyframes fiscal-gain-light{
+ from{left:22%;opacity:.54;transform:translate(-50%,-50%) scale(.84)}
+ to{left:78%;opacity:1;transform:translate(-50%,-50%) scale(1.12)}
+}
 .fiscal-result.is-gain-highlighted #nf-after-value{color:#fff1b4}
-@media(prefers-reduced-motion:reduce){.fiscal-result .fiscal-bar{transition:none}}
+@media(prefers-reduced-motion:reduce){
+ .fiscal-result .fiscal-bar{transition:none}
+ .fiscal-result.is-gain-highlighted #nf-after-bar::after{animation:none}
+}
 .fiscal-selector label,.impact-select{font-size:15px}
 .fiscal-result{border:0;background:#173e35;color:#f4f6eb;padding:21px;border-radius:12px}
 .fiscal-result .fiscal-result-top span,.fiscal-result .fiscal-result-top strong{color:#f0df9f}
@@ -802,14 +826,14 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
       <option value="satisfaction">Satisfação (%)</option>
       <option value="time">Tempo para 10 notas (minutos)</option>
     </select>
-    <div class="fiscal-actions" id="nf-actions" hidden>
-      <button type="button" class="fiscal-action" id="nf-cycle" aria-controls="nf-result">Pausar rotação</button>
-      <button type="button" class="fiscal-action" id="nf-gain" aria-controls="nf-result" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></svg>Destacar ganho
-      </button>
-    </div>
+    <button type="button" class="fiscal-gain-toggle" id="nf-gain" aria-controls="nf-result" aria-pressed="false" hidden>
+      <span class="fiscal-gain-orb" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></svg>
+      </span>
+      <span class="fiscal-gain-label">Destacar ganho</span>
+    </button>
   </div>
-  <div class="fiscal-result" id="nf-result" aria-live="polite" aria-atomic="true">
+  <div class="fiscal-result" id="nf-result" aria-live="off">
     <div class="fiscal-result-top"><span id="nf-metric-label">EMISSÃO DENTRO DO PRAZO</span><strong id="nf-delta">+37 p.p.</strong></div>
     <div class="fiscal-chart">
       <div class="fiscal-axis" aria-hidden="true"><span id="nf-scale-max">100%</span><span>0</span></div>
@@ -1464,10 +1488,8 @@ accessForm.addEventListener('submit',event=>{
  };
  const selector=document.getElementById('nf-indicator');
  const result=document.getElementById('nf-result');
- const cycleButton=document.getElementById('nf-cycle');
  const gainButton=document.getElementById('nf-gain');
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- let rotating=!motion.matches, inView=!('IntersectionObserver' in window), selecting=false, timer;
+ let timer;
 
  function update(){
   const [label,before,after,unit,max,delta,note]=metrics[selector.value];
@@ -1484,9 +1506,6 @@ accessForm.addEventListener('submit',event=>{
  }
  function schedule(){
   clearTimeout(timer);
-  const cycling=rotating && !selecting;
-  result.setAttribute('aria-live',cycling?'off':'polite');
-  if(!cycling || !inView || document.hidden) return;
   timer=setTimeout(()=>{
    selector.selectedIndex=(selector.selectedIndex+1)%selector.options.length;
    update();
@@ -1494,32 +1513,15 @@ accessForm.addEventListener('submit',event=>{
   },5000);
  }
 
- function setRotation(enabled){
-  rotating=enabled;
-  cycleButton.textContent=rotating?'Pausar rotação':'Retomar rotação';
-  schedule();
- }
-
  selector.addEventListener('change',()=>{update();schedule();});
- selector.addEventListener('focus',()=>{selecting=true;schedule();});
- selector.addEventListener('blur',()=>{selecting=false;schedule();});
- cycleButton.addEventListener('click',()=>setRotation(!rotating));
  gainButton.addEventListener('click',()=>{
   const highlighted=result.classList.toggle('is-gain-highlighted');
   gainButton.setAttribute('aria-pressed',String(highlighted));
  });
- motion.addEventListener('change',event=>{if(event.matches)setRotation(false);});
- document.addEventListener('visibilitychange',schedule);
 
- if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{
-   inView=entry.intersectionRatio>=.25;
-   schedule();
-  },{threshold:.25}).observe(result);
- }
- document.getElementById('nf-actions').hidden=false;
+ gainButton.hidden=false;
  update();
- setRotation(rotating);
+ schedule();
 }
 </script><script>
 (() => {
