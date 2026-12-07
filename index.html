@@ -1816,6 +1816,7 @@ accessForm.addEventListener('submit',event=>{
   }
   const soundButton = $('sx-sound');
   const Audio = window.AudioContext || window.webkitAudioContext;
+  const impactVolume = .90;
   let audio, impactSample, impactGain;
   let soundEnabled = Boolean(Audio), soundStarting = false, nextImpactTime = 0;
 
@@ -1840,7 +1841,7 @@ accessForm.addEventListener('submit',event=>{
     soundStarting = true;
     try {
       if (!impactGain) prepareImpactSound();
-      impactGain.gain.value = .24;
+      impactGain.gain.value = impactVolume;
       await audio.resume();
     } catch {
       // A interação visual continua quando o navegador não libera o áudio.
@@ -1853,7 +1854,7 @@ accessForm.addEventListener('submit',event=>{
     soundButton.hidden = false;
     soundButton.addEventListener('click', () => {
       soundEnabled = !soundEnabled;
-      if (impactGain) impactGain.gain.value = soundEnabled ? .24 : 0;
+      if (impactGain) impactGain.gain.value = soundEnabled ? impactVolume : 0;
       soundButton.setAttribute('aria-pressed', String(soundEnabled));
       soundButton.title = (soundEnabled ? 'Silenciar' : 'Ativar') + ' som das colisões';
       if (soundEnabled) unlockImpactSound();
