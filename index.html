@@ -195,6 +195,43 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .fiscal-context{margin:10px 0 0;color:var(--muted)}
 .fiscal-dashboard{display:block;padding:18px 0 0}
 .fiscal-selector{margin-bottom:16px}
+.panel-light-toggle{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+ padding:6px 11px;border:1px solid #9d8ac4;border-radius:999px;
+ background:linear-gradient(145deg,#f5ebff,#e2d3fa);color:#352250;
+ font:750 .79rem/1.2 Inter,Arial,sans-serif;white-space:nowrap;
+ box-shadow:0 2px 8px #7450a93d
+}
+.panel-light-toggle[hidden]{display:none}
+.panel-light-toggle svg{width:19px;height:19px;flex:none}
+.panel-light-toggle:hover{background:#fff3ff;box-shadow:0 0 13px #c6a2fa91}
+.panel-light-toggle:focus-visible{outline:2px solid #d9bdff;outline-offset:3px}
+.panel-light-toggle[aria-pressed="true"]{background:#f9e7a8;border-color:#b99758;color:#3a2e16}
+.panel-light-toggle[aria-pressed="false"] .panel-light-sun,.panel-light-toggle[aria-pressed="true"] .panel-light-moon{display:none}
+.fiscal-light-actions{display:flex;justify-content:flex-end;margin:0 0 14px}
+.fiscal-light-actions[hidden]{display:none}
+.fiscal-result.is-lights-out{
+ background:radial-gradient(ellipse at 72% 64%,#272519 0%,#100f12 48%,#08090e 93%);
+ box-shadow:inset 0 0 0 1px #665431
+}
+.fiscal-result.is-lights-out .fiscal-column:first-child .fiscal-bar{background:#6a746f}
+.fiscal-result.is-lights-out.is-gain-highlighted #nf-delta{
+ background:#fff0a8;color:#302006;box-shadow:0 0 0 2px #fff6bbbd,0 0 24px #ffd35ab0
+}
+.fiscal-result.is-lights-out.is-gain-highlighted #nf-after-bar{
+ background:linear-gradient(180deg,#fff3b3,#fbd167 35%,#b37623);
+ box-shadow:0 0 0 1px #fff0b7,0 0 12px 1px #ffdd8aaa,0 0 28px 4px #ffb53972
+}
+.fiscal-result.is-lights-out.is-gain-highlighted #nf-after-bar::after{
+ width:85%;height:32px;
+ background:radial-gradient(ellipse,#fff 5%,#fff5be 21%,#ffcf65ad 42%,#ffb73c49 57%,transparent 74%)
+}
+.fiscal-result.is-lights-out.is-gain-highlighted .fiscal-gain-range::before{
+ filter:drop-shadow(0 0 4px #fff3b3) drop-shadow(0 0 8px #ffbe4d)
+}
+.fiscal-result.is-lights-out.is-gain-highlighted #nf-after-value{
+ color:#fffbea;text-shadow:0 0 8px #ffd161,0 0 15px #ffb32a
+}
 .fiscal-gain-toggle{
  display:flex;align-items:center;gap:9px;min-height:44px;margin:10px 0 0;padding:0;
  border:0;background:none;color:var(--ink);font-size:.87rem;font-weight:700
@@ -660,14 +697,17 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-panel{position:relative;padding:0 8px 8px;border:1px solid var(--line,#d9dfd4);border-radius:19px;background:var(--theme-surface,#f8f8f2)}
 .sx-panel[hidden]{display:none}
 .sx-panel-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:6px;pointer-events:none}
-.sx-btn:is(.sx-sound,.sx-glow){width:44px;flex:0 0 44px;padding:0;display:grid;place-items:center;pointer-events:auto}
+.sx-btn.sx-sound{width:44px;flex:0 0 44px;padding:0;display:grid;place-items:center;pointer-events:auto}
 .sx-btn.sx-sound[hidden]{display:none}
-:is(.sx-sound,.sx-glow) svg{width:18px;height:18px}
-.sx-glow[aria-pressed="false"] .sx-glow-sun,.sx-glow[aria-pressed="true"] .sx-glow-moon{display:none}
+.sx-sound svg{width:18px;height:18px}
+.sx-panel-actions .panel-light-toggle{margin-inline-end:auto;pointer-events:auto}
+@media(max-width:440px){
+ .sx-panel-actions{display:grid;grid-template-columns:1fr auto;justify-items:end}
+ .sx-panel-actions .panel-light-toggle{grid-column:1/-1;justify-self:start}
+}
 .sx-panel.is-luminous{background:radial-gradient(ellipse at 50% 18%,#16263b,#0a1420 72%);border-color:#374b65}
 .sx-panel.is-luminous .sx-legend{color:#edf3ff}
 .sx-panel.is-luminous .sx-legend li::before{box-shadow:0 0 0 1px #ffffff52,0 0 8px var(--skill-light)}
-.sx-panel.is-luminous .sx-glow{background:#2b4060;border-color:#819dc7;color:#edf3ff}
 .sx-panel.is-luminous .sx-btn:focus-visible{outline-color:#b7d1ff}
 @media(max-width:360px){
  .sx-panel-actions{gap:6px;padding-inline:2px}
@@ -771,11 +811,12 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 
     <div class="sx-panel" id="sx-panel" hidden>
     <div class="sx-panel-actions">
-      <button type="button" id="sx-glow" class="sx-btn sx-glow" aria-label="Modo escuro das habilidades" aria-controls="sx-panel" aria-pressed="false" title="Ativar fundo escuro e brilho">
+      <button type="button" id="sx-glow" class="panel-light-toggle" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path class="sx-glow-moon" d="M20.2 15.6A8.8 8.8 0 0 1 8.4 3.8a8.9 8.9 0 1 0 11.8 11.8Z"/>
-          <g class="sx-glow-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="panel-light-moon" d="M20.2 15.6A8.8 8.8 0 0 1 8.4 3.8a8.9 8.9 0 1 0 11.8 11.8Z"/>
+          <g class="panel-light-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
         </svg>
+        <span id="sx-glow-label">Apagar luzes</span>
       </button>
       <button type="button" id="sx-sound" class="sx-btn sx-sound" aria-label="Som das colisões" aria-pressed="true" title="Silenciar som das colisões" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -834,6 +875,15 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     </button>
   </div>
   <div class="fiscal-result" id="nf-result" aria-live="off">
+    <div class="fiscal-light-actions" id="nf-light-actions" hidden>
+      <button type="button" id="nf-light" class="panel-light-toggle" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path class="panel-light-moon" d="M20.2 15.6A8.8 8.8 0 0 1 8.4 3.8a8.9 8.9 0 1 0 11.8 11.8Z"/>
+          <g class="panel-light-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+        <span id="nf-light-label">Apagar luzes</span>
+      </button>
+    </div>
     <div class="fiscal-result-top"><span id="nf-metric-label">EMISSÃO DENTRO DO PRAZO</span><strong id="nf-delta">+37 p.p.</strong></div>
     <div class="fiscal-chart">
       <div class="fiscal-axis" aria-hidden="true"><span id="nf-scale-max">100%</span><span>0</span></div>
@@ -1489,6 +1539,8 @@ accessForm.addEventListener('submit',event=>{
  const selector=document.getElementById('nf-indicator');
  const result=document.getElementById('nf-result');
  const gainButton=document.getElementById('nf-gain');
+ const lightButton=document.getElementById('nf-light');
+ const lightLabel=document.getElementById('nf-light-label');
  let timer;
 
  function update(){
@@ -1514,12 +1566,23 @@ accessForm.addEventListener('submit',event=>{
  }
 
  selector.addEventListener('change',()=>{update();schedule();});
- gainButton.addEventListener('click',()=>{
-  const highlighted=result.classList.toggle('is-gain-highlighted');
+ function setHighlight(highlighted){
+  result.classList.toggle('is-gain-highlighted',highlighted);
   gainButton.setAttribute('aria-pressed',String(highlighted));
+ }
+
+ gainButton.addEventListener('click',()=>{
+  setHighlight(!result.classList.contains('is-gain-highlighted'));
+ });
+ lightButton.addEventListener('click',()=>{
+  const lightsOut=result.classList.toggle('is-lights-out');
+  lightButton.setAttribute('aria-pressed',String(lightsOut));
+  lightLabel.textContent=lightsOut?'Acender luzes':'Apagar luzes';
+  if(lightsOut) setHighlight(true);
  });
 
  gainButton.hidden=false;
+ document.getElementById('nf-light-actions').hidden=false;
  update();
  schedule();
 }
@@ -1845,7 +1908,7 @@ accessForm.addEventListener('submit',event=>{
     glowEnabled = !glowEnabled;
     panel.classList.toggle('is-luminous', glowEnabled);
     glowButton.setAttribute('aria-pressed', String(glowEnabled));
-    glowButton.title = glowEnabled ? 'Voltar ao fundo padrão' : 'Ativar fundo escuro e brilho';
+    $('sx-glow-label').textContent = glowEnabled ? 'Acender luzes' : 'Apagar luzes';
   });
   $('sx-play').addEventListener('click', () => { st.playing = !st.playing; syncUI(); });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
