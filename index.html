@@ -207,7 +207,8 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .panel-light-toggle:hover{background:#fff3ff;box-shadow:0 0 13px #c6a2fa91}
 .panel-light-toggle:focus-visible{outline:2px solid #d9bdff;outline-offset:3px}
 .panel-light-toggle[aria-pressed="true"]{background:#f9e7a8;border-color:#b99758;color:#3a2e16}
-.panel-light-toggle[aria-pressed="false"] .panel-light-sun,.panel-light-toggle[aria-pressed="true"] .panel-light-moon{display:none}
+.panel-light-toggle[aria-pressed="false"] .panel-light-rays{display:none}
+.icon-control-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .result-light-actions{display:flex;justify-content:flex-end;margin:0 0 14px}
 .result-light-actions[hidden]{display:none}
 .result-light-actions .panel-light-toggle{min-height:34px;gap:5px;padding:4px 9px;font-size:.74rem}
@@ -559,6 +560,22 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
  .channel-impact small{font-size:14px;line-height:1.5}
 }
 </style><style id="featured-alignment">
+#destaques .feature-card{position:relative}
+#destaques .featured-light-toggle{
+ position:absolute;top:8px;right:8px;z-index:2;width:34px;min-height:34px;padding:0
+}
+#destaques .featured-light-toggle svg{width:17px;height:17px}
+#destaques .feature-card.is-lights-out{
+ background:#0b121c;border-color:#657b9a;color:#edf3ff
+}
+#destaques .feature-card.is-lights-out > .feature-copy{color:#edf3ff}
+#destaques .feature-card.is-lights-out .feature-copy :is(h3,p,summary){color:#edf3ff}
+#destaques .feature-card.is-lights-out .feature-tag{color:#d5e1f0}
+#destaques .feature-card.is-lights-out > :is(.chat-preview,.process-cover){
+ background:radial-gradient(ellipse at 45% 40%,#294861,#0b1421 73%)
+}
+#destaques .feature-card.is-lights-out .video-play svg{box-shadow:0 0 18px #ffda796b}
+
 #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv){position:relative;box-sizing:border-box;padding-right:106px}
 #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv) .video-play{
  position:absolute;right:19px;top:50%;transform:translateY(-50%);
@@ -733,6 +750,9 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-panel-actions:has(.sx-interact[aria-pressed="true"]){position:sticky;top:8px;z-index:5}
 .sx-btn.sx-interact{background:#f8ce70;color:#302006;border-color:#bd8524;box-shadow:0 3px 10px #ba851f38}
 .sx-btn.sx-interact:hover{background:#ffdc89}
+.sx-panel-actions > :is(.sx-interact,.panel-light-toggle){width:32px;flex:0 0 32px;padding:0}
+.sx-panel-actions > :is(.sx-interact,.panel-light-toggle) svg{width:18px;height:18px}
+.sx-interact[aria-pressed="false"] .sx-interact-stop,.sx-interact[aria-pressed="true"] .sx-interact-start{display:none}
 .sx-legend{
  display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;
  gap:10px;margin:6px 0 0;padding:0 4px;list-style:none;color:var(--ink);font-size:.72rem;line-height:1.25
@@ -749,7 +769,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-detail-impact{padding:12px;border:1px solid var(--line);border-radius:10px}
 .sx-dialog .sx-detail-impact p{margin:4px 0 0}
 .sx-dialog .sx-detail-impact{margin:0 0 16px}
-.sx-btn.sx-interact[aria-pressed="true"]{background:#1d6248;color:#fff;border-color:#184a38;box-shadow:0 3px 9px #103b3438}
+.sx-btn.sx-interact[aria-pressed="true"]{background:#f9e4dc;color:#722522;border-color:#d99b86}
 .sx-stage{position:relative;height:clamp(545px,74vh,660px);overflow:hidden;border-radius:12px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .sx-stage.is-grid{height:clamp(735px,94vh,810px)}
 .sx-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -765,8 +785,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-dialog p{margin:0 0 18px}
 .sx-dialog ul{margin:0 0 18px;padding-inline-start:20px}
 .sx-btn:focus-visible,.sx-list summary:focus-visible{outline:3px solid var(--focus,#8c6212);outline-offset:3px}
-@media(max-width:760px){.sx-stage{height:clamp(510px,78svh,620px)}.sx-stage.is-grid{height:clamp(860px,248vw,1090px)}}
-@media(min-width:500px) and (max-width:760px){.sx-stage.is-grid{height:820px}}
+@media(max-width:760px){.sx-stage,.sx-stage.is-grid{height:clamp(510px,78svh,620px)}}
 .sx-toolbar[hidden],.sx-stage[hidden],.sx-speed[hidden]{display:none}
 @media(max-width:600px){
 .sx-speed{width:100%}.sx-speed input{flex:1;width:auto}
@@ -832,12 +851,12 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 
     <div class="sx-panel" id="sx-panel" hidden>
     <div class="sx-panel-actions">
-      <button type="button" id="sx-glow" class="panel-light-toggle" aria-pressed="false">
+      <button type="button" id="sx-glow" class="panel-light-toggle" aria-controls="sx-panel" aria-pressed="false" title="Apagar luzes">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path class="panel-light-moon" d="M20.2 15.6A8.8 8.8 0 0 1 8.4 3.8a8.9 8.9 0 1 0 11.8 11.8Z"/>
-          <g class="panel-light-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path d="M9 18v-2c0-1.1-.7-2-1.5-2.8a6 6 0 1 1 9 0c-.8.8-1.5 1.7-1.5 2.8v2zm1 3h4"/>
+          <path class="panel-light-rays" d="M3 9H1m22 0h-2M5 4 3.5 2.5M19 4l1.5-1.5"/>
         </svg>
-        <span id="sx-glow-label">Apagar luzes</span>
+        <span id="sx-glow-label" class="icon-control-label">Apagar luzes</span>
       </button>
       <button type="button" id="sx-sound" class="sx-btn sx-sound" aria-label="Som das colisões" aria-pressed="true" title="Silenciar som das colisões" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -846,7 +865,14 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
           <path class="sx-sound-on" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/>
         </svg>
       </button>
-      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg><span id="sx-interact-label">Iniciar interação</span></button>
+      <button type="button" id="sx-interact" class="sx-btn sx-interact" aria-controls="sx-stage" aria-pressed="false" title="Iniciar interação">
+        <svg class="sx-interact-start" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M8 4.5v15L20 12Z"/></svg>
+        <svg class="sx-interact-stop" aria-hidden="true" viewBox="0 0 24 24">
+          <path fill="#ad201e" stroke="#fff1e8" stroke-width="1" d="M8 1h8l7 7v8l-7 7H8l-7-7V8Z"/>
+          <path fill="#fff" d="M8.1 18c-1.3-1-2.4-3.6-3.1-5a1 1 0 0 1 1.7-1l1.2 1.6V7.7a1 1 0 0 1 2 0v3.4h.5V5.8a1 1 0 0 1 2 0v5.3h.5V6.7a1 1 0 0 1 2 0v4.8h.5V8.9a1 1 0 0 1 2 0v5.5c0 3-1.8 5.4-4.6 5.4-2.1 0-3.5-.6-4.7-1.8Z"/>
+        </svg>
+        <span id="sx-interact-label" class="icon-control-label">Iniciar interação</span>
+      </button>
     </div>
     <ul class="sx-legend" aria-label="Categorias das habilidades">
       <li class="sx-category-produto">Produto &amp; Processos</li>
@@ -899,8 +925,8 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     <div class="result-light-actions" id="nf-light-actions" hidden>
       <button type="button" id="nf-light" class="panel-light-toggle" aria-controls="nf-result" aria-pressed="false">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path class="panel-light-moon" d="M20.2 15.6A8.8 8.8 0 0 1 8.4 3.8a8.9 8.9 0 1 0 11.8 11.8Z"/>
-          <g class="panel-light-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path d="M9 18v-2c0-1.1-.7-2-1.5-2.8a6 6 0 1 1 9 0c-.8.8-1.5 1.7-1.5 2.8v2zm1 3h4"/>
+          <path class="panel-light-rays" d="M3 9H1m22 0h-2M5 4 3.5 2.5M19 4l1.5-1.5"/>
         </svg>
         <span class="panel-light-label">Apagar luzes</span>
       </button>
@@ -1600,6 +1626,7 @@ accessForm.addEventListener('submit',event=>{
    const lightsOut=panel.classList.toggle('is-lights-out');
    button.setAttribute('aria-pressed',String(lightsOut));
    label.textContent=lightsOut?'Acender luzes':'Apagar luzes';
+   button.title=label.textContent;
    onToggle?.(lightsOut);
   });
  }
@@ -1614,6 +1641,17 @@ accessForm.addEventListener('submit',event=>{
   bindLights(button,panel);
   actions.append(button);
   panel.prepend(actions);
+ });
+ document.querySelectorAll('#destaques .feature-card').forEach(card=>{
+  const cover=card.firstElementChild;
+  const button=lightButton.cloneNode(true);
+  button.removeAttribute('id');
+  button.classList.add('featured-light-toggle');
+  button.setAttribute('aria-controls',cover.id);
+  button.title='Apagar luzes';
+  button.querySelector('.panel-light-label').classList.add('icon-control-label');
+  bindLights(button,card);
+  card.append(button);
  });
 
  gainButton.hidden=false;
@@ -1807,6 +1845,7 @@ accessForm.addEventListener('submit',event=>{
   const modeButtons = [...section.querySelectorAll('.sx-modes [data-mode]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interaction = $('sx-interact');
+  const compactSkills = matchMedia('(max-width: 760px)');
   const st = { mode: 'grid', active: false, playing: !reduce, speed: 0.5, resetN: 0 };
 
   let W = 0, H = 0;
@@ -1914,7 +1953,8 @@ accessForm.addEventListener('submit',event=>{
     $('sx-speed').closest('.sx-motion').hidden = !st.active || st.mode === 'grid';
     canvas.style.touchAction = st.active ? 'none' : 'pan-y pinch-zoom';
     interaction.setAttribute('aria-pressed', String(st.active));
-    $('sx-interact-label').textContent = st.active ? 'Parar interação' : 'Iniciar interação';
+    interaction.title = st.active ? 'Parar interação' : 'Iniciar interação';
+    $('sx-interact-label').textContent = interaction.title;
     $('sx-play').textContent = st.playing ? 'Pausar movimento' : 'Retomar movimento';
     $('sx-play').setAttribute('aria-pressed', String(!st.playing));
     hint.textContent = !st.active
@@ -1944,7 +1984,8 @@ accessForm.addEventListener('submit',event=>{
     glowEnabled = !glowEnabled;
     panel.classList.toggle('is-luminous', glowEnabled);
     glowButton.setAttribute('aria-pressed', String(glowEnabled));
-    $('sx-glow-label').textContent = glowEnabled ? 'Acender luzes' : 'Apagar luzes';
+    glowButton.title = glowEnabled ? 'Acender luzes' : 'Apagar luzes';
+    $('sx-glow-label').textContent = glowButton.title;
   });
   $('sx-play').addEventListener('click', () => { st.playing = !st.playing; syncUI(); });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
@@ -2136,7 +2177,8 @@ accessForm.addEventListener('submit',event=>{
 
       if (st.mode === 'grid') {
         const padTop = 20;
-        const cols = W < 425 ? 3 : W < 570 ? 4 : Math.max(4, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
+        const minColumns = compactSkills.matches ? 4 : 3;
+        const cols = W < 425 ? minColumns : W < 570 ? 4 : Math.max(4, Math.round(Math.sqrt((N * W) / (H - padTop - padBottom))));
         const rows = Math.ceil(N / cols), cw = W / cols, ch = (H - padTop - padBottom) / rows;
         const tx = n.cx !== null ? n.cx * W : cw * ((i % cols) + 0.5);
         const ty = n.cy !== null ? n.cy * H : padTop + ch * (Math.floor(i / cols) + 0.5);
