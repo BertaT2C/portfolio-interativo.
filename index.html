@@ -622,10 +622,20 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-speed output{min-width:2.4em;font-weight:700;font-variant-numeric:tabular-nums}
 .sx-panel{position:relative;padding:0 8px 8px;border:1px solid var(--line,#d9dfd4);border-radius:19px;background:var(--theme-surface,#f8f8f2)}
 .sx-panel[hidden]{display:none}
-.sx-panel-actions{display:flex;justify-content:flex-end;gap:8px;padding:6px;pointer-events:none}
-.sx-btn.sx-sound{width:44px;padding:0;display:grid;place-items:center;pointer-events:auto}
+.sx-panel-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:6px;pointer-events:none}
+.sx-btn:is(.sx-sound,.sx-glow){width:44px;flex:0 0 44px;padding:0;display:grid;place-items:center;pointer-events:auto}
 .sx-btn.sx-sound[hidden]{display:none}
-.sx-sound svg{width:18px;height:18px}
+:is(.sx-sound,.sx-glow) svg{width:18px;height:18px}
+.sx-glow[aria-pressed="false"] .sx-glow-sun,.sx-glow[aria-pressed="true"] .sx-glow-moon{display:none}
+.sx-panel.is-luminous{background:radial-gradient(ellipse at 50% 18%,#16263b,#0a1420 72%);border-color:#374b65}
+.sx-panel.is-luminous .sx-legend{color:#edf3ff}
+.sx-panel.is-luminous .sx-legend li::before{box-shadow:0 0 0 1px #ffffff52,0 0 8px var(--skill-light)}
+.sx-panel.is-luminous .sx-glow{background:#2b4060;border-color:#819dc7;color:#edf3ff}
+.sx-panel.is-luminous .sx-btn:focus-visible{outline-color:#b7d1ff}
+@media(max-width:360px){
+ .sx-panel-actions{gap:6px;padding-inline:2px}
+ .sx-btn.sx-interact{padding-inline:8px}
+}
 .sx-sound[aria-pressed="false"] .sx-sound-on,.sx-sound[aria-pressed="true"] .sx-sound-off{display:none}
 .sx-panel-actions:has(.sx-interact[aria-pressed="true"]){position:sticky;top:8px;z-index:5}
 .sx-btn.sx-interact{display:inline-flex;align-items:center;gap:8px;pointer-events:auto;min-height:44px;padding:6px 14px;font-size:.875rem;background:#f8ce70;color:#302006;border-color:#bd8524;box-shadow:0 3px 10px #ba851f38}
@@ -722,8 +732,14 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
     </div>
   </div>
 
-    <div class="sx-panel" hidden>
+    <div class="sx-panel" id="sx-panel" hidden>
     <div class="sx-panel-actions">
+      <button type="button" id="sx-glow" class="sx-btn sx-glow" aria-label="Modo escuro das habilidades" aria-controls="sx-panel" aria-pressed="false" title="Ativar fundo escuro e brilho">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path class="sx-glow-moon" d="M20.2 15.6A8.8 8.8 0 0 1 8.4 3.8a8.9 8.9 0 1 0 11.8 11.8Z"/>
+          <g class="sx-glow-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+        </svg>
+      </button>
       <button type="button" id="sx-sound" class="sx-btn sx-sound" aria-label="Som das colisões" aria-pressed="true" title="Silenciar som das colisões" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M11 5 6 9H3v6h3l5 4Z"/>
@@ -1622,6 +1638,8 @@ accessForm.addEventListener('submit',event=>{
   const stage = $('sx-stage'), canvas = $('sx-canvas'), ctx = canvas.getContext('2d');
   const dialog = $('skill-dialog'), hint = $('sx-hint');
   const section = stage.closest('section');
+  const panel = $('sx-panel'), glowButton = $('sx-glow');
+  let glowEnabled = false;
   const modeButtons = [...section.querySelectorAll('.sx-modes [data-mode]')];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interaction = $('sx-interact');
@@ -1757,6 +1775,12 @@ accessForm.addEventListener('submit',event=>{
 
   modeButtons.forEach(b => b.addEventListener('click', () => selectInteraction(b.dataset.mode)));
   interaction.addEventListener('click', () => selectInteraction(st.active ? null : 'grid'));
+  glowButton.addEventListener('click', () => {
+    glowEnabled = !glowEnabled;
+    panel.classList.toggle('is-luminous', glowEnabled);
+    glowButton.setAttribute('aria-pressed', String(glowEnabled));
+    glowButton.title = glowEnabled ? 'Voltar ao fundo padrão' : 'Ativar fundo escuro e brilho';
+  });
   $('sx-play').addEventListener('click', () => { st.playing = !st.playing; syncUI(); });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
   dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
@@ -1854,6 +1878,23 @@ accessForm.addEventListener('submit',event=>{
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     lines.forEach((line, i) => ctx.fillText(line, x, y + (i - (lines.length - 1) / 2) * lineHeight, maxWidth));
+  }
+
+  function drawSphereHalo(n) {
+    const {x, y} = n;
+    const radius = n.r * (1 + .055 * n.hoverT);
+    if (radius <= 1) return;
+    const reach = radius + Math.min(18, radius * .34);
+    const color = CATEGORIES[n.category].rim;
+    const halo = ctx.createRadialGradient(x, y, radius - 1, x, y, reach);
+    halo.addColorStop(0, color + 'd9');
+    halo.addColorStop(.22, color + '78');
+    halo.addColorStop(.56, color + '28');
+    halo.addColorStop(1, color + '00');
+    ctx.fillStyle = halo;
+    ctx.beginPath();
+    ctx.arc(x, y, reach, 0, Math.PI * 2);
+    ctx.fill();
   }
 
   function drawSphere(n) {
@@ -1992,13 +2033,14 @@ accessForm.addEventListener('submit',event=>{
     }
 
     playImpact(impact);
+    if (glowEnabled) nodes.forEach(drawSphereHalo);
     nodes.forEach(n => { if (n !== dragged) drawSphere(n); });
     if (dragged) drawSphere(dragged);
   }
 
   if (!ctx) return;
   section.querySelector('.sx-toolbar').hidden = false;
-  stage.closest('.sx-panel').hidden = false;
+  panel.hidden = false;
   syncUI();
   resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
