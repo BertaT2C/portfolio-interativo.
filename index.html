@@ -720,7 +720,11 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .sx-btn.sx-sound{width:44px;flex:0 0 44px;padding:0;display:grid;place-items:center;pointer-events:auto}
 .sx-btn.sx-sound[hidden]{display:none}
 .sx-sound svg{width:18px;height:18px}
-.sx-panel-actions .panel-light-toggle{margin-inline-end:auto;pointer-events:auto}
+.sx-panel-actions .panel-light-toggle{
+ align-self:center;justify-self:start;max-width:100%;min-height:34px;
+ margin-inline-end:auto;gap:5px;padding:4px 9px;font-size:.74rem;pointer-events:auto
+}
+.sx-panel-actions .panel-light-toggle svg{width:15px;height:15px}
 .sx-panel.is-luminous{background:radial-gradient(ellipse at 50% 18%,#16263b,#0a1420 72%);border-color:#374b65}
 .sx-panel.is-luminous .sx-legend{color:#edf3ff}
 .sx-panel.is-luminous .sx-legend li::before{box-shadow:0 0 0 1px #ffffff52,0 0 8px var(--skill-light)}
@@ -745,9 +749,15 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
  .sx-panel-actions :is(.panel-light-toggle,.sx-interact) svg{width:15px;height:15px}
  .sx-panel-actions:has(.sx-sound[hidden]){grid-template-columns:minmax(0,1fr) 0 minmax(0,1.3fr)}
 }
-.sx-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:6px 0 0;padding:0 6px;list-style:none;color:var(--ink);font-size:.78rem}
-.sx-legend li{display:inline-flex;align-items:center;gap:6px}
-.sx-legend li::before{content:"";width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--skill-light),var(--skill-dark));box-shadow:0 0 0 1px var(--line)}
+.sx-legend{
+ display:grid;grid-template-columns:repeat(3,max-content);justify-content:center;align-items:start;
+ gap:10px;margin:6px 0 0;padding:0 4px;list-style:none;color:var(--ink);font-size:.72rem;line-height:1.25
+}
+.sx-legend li{display:grid;grid-template-columns:8px minmax(0,1fr);align-items:start;gap:5px;min-width:0}
+.sx-legend li::before{content:"";width:8px;height:8px;margin-top:.22em;border-radius:50%;background:linear-gradient(135deg,var(--skill-light),var(--skill-dark));box-shadow:0 0 0 1px var(--line)}
+@media(max-width:440px){
+ .sx-legend{grid-template-columns:minmax(0,1fr) minmax(0,1fr) max-content;gap:6px;font-size:.68rem}
+}
 .sx-category-produto{--skill-light:#4a5c9c;--skill-dark:#172042}
 .sx-category-sistemas{--skill-light:#2f6a5d;--skill-dark:#0c2923}
 .sx-category-tech{--skill-light:#674b94;--skill-dark:#25173d}
