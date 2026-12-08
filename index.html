@@ -127,6 +127,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 }
 .chat-topic-options{display:grid;gap:4px;margin-top:7px}
 .chat-topic-options[hidden]{display:none}
+.chat-topic-hint{color:#294c3d;font-size:.9em}
 .chat-topic-options button{
  padding:6px 8px;border:1px solid #c5ded1;border-radius:7px;background:#edf7ee;color:#175c49;font:inherit;text-align:left
 }
@@ -2459,10 +2460,15 @@ accessForm.addEventListener('submit',event=>{
    closeTopicChoices();
    const list = document.createElement('span');
    list.className = 'chat-topic-options';
-   for (const name of ['Seguro Auto', 'Residência']) {
+   const hint = document.createElement('span');
+   hint.className = 'chat-topic-hint';
+   hint.textContent = 'Se quiser continuar, digite o número da opção desejada:';
+   list.append(hint);
+   const topics = [['Auto', '🚗'], ['RE', '🏠'], ['Saúde', '🩺'], ['Dental', '🦷']];
+   for (const [index, [name, icon]] of topics.entries()) {
     const choice = document.createElement('button');
     choice.type = 'button';
-    choice.textContent = name;
+    choice.textContent = (index + 1) + '. ' + name + ' ' + icon;
     choice.dataset.chatTopic = name;
     list.append(choice);
    }
@@ -2470,7 +2476,7 @@ accessForm.addEventListener('submit',event=>{
    button.setAttribute('aria-expanded', 'true');
    openTopics = {button, list};
   }
-  scrollToLatest();
+  if (!openTopics.list.hidden) openTopics.list.scrollIntoView({block:'nearest'});
  }
 
  function closeTopicChoices() {
@@ -2531,10 +2537,10 @@ accessForm.addEventListener('submit',event=>{
  function handleTopic(message) {
   closeTopicChoices();
   const topic = message.toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ');
-  if (topic === 'auto' || topic === 'seguro auto') {
+  if (topic === '1' || topic === 'auto' || topic === 'seguro auto' || topic === '1. auto') {
    return respond(['Escolha uma das opções'], 'auto', showAutoOptions);
   }
-  return respond(['Desculpe, ainda não estamos tratando esse assunto via WhatsApp. Entre em contato com os nossos atendentes.', transfer], 'transferred');
+  return respond(['Por enquanto eu não consigo te ajudar com esse assunto.', transfer], 'transferred');
  }
 
  invite.addEventListener('click', () => {
@@ -2579,15 +2585,20 @@ accessForm.addEventListener('submit',event=>{
   if (!button || replying) return;
   if (phase === 'transferred') return restartChat();
 
-  if (button.hasAttribute('data-chat-show-topics') && (phase === 'demo' || phase === 'topics')) {
-   if (phase === 'demo') {
-    enterChat();
-    setPhase('topics');
-   }
+  if (button.hasAttribute('data-chat-show-topics') && (phase === 'demo' || phase === 'topics' || phase === 'auto')) {
+   if (phase === 'demo') enterChat();
+   setPhase('topics');
    showTopicChoices(button);
   } else if (phase === 'topics' && openTopics?.list.contains(button) && button.dataset.chatTopic) {
-   appendMessage(button.dataset.chatTopic, true);
-   handleTopic(button.dataset.chatTopic);
+   const topic = button.dataset.chatTopic;
+   replying = true;
+   input.readOnly = true;
+   input.value = topic;
+   setTimeout(() => {
+    input.readOnly = false;
+    replying = false;
+    composer.requestSubmit();
+   }, 350);
   } else if (phase === 'auto' && button.hasAttribute('data-chat-auto-back')) {
    respond([topicsQuestion], 'topics', addTopicsButton);
   }
