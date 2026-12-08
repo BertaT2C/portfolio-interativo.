@@ -2371,7 +2371,7 @@ accessForm.addEventListener('submit',event=>{
  const replyDelay = 3000;
  const waitingNoticeDelay = 15000;
  const closeDelay = 15000;
- const transferDelay = 10000;
+ const restartDelay = 20000;
  let index = 0, timer = null, idleTimer = null, demoTyping = null;
  let inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
@@ -2469,14 +2469,15 @@ accessForm.addEventListener('submit',event=>{
   }
  }
 
- function endChatForInactivity() {
+ async function endChatForInactivity(restartAt) {
   closeTopicChoices();
   setPhase('closed');
   appendMessage('Seu atendimento foi encerrado por falta de resposta');
-  respond(['Pra começar, é só chamar por aqui'], 'closed', undefined, 0);
+  await respond(['Pra começar, é só chamar por aqui'], 'closed', undefined, 0);
+  idleTimer = setTimeout(resumeDemo, Math.max(0, restartAt - Date.now()));
  }
 
- function resumeDemoAfterTransfer() {
+ function resumeDemo() {
   closeTopicChoices();
   setPhase('demo');
   startRequested = false;
@@ -2498,12 +2499,12 @@ accessForm.addEventListener('submit',event=>{
 
  function scheduleIdle() {
   clearTimeout(idleTimer);
-  if (!replying && phase !== 'demo' && phase !== 'closed') {
-   const transferred = phase === 'transferred';
-   idleTimer = setTimeout(
-    transferred ? resumeDemoAfterTransfer : endChatForInactivity,
-    transferred ? transferDelay : closeDelay
-   );
+  if (replying || (phase === 'demo' && !startRequested)) return;
+  if (phase === 'transferred' || phase === 'closed' || phase === 'demo') {
+   idleTimer = setTimeout(resumeDemo, restartDelay);
+  } else {
+   const restartAt = Date.now() + restartDelay;
+   idleTimer = setTimeout(() => endChatForInactivity(restartAt), closeDelay);
   }
  }
 
@@ -2584,7 +2585,7 @@ accessForm.addEventListener('submit',event=>{
   scrollToLatest();
   replying = false;
   sendButton.disabled = false;
-  scheduleIdle();
+  if (phase !== 'closed') scheduleIdle();
  }
 
  function restartChat(message) {
