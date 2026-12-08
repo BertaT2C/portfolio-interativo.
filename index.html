@@ -1026,7 +1026,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 <section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><div class="chat-preview" id="telas-whatsapp"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
  <span class="chat-thread">
   <span class="chat-message chat-message-user" data-chat-wait="1700"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
-  <span class="chat-message" data-chat-wait="3700"><span class="chat-message-content"><span class="bubble incoming">Olá! Bem-vindo ao WhatsApp para corretores!<br>Para seguir com o atendimento, valide seu acesso.</span></span></span>
+  <span class="chat-message" data-chat-wait="3700"><span class="chat-message-content"><span class="bubble incoming">Olá! Bem-vindo ao WhatsApp para corretores!<br>Para validar seu acesso, digite o CNPJ de corretor.</span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble outgoing"><span class="chat-cnpj">53.888.338/0005-67</span></span></span></span>
   <span class="chat-message" data-chat-wait="3500"><span class="chat-message-content"><span class="bubble incoming">Que bom tê-lo por aqui. Sobre qual assunto quer tratar hoje?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="2200"><span class="chat-message-content"><span class="bubble outgoing">Seguro Auto</span></span></span>
@@ -2324,8 +2324,7 @@ accessForm.addEventListener('submit',event=>{
  let index = 0, timer = null, inView = false, replaying = false;
  let interactive = false, replying = false, step = 0;
  const replies = [
-  ['Olá! Bem-vindo ao WhatsApp para corretores!', 'Para seguir com o atendimento, valide seu acesso.'],
-  ['Por favor, digite o seu CNPJ de corretor.'],
+  ['Olá! Bem-vindo ao WhatsApp para corretores!', 'Para validar seu acesso, digite o CNPJ de corretor.'],
   ['Desculpe, não consegui encontrar os seus dados. Por favor, entre em contato com os nossos atendentes.', 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️👋']
  ];
  const sendButton = composer.querySelector('button[type="submit"]');
@@ -2383,7 +2382,7 @@ accessForm.addEventListener('submit',event=>{
   }
 
   step = (step + 1) % replies.length;
-  input.placeholder = step === 2 ? 'Digite um CNPJ fictício' : 'Digite uma mensagem';
+  input.placeholder = step === 1 ? 'Digite um CNPJ fictício' : 'Digite uma mensagem';
   replying = false;
   sendButton.disabled = false;
  });
