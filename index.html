@@ -160,6 +160,17 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
  border-radius:12px;background:#f4eaff;box-shadow:0 0 10px #9663d066
 }
 .chat-compose-row:focus-within{border-color:#713eb0;box-shadow:0 0 0 2px #bb8dea85}
+.chat-compose.is-invited .chat-compose-row{border-color:#713eb0;box-shadow:0 0 0 2px #bb8dea85,0 0 13px #9663d078}
+@media(prefers-reduced-motion:no-preference){
+ .chat-invite.is-in-view:not(.has-started) .interaction-orb{animation:chat-invite-pulse 1.6s ease-in-out 3}
+ .chat-compose.is-invited .chat-compose-row{animation:chat-compose-pulse 1.25s ease-in-out 3}
+}
+@keyframes chat-invite-pulse{
+ 50%{box-shadow:0 0 0 4px #ffe29c58,0 0 20px #ffe3a4bb}
+}
+@keyframes chat-compose-pulse{
+ 50%{box-shadow:0 0 0 3px #b979f4a0,0 0 18px #ac69eb98}
+}
 .chat-compose input{
  flex:1;min-width:0;height:36px;border:0;background:transparent;color:#31234a;font:inherit;font-size:16px
 }
@@ -2509,8 +2520,12 @@ accessForm.addEventListener('submit',event=>{
  function restartChat(message) {
   enterChat();
   closeTopicChoices();
-  if (message) appendMessage(message, true);
-  return respond(welcome, 'cnpj');
+  if (message) {
+   appendMessage(message, true);
+   return respond(welcome, 'cnpj');
+  }
+  appendMessage(welcome[0]);
+  return respond(welcome.slice(1), 'cnpj');
  }
 
  function handleTopic(message) {
@@ -2523,10 +2538,15 @@ accessForm.addEventListener('submit',event=>{
  }
 
  invite.addEventListener('click', () => {
+  invite.classList.add('has-started');
+  composer.classList.add('is-invited');
   input.focus();
-  if (phase === 'transferred' && !replying) restartChat();
+  if (!replying && (phase === 'demo' || phase === 'transferred')) restartChat();
  });
- input.addEventListener('input', scheduleIdle);
+ input.addEventListener('input', () => {
+  composer.classList.remove('is-invited');
+  scheduleIdle();
+ });
  composer.addEventListener('submit', event => {
   event.preventDefault();
   const message = input.value.trim();
@@ -2583,10 +2603,12 @@ accessForm.addEventListener('submit',event=>{
  }
 
  invite.hidden = false;
+ invite.classList.toggle('is-in-view', inView);
  composer.hidden = false;
  if (canObserve) {
   new IntersectionObserver(([entry]) => {
    inView = entry.intersectionRatio >= .5;
+   invite.classList.toggle('is-in-view', inView);
    schedule();
   }, {threshold: .5}).observe(transcript);
  }
