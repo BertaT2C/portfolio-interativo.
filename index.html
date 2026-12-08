@@ -2367,7 +2367,10 @@ accessForm.addEventListener('submit',event=>{
  const transfer = 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️';
  const cnpjFormat = /^(?:\d{14}|\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})$/;
  const formatHint = 'Formato de CNPJ inválido. Digite os 14 números sem separadores ou use o formato 00.000.000/0000-00. Por favor, tente novamente.';
- let index = 0, timer = null, idleTimer = null, inView = !canObserve, replaying = false;
+ const typingDelay = 3000;
+ const idleDelay = 10000;
+ let index = 0, timer = null, idleTimer = null, demoTyping = null;
+ let inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
 
  function appendMessage(message, outgoing = false) {
@@ -2406,10 +2409,16 @@ accessForm.addEventListener('submit',event=>{
   input.placeholder = phase === 'cnpj' ? 'Digite o CNPJ de corretor' : 'Digite uma mensagem';
  }
 
- function enterChat() {
+ function cancelDemoTimer() {
   clearTimeout(timer);
-  clearTimeout(idleTimer);
   timer = null;
+  demoTyping?.remove();
+  demoTyping = null;
+ }
+
+ function enterChat() {
+  cancelDemoTimer();
+  clearTimeout(idleTimer);
   transcript.classList.remove('is-playing');
   transcript.classList.add('is-interactive');
   transcript.setAttribute('role', 'log');
@@ -2418,7 +2427,7 @@ accessForm.addEventListener('submit',event=>{
  }
 
  function showNext() {
-  timer = null;
+  cancelDemoTimer();
   if (index === messages.length) {
    index = loopStart;
    replaying = true;
@@ -2432,14 +2441,24 @@ accessForm.addEventListener('submit',event=>{
    message.hidden = false;
   }
   if (transcript.classList.contains('is-interactive')) scrollToLatest();
-  schedule(Number(message.dataset.chatWait));
+  schedule();
+ }
+
+ function startDemoTyping() {
+  demoTyping = showTyping();
+  timer = setTimeout(showNext, typingDelay);
  }
 
  function schedule(delay) {
-  clearTimeout(timer);
-  timer = null;
-  if (phase === 'demo' && !startRequested && inView && !motion.matches && !document.hidden) {
+  cancelDemoTimer();
+  if (phase !== 'demo' || startRequested || !inView || motion.matches || document.hidden) return;
+  const next = messages[index === messages.length ? loopStart : index];
+  if (next.classList.contains('chat-message-user')) {
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
+  } else if (next.hasAttribute('data-chat-loop-start')) {
+   timer = setTimeout(startDemoTyping, idleDelay - typingDelay);
+  } else {
+   startDemoTyping();
   }
  }
 
@@ -2447,8 +2466,7 @@ accessForm.addEventListener('submit',event=>{
   closeTopicChoices();
   setPhase('closed');
   appendMessage('Seu atendimento foi encerrado por falta de resposta');
-  appendMessage('Pra começar, é só chamar por aqui');
-  scrollToLatest();
+  respond(['Pra começar, é só chamar por aqui'], 'closed');
  }
 
  function resumeDemoAfterTransfer() {
@@ -2475,7 +2493,7 @@ accessForm.addEventListener('submit',event=>{
   clearTimeout(idleTimer);
   if (!replying && phase !== 'demo' && phase !== 'closed') {
    const onIdle = phase === 'transferred' ? resumeDemoAfterTransfer : endChatForInactivity;
-   idleTimer = setTimeout(onIdle, 10000);
+   idleTimer = setTimeout(onIdle, idleDelay);
   }
  }
 
@@ -2543,9 +2561,9 @@ accessForm.addEventListener('submit',event=>{
   replying = true;
   sendButton.disabled = true;
   let bubble;
-  for (const [index, message] of replies.entries()) {
+  for (const message of replies) {
    const typing = showTyping();
-   await new Promise(resolve => setTimeout(resolve, index === 0 ? 1100 : 1500));
+   await new Promise(resolve => setTimeout(resolve, typingDelay));
    typing.remove();
    ({bubble} = appendMessage(message));
    scrollToLatest();
@@ -2561,12 +2579,8 @@ accessForm.addEventListener('submit',event=>{
  function restartChat(message) {
   enterChat();
   closeTopicChoices();
-  if (message) {
-   appendMessage(message, true);
-   return respond(welcome, 'cnpj');
-  }
-  appendMessage(welcome[0]);
-  return respond(welcome.slice(1), 'cnpj');
+  if (message) appendMessage(message, true);
+  return respond(welcome, 'cnpj');
  }
 
  function handleTopic(message) {
@@ -2583,7 +2597,7 @@ accessForm.addEventListener('submit',event=>{
   if (!replying) {
    composer.classList.add('is-invited');
    startRequested = true;
-   clearTimeout(timer);
+   cancelDemoTimer();
    scheduleIdle();
    input.placeholder = 'Digite uma mensagem';
    input.value = 'Olá';
