@@ -164,13 +164,13 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-compose.is-invited .chat-compose-row{border-color:#713eb0;box-shadow:0 0 0 2px #bb8dea85,0 0 13px #9663d078}
 @media(prefers-reduced-motion:no-preference){
  .chat-invite.is-in-view:not(.has-started) .interaction-orb{animation:chat-invite-pulse 1.6s ease-in-out 3}
- .chat-compose.is-invited .chat-compose-row{animation:chat-compose-pulse 1.25s ease-in-out 3}
+ .chat-compose.is-invited button[type="submit"]:not(:disabled){animation:chat-send-pulse 1.25s ease-in-out 4}
 }
 @keyframes chat-invite-pulse{
  50%{box-shadow:0 0 0 4px #ffe29c58,0 0 20px #ffe3a4bb}
 }
-@keyframes chat-compose-pulse{
- 50%{box-shadow:0 0 0 3px #b979f4a0,0 0 18px #ac69eb98}
+@keyframes chat-send-pulse{
+ 50%{background-color:#7449b6;box-shadow:0 0 0 4px #f5cf7da8,0 0 14px #bb86f1a8}
 }
 .chat-compose input{
  flex:1;min-width:0;height:36px;border:0;background:transparent;color:#31234a;font:inherit;font-size:16px
@@ -181,6 +181,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
  display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;
  border:0;border-radius:50%;background:#593493;color:#fff
 }
+.chat-compose.is-invited button[type="submit"]:not(:disabled){box-shadow:0 0 0 2px #f5cf7d}
 .chat-compose button[type="submit"]:disabled{opacity:.55;cursor:default}
 .chat-compose button[type="submit"] svg{width:19px;height:19px}
 #telas-whatsapp #explore-whatsapp{border:0;background:none;padding:0}
@@ -2537,8 +2538,8 @@ accessForm.addEventListener('submit',event=>{
 
  invite.addEventListener('click', () => {
   invite.classList.add('has-started');
-  composer.classList.add('is-invited');
   if (!replying) {
+   composer.classList.add('is-invited');
    startRequested = true;
    clearTimeout(timer);
    scheduleIdle();
@@ -2555,6 +2556,7 @@ accessForm.addEventListener('submit',event=>{
   event.preventDefault();
   const message = input.value.trim();
   if (!message || replying) return;
+  composer.classList.remove('is-invited');
   input.value = '';
   input.focus({preventScroll:true});
 
