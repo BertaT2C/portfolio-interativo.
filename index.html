@@ -131,6 +131,28 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 #telas-whatsapp .chat-message .bubble{box-sizing:border-box;margin-top:8px;padding:7px 9px;text-align:left;font-size:clamp(12px,1.3vw,14px);line-height:1.38}
 .chat-cnpj{display:inline-block;font-family:ui-monospace,monospace;white-space:nowrap}
 .chat-message[hidden]{display:none}
+#telas-whatsapp .chat-transcript.is-interactive{display:block;overflow-y:auto;overscroll-behavior:contain}
+.chat-transcript.is-interactive .chat-thread{display:block}
+#telas-whatsapp .chat-message .bubble{overflow-wrap:anywhere}
+.chat-compose{padding:0 9px 8px;text-align:left}
+.chat-compose[hidden]{display:none}
+.chat-compose label{display:block;margin:0 0 5px;color:#26483c;font-size:.75rem;font-weight:750}
+.chat-compose-row{
+ display:flex;align-items:center;gap:5px;padding:3px 4px 3px 8px;border:1px solid #ae89e2;
+ border-radius:12px;background:#f4eaff;box-shadow:0 0 10px #9663d066
+}
+.chat-compose-row:focus-within{border-color:#713eb0;box-shadow:0 0 0 2px #bb8dea85}
+.chat-compose input{
+ flex:1;min-width:0;height:36px;border:0;background:transparent;color:#31234a;font:inherit;font-size:16px
+}
+.chat-compose input:focus{outline:0}
+.chat-compose input::placeholder{color:#645479}
+.chat-compose button{
+ display:grid;place-items:center;flex:0 0 36px;width:36px;height:36px;padding:0;
+ border:0;border-radius:8px;background:#593493;color:#fff
+}
+.chat-compose button svg{width:19px;height:19px}
+#telas-whatsapp #explore-whatsapp{border:0;background:none;padding:0}
 @media(prefers-reduced-motion:no-preference){
  #telas-whatsapp .chat-transcript.is-playing .chat-message:not([hidden]){animation:chat-message-rise .56s ease-out both}
  #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing 1.65s steps(18,end) .38s both}
@@ -626,6 +648,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
  #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv) .video-play svg{width:36px;height:36px;padding:8px}
  #destaques .featured-pair :is(#open-import,#open-pdv){width:100%;height:auto;aspect-ratio:6 / 5;min-height:160px}
 }
+#destaques #telas-whatsapp{aspect-ratio:auto}
 </style><style id="portfolio-hero-and-counters">
 .hero-copy .hero-cta{margin-top:18px}
 .hero-copy .hero-cta a{min-height:54px;padding:12px 20px;font-size:1rem;justify-content:center;text-align:center}
@@ -990,7 +1013,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </div>
 </section>
 <section id="projetos" aria-labelledby="featured-title">
-<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><button type="button" class="chat-preview" id="telas-whatsapp" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
+<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><div class="chat-preview" id="telas-whatsapp"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
  <span class="chat-thread">
   <span class="chat-message chat-message-user" data-chat-wait="1700"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
   <span class="chat-message" data-chat-wait="3700"><span class="chat-message-content"><span class="bubble incoming">Olá! Bem-vindo ao WhatsApp para corretores!<br>Para seguir com o atendimento, valide seu acesso.</span></span></span>
@@ -1006,7 +1029,18 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="chat-message" data-chat-wait="4400"><span class="chat-message-content"><span class="bubble incoming">Que bom que você voltou, já tenho seus dados!<br>Então vamos continuar.</span></span></span>
   <span class="chat-message" data-chat-wait="5600"><span class="chat-message-content"><span class="bubble incoming">Sobre qual assunto você quer falar?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
  </span>
-</div><span class="chat-foot">Simulação de atendimento</span></div><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
+</div>
+ <form class="chat-compose" id="chat-demo-compose" autocomplete="off" hidden>
+  <label for="chat-demo-input">Interaja com o WhatsApp</label>
+  <div class="chat-compose-row">
+   <input id="chat-demo-input" type="text" maxlength="240" placeholder="Digite uma mensagem" required>
+   <button type="submit" aria-label="Enviar mensagem" title="Enviar mensagem">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4 3.5 21 12 4 20.5l1.8-7L13 12l-7.2-1.5z"/></svg>
+   </button>
+  </div>
+ </form>
+ <span class="chat-foot">Simulação de atendimento</span>
+</div><button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
   <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da importação no ERP Oracle R12">
     <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
     <span class="import-cover-art" aria-hidden="true">
@@ -1226,7 +1260,7 @@ pdvButton.addEventListener('click',()=>openProject(featuredPdv));
 const helpContent={"discovery":{"tag":"DISCOVERY + IA GENERATIVA","title":"Da escuta às descobertas.","body":"<p>A partir da escuta dos usuários e da análise de transcrições de reuniões, identifico dores, organizo necessidades e registro decisões.</p><ol><li><strong>Reunir:</strong> falas, transcrições e registros do entendimento.</li><li><strong>Analisar com IA:</strong> identificar temas recorrentes, dúvidas e oportunidades.</li><li><strong>Conectar evidências:</strong> relacionar descobertas aos trechos de origem e pontos a validar.</li></ol><div class=\"evidence\">Escuta · Transcrição · Análise com IA · Descobertas</div>"},"processos":{"tag":"BPMN + MIRO + MURAL","title":"Descobertas conectadas ao processo.","body":"<p>Utilizo o Miro e o Mural para montar boards e organizar evidências de descobertas. Uso esses entendimentos para revisar e atualizar o processo.</p><ol><li><strong>Boards no Miro e no Mural:</strong> dores, achados e evidências organizados visualmente.</li><li><strong>Processo atualizado:</strong> fluxos BPMN AS IS e TO BE estruturados com apoio de IA.</li><li><strong>Rastreabilidade:</strong> conexão entre evidência, descoberta e proposta de melhoria.</li></ol><div class=\"evidence\">Evidência · Descoberta · Miro / Mural · Processo BPMN</div>"},"bdd":{"tag":"IA GENERATIVA + REGRAS + BDD","title":"Da descoberta aos critérios de aceite.","body":"<p>Transformar os entendimentos do negócio em regras, histórias de usuário e cenários BDD. Reviso os cenários e valido o conteúdo com usuários e equipe.</p><ol><li><strong>Estruturar:</strong> regras de negócio, requisitos e critérios de aceite.</li><li><strong>Detalhar:</strong> cenários Dado / Quando / Então, exceções e pontos de atenção.</li><li><strong>Refinar:</strong> incorporar feedback e atualizar os artefatos com apoio de IA.</li></ol><div class=\"evidence\">Descobertas · Regras · BDD · Validação com usuários</div>"},"validacao":{"tag":"VALIDAÇÃO COM USUÁRIOS + IA","title":"Feedback que atualiza a solução.","body":"<p>Utilizo IA para organizar os registros de validação, comparar feedback com os requisitos e apoiar a atualização dos processos, regras e cenários.</p><ol><li><strong>Validar com pessoas:</strong> conferir entendimento e aderência às necessidades.</li><li><strong>Organizar:</strong> consolidar dúvidas, ajustes e decisões.</li><li><strong>Atualizar:</strong> refletir os ajustes no board, no processo e nos critérios de aceite.</li></ol><div class=\"evidence\">Validação · Feedback · Apoio da IA · Artefatos atualizados</div>"},"gmo":{"tag":"GMO · GESTÃO DE MUDANÇAS ORGANIZACIONAIS","title":"Preparar pessoas para a mudança.","body":"<p>Apoio a preparação dos usuários para novos processos e soluções, conectando entendimento dos impactos, comunicação e acompanhamento da adoção.</p><ol><li><strong>Entender impactos:</strong> identificar públicos envolvidos e mudanças na rotina.</li><li><strong>Preparar usuários:</strong> organizar comunicação, orientações, treinamentos e materiais de apoio.</li><li><strong>Acompanhar a adoção:</strong> reunir dúvidas e feedbacks para direcionar ajustes.</li></ol><div class=\"evidence\">Impactos · Comunicação · Treinamento · Adoção</div><p><a class=\"source-link\" href=\"gestao-de-mudancas.html\">Acompanhar a evolução do portfólio</a></p>"}};
 document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>showHelp(b.dataset.help));
 
-document.getElementById('telas-whatsapp').onclick=()=>{
+document.getElementById('explore-whatsapp').onclick=()=>{
  const steps=[
   {title:'Início do atendimento',html:`<figure><img src="assets/whatsapp-chatbot-01.webp" width="771" height="1536" alt="O chatbot apresenta os assuntos e direciona o cliente de Auto para Sinistro."><figcaption><a href="assets/whatsapp-chatbot-01.webp" target="_blank" rel="noopener">Ampliar tela</a></figcaption></figure>`},
   {title:'Acompanhamento de sinistro',html:`<figure><img src="assets/whatsapp-chatbot-02.webp" width="770" height="1536" alt="No menu de Sinistro, o cliente seleciona Acompanhar sinistro."><figcaption><a href="assets/whatsapp-chatbot-02.webp" target="_blank" rel="noopener">Ampliar tela</a></figcaption></figure>`},
@@ -2272,7 +2306,9 @@ accessForm.addEventListener('submit',event=>{
 <script>
 (() => {
  const transcript = document.getElementById('chat-demo-transcript');
- if (!transcript || !('IntersectionObserver' in window)) return;
+ const composer = document.getElementById('chat-demo-compose');
+ const input = document.getElementById('chat-demo-input');
+ if (!transcript || !composer || !input) return;
 
  const thread = transcript.querySelector('.chat-thread');
  if (!thread) return;
@@ -2281,6 +2317,56 @@ accessForm.addEventListener('submit',event=>{
  if (loopStart < 0) return;
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
  let index = 0, timer = null, inView = false, replaying = false;
+ let interactive = false, step = 0;
+
+ function appendMessage(message, outgoing = false) {
+  const row = document.createElement('span');
+  row.className = outgoing ? 'chat-message chat-message-user' : 'chat-message';
+  const content = document.createElement('span');
+  content.className = 'chat-message-content';
+  const bubble = document.createElement('span');
+  bubble.className = outgoing ? 'bubble outgoing' : 'bubble incoming';
+  bubble.textContent = message;
+  content.append(bubble);
+  row.append(content);
+  thread.append(row);
+ }
+
+ composer.addEventListener('submit', event => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message) return;
+
+  if (!interactive) {
+   interactive = true;
+   clearTimeout(timer);
+   timer = null;
+   transcript.classList.remove('is-playing');
+   transcript.classList.add('is-interactive');
+   transcript.setAttribute('role', 'log');
+   transcript.setAttribute('aria-label', 'Conversa simulada com o chatbot');
+   transcript.setAttribute('aria-relevant', 'additions');
+  }
+
+  appendMessage(message, true);
+  if (step === 0) {
+   appendMessage('Olá! Bem-vindo ao WhatsApp para corretores!');
+   appendMessage('Para seguir com o atendimento, valide seu acesso.');
+  } else if (step === 1) {
+   appendMessage('Por favor, digite o seu CNPJ de corretor.');
+  } else {
+   appendMessage('Desculpe, não consegui encontrar os seus dados. Por favor, entre em contato com os nossos atendentes.');
+   appendMessage('Transferindo para atendimento humano. 🙋‍♀️👋');
+  }
+  step = (step + 1) % 3;
+  input.value = '';
+  input.placeholder = step === 2 ? 'Digite um CNPJ fictício' : 'Digite uma mensagem';
+  transcript.scrollTop = transcript.scrollHeight;
+  input.focus({preventScroll:true});
+ });
+
+ composer.hidden = false;
+ if (!('IntersectionObserver' in window)) return;
 
  function showNext() {
   timer = null;
@@ -2301,12 +2387,13 @@ accessForm.addEventListener('submit',event=>{
  function schedule(delay) {
   clearTimeout(timer);
   timer = null;
-  if (inView && !motion.matches && !document.hidden) {
+  if (!interactive && inView && !motion.matches && !document.hidden) {
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
   }
  }
 
  function syncMotion() {
+  if (interactive) return;
   if (motion.matches && !replaying) {
    messages.forEach(message => { message.hidden = false; });
    index = messages.length;
