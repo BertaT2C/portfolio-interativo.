@@ -144,12 +144,6 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 }
 .chat-invite[hidden]{display:none}
 .chat-invite:hover .chat-invite-label{text-decoration:underline;text-underline-offset:3px}
-.chat-invite-orb{
- display:grid;place-items:center;width:40px;aspect-ratio:1;flex:none;border:1px solid #98e6b5;border-radius:50%;
- color:#fff;background:radial-gradient(circle at 30% 24%,#d6ffdb 0%,#53c990 32%,#167655 62%,#093e32 88%);
- box-shadow:0 0 0 3px #89edac32,0 0 15px #77e9a696,inset 0 1px 3px #eaffd7ae
-}
-.chat-invite-orb svg{width:20px;height:20px;filter:drop-shadow(0 1px 2px #174939)}
 @media(max-width:760px){.chat-invite{padding-inline-end:40px}}
 #telas-whatsapp .chat-message.is-typing .bubble{font-style:italic;color:#52675c}
 .chat-compose-row{
@@ -297,13 +291,13 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 }
 .fiscal-gain-toggle[hidden]{display:none}
 .fiscal-gain-toggle:hover .fiscal-gain-label{text-decoration:underline;text-underline-offset:3px}
-.fiscal-gain-orb{
+.interaction-orb{
  width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;
  background:radial-gradient(circle at 32% 25%,#82bc9d,#326756 42%,#163f35 68%,#102c27);
  color:#fff5cd;border:1px solid #3e6c57;box-shadow:0 4px 8px #112c263f
 }
-.fiscal-gain-orb svg{width:19px;height:19px}
-.fiscal-gain-toggle[aria-pressed="true"] .fiscal-gain-orb{
+.interaction-orb svg{width:19px;height:19px}
+.fiscal-gain-toggle[aria-pressed="true"] .interaction-orb{
  background:radial-gradient(circle at 32% 25%,#fff5bd,#f3cc66 42%,#bd8b32 72%,#8a5c20);
  color:#3d2609;border-color:#b38331;box-shadow:0 0 12px #ecbe5cbc
 }
@@ -965,10 +959,10 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
       <option value="time">Tempo para 10 notas (minutos)</option>
     </select>
     <button type="button" class="fiscal-gain-toggle" id="nf-gain" aria-controls="nf-result" aria-pressed="false" hidden>
-      <span class="fiscal-gain-orb" aria-hidden="true">
+      <span class="interaction-orb" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></svg>
       </span>
-      <span class="fiscal-gain-label">Destacar ganho</span>
+      <span class="fiscal-gain-label">Clique para destacar os ganhos</span>
     </button>
   </div>
   <div class="fiscal-result" id="nf-result" aria-live="off">
@@ -1031,10 +1025,10 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 <section id="projetos" aria-labelledby="featured-title">
 <section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><div class="chat-preview" id="telas-whatsapp">
  <button type="button" class="chat-invite" id="chat-demo-invite" aria-controls="chat-demo-input" hidden>
-  <span class="chat-invite-orb" aria-hidden="true">
-   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>
-  </span>
-  <span class="chat-invite-label">Interaja com o nosso teste de chatbot do WhatsApp</span>
+  <span class="interaction-orb" aria-hidden="true">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></svg>
+ </span>
+  <span class="chat-invite-label">Clique para interagir com o nosso teste de chatbot do WhatsApp</span>
  </button>
  <div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
  <span class="chat-thread">
