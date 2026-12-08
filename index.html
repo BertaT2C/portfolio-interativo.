@@ -2368,6 +2368,7 @@ accessForm.addEventListener('submit',event=>{
  const cnpjFormat = /^(?:\d{14}|\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})$/;
  const formatHint = 'Formato de CNPJ inválido. Digite os 14 números sem separadores ou use o formato 00.000.000/0000-00. Por favor, tente novamente.';
  const typingDelay = 3000;
+ const replyDelay = 3000;
  const idleDelay = 10000;
  let index = 0, timer = null, idleTimer = null, demoTyping = null;
  let inView = !canObserve, replaying = false;
@@ -2457,6 +2458,8 @@ accessForm.addEventListener('submit',event=>{
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
   } else if (next.hasAttribute('data-chat-loop-start')) {
    timer = setTimeout(startDemoTyping, idleDelay - typingDelay);
+  } else if (messages[index - 1]?.classList.contains('chat-message-user')) {
+   timer = setTimeout(startDemoTyping, replyDelay);
   } else {
    startDemoTyping();
   }
@@ -2466,7 +2469,7 @@ accessForm.addEventListener('submit',event=>{
   closeTopicChoices();
   setPhase('closed');
   appendMessage('Seu atendimento foi encerrado por falta de resposta');
-  respond(['Pra começar, é só chamar por aqui'], 'closed');
+  respond(['Pra começar, é só chamar por aqui'], 'closed', undefined, 0);
  }
 
  function resumeDemoAfterTransfer() {
@@ -2556,10 +2559,11 @@ accessForm.addEventListener('submit',event=>{
   bubble.append(back);
  }
 
- async function respond(replies, next, decorate) {
+ async function respond(replies, next, decorate, waitBeforeTyping = replyDelay) {
   clearTimeout(idleTimer);
   replying = true;
   sendButton.disabled = true;
+  if (waitBeforeTyping) await new Promise(resolve => setTimeout(resolve, waitBeforeTyping));
   let bubble;
   for (const message of replies) {
    const typing = showTyping();
