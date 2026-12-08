@@ -155,7 +155,17 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-invite[hidden]{display:none}
 .chat-invite:hover .chat-invite-label{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.chat-invite{padding-inline-end:40px}}
-#telas-whatsapp .chat-message.is-typing .bubble{font-style:italic;color:#52675c}
+#telas-whatsapp .chat-message.is-typing .bubble{display:inline-flex;align-items:center;gap:4px;padding:9px 11px}
+.chat-typing-dot{width:5px;height:5px;border-radius:50%;background:#52675c}
+@media(prefers-reduced-motion:no-preference){
+ .chat-typing-dot{animation:chat-typing-bounce 1.1s ease-in-out infinite}
+ .chat-typing-dot:nth-child(2){animation-delay:.14s}
+ .chat-typing-dot:nth-child(3){animation-delay:.28s}
+}
+@keyframes chat-typing-bounce{
+ 0%,60%,100%{transform:translateY(0);opacity:.55}
+ 30%{transform:translateY(-3px);opacity:1}
+}
 .chat-compose-row{
  display:flex;align-items:center;gap:5px;padding:3px 4px 3px 8px;border:1px solid #ae89e2;
  border-radius:12px;background:#f4eaff;box-shadow:0 0 10px #9663d066
@@ -2358,6 +2368,7 @@ accessForm.addEventListener('submit',event=>{
  const formatHint = 'Formato de CNPJ inválido. Digite os 14 números sem separadores ou use o formato 00.000.000/0000-00. Por favor, tente novamente.';
  let index = 0, timer = null, idleTimer = null, inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
+ let userTyping = null, userTypingTimer = null;
 
  function appendMessage(message, outgoing = false) {
   const row = document.createElement('span');
@@ -2375,6 +2386,25 @@ accessForm.addEventListener('submit',event=>{
 
  function scrollToLatest() {
   transcript.scrollTop = transcript.scrollHeight;
+ }
+
+ function showTyping(outgoing = false) {
+  const {row, bubble} = appendMessage('', outgoing);
+  row.classList.add('is-typing');
+  row.setAttribute('aria-hidden', 'true');
+  for (let dot = 0; dot < 3; dot++) {
+   const marker = document.createElement('span');
+   marker.className = 'chat-typing-dot';
+   bubble.append(marker);
+  }
+  scrollToLatest();
+  return row;
+ }
+
+ function clearUserTyping() {
+  clearTimeout(userTypingTimer);
+  userTyping?.remove();
+  userTyping = null;
  }
 
  function setPhase(next) {
@@ -2420,6 +2450,7 @@ accessForm.addEventListener('submit',event=>{
  }
 
  function endChatForInactivity() {
+  clearUserTyping();
   closeTopicChoices();
   setPhase('closed');
   appendMessage('Seu atendimento foi encerrado por falta de resposta');
@@ -2499,10 +2530,7 @@ accessForm.addEventListener('submit',event=>{
   sendButton.disabled = true;
   let bubble;
   for (const [index, message] of replies.entries()) {
-   const {row:typing} = appendMessage('Digitando…');
-   typing.classList.add('is-typing');
-   typing.setAttribute('aria-hidden', 'true');
-   scrollToLatest();
+   const typing = showTyping();
    await new Promise(resolve => setTimeout(resolve, index === 0 ? 1100 : 1500));
    typing.remove();
    ({bubble} = appendMessage(message));
@@ -2539,6 +2567,7 @@ accessForm.addEventListener('submit',event=>{
  invite.addEventListener('click', () => {
   invite.classList.add('has-started');
   if (!replying) {
+   clearUserTyping();
    composer.classList.add('is-invited');
    startRequested = true;
    clearTimeout(timer);
@@ -2550,12 +2579,20 @@ accessForm.addEventListener('submit',event=>{
  });
  input.addEventListener('input', () => {
   composer.classList.remove('is-invited');
+  if (input.value.trim()) {
+   userTyping ??= showTyping(true);
+   clearTimeout(userTypingTimer);
+   userTypingTimer = setTimeout(clearUserTyping, 1000);
+  } else {
+   clearUserTyping();
+  }
   scheduleIdle();
  });
  composer.addEventListener('submit', event => {
   event.preventDefault();
   const message = input.value.trim();
   if (!message || replying) return;
+  clearUserTyping();
   composer.classList.remove('is-invited');
   input.value = '';
   input.focus({preventScroll:true});
