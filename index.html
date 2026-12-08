@@ -136,15 +136,21 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 #telas-whatsapp .chat-message .bubble{overflow-wrap:anywhere}
 .chat-compose{padding:0 9px 8px;text-align:left}
 .chat-compose[hidden]{display:none}
-.chat-compose .chat-invite{
- display:flex;align-items:center;gap:7px;width:100%;margin:0 0 7px;padding:7px 9px;
- border:1px solid #af8bd8;border-radius:9px;background:#e6d7fb;color:#342050;
- text-align:left;font-size:.75rem;font-weight:750;line-height:1.3
+#destaques #telas-whatsapp{flex-direction:column;gap:13px}
+.chat-invite{
+ display:flex;align-items:center;gap:10px;width:min(100%,330px);min-height:44px;
+ padding:0;border:0;background:none;color:#f4faeb;text-align:left;
+ font-size:.84rem;font-weight:750;line-height:1.3
 }
-.chat-invite::before{
- content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#7549ae;box-shadow:0 0 8px #925ad2
+.chat-invite[hidden]{display:none}
+.chat-invite:hover .chat-invite-label{text-decoration:underline;text-underline-offset:3px}
+.chat-invite-orb{
+ display:grid;place-items:center;width:40px;aspect-ratio:1;flex:none;border:1px solid #98e6b5;border-radius:50%;
+ color:#fff;background:radial-gradient(circle at 30% 24%,#d6ffdb 0%,#53c990 32%,#167655 62%,#093e32 88%);
+ box-shadow:0 0 0 3px #89edac32,0 0 15px #77e9a696,inset 0 1px 3px #eaffd7ae
 }
-.chat-invite:hover{background:#efe2ff}
+.chat-invite-orb svg{width:20px;height:20px;filter:drop-shadow(0 1px 2px #174939)}
+@media(max-width:760px){.chat-invite{padding-inline-end:40px}}
 #telas-whatsapp .chat-message.is-typing .bubble{font-style:italic;color:#52675c}
 .chat-compose-row{
  display:flex;align-items:center;gap:5px;padding:3px 4px 3px 8px;border:1px solid #ae89e2;
@@ -1023,7 +1029,14 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </div>
 </section>
 <section id="projetos" aria-labelledby="featured-title">
-<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><div class="chat-preview" id="telas-whatsapp"><div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
+<section class="featured-section" id="destaques" aria-labelledby="featured-title"><p class="eyebrow">PROJETOS</p><h2 id="featured-title" class="editorial-title">Destaques</h2><div class="featured-grid"><article class="feature-card"><div class="chat-preview" id="telas-whatsapp">
+ <button type="button" class="chat-invite" id="chat-demo-invite" aria-controls="chat-demo-input" hidden>
+  <span class="chat-invite-orb" aria-hidden="true">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 4h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-5 3v-3a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM8 11h.1m3.9 0h.1m3.9 0h.1"/></svg>
+  </span>
+  <span class="chat-invite-label">Interaja com o nosso teste de chatbot do WhatsApp</span>
+ </button>
+ <div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
  <span class="chat-thread">
   <span class="chat-message chat-message-user" data-chat-wait="1700"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
   <span class="chat-message" data-chat-wait="3700"><span class="chat-message-content"><span class="bubble incoming">Olá! Bem-vindo ao WhatsApp para corretores!<br>Para validar seu acesso, digite o CNPJ de corretor.</span></span></span>
@@ -1041,7 +1054,6 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
  </span>
 </div>
  <form class="chat-compose" id="chat-demo-compose" autocomplete="off" hidden>
-  <button type="button" class="chat-invite" id="chat-demo-invite" aria-controls="chat-demo-input">Clique e interaja com o nosso teste de chatbot do WhatsApp</button>
   <div class="chat-compose-row">
    <input id="chat-demo-input" type="text" aria-label="Mensagem para o chatbot" maxlength="240" placeholder="Digite uma mensagem" required>
    <button type="submit" aria-label="Enviar mensagem" title="Enviar mensagem">
@@ -2328,7 +2340,9 @@ accessForm.addEventListener('submit',event=>{
   ['Desculpe, não consegui encontrar os seus dados. Por favor, entre em contato com os nossos atendentes.', 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️👋']
  ];
  const sendButton = composer.querySelector('button[type="submit"]');
- document.getElementById('chat-demo-invite').addEventListener('click', () => input.focus());
+ const invite = document.getElementById('chat-demo-invite');
+ invite.addEventListener('click', () => input.focus());
+ invite.hidden = false;
 
  function appendMessage(message, outgoing = false) {
   const row = document.createElement('span');
