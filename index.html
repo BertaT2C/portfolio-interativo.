@@ -2353,7 +2353,8 @@ accessForm.addEventListener('submit',event=>{
  const welcome = ['Olá! Bem-vindo ao WhatsApp para corretores!', 'Para validar seu acesso, digite o CNPJ de corretor.'];
  const topicsQuestion = 'Que bom tê-lo por aqui! Qual assunto você quer tratar hoje?';
  const transfer = 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️';
- const formatHint = 'O CNPJ tem 14 dígitos. Por favor, digite apenas números e tente novamente.';
+ const cnpjFormat = /^(?:\d{14}|\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})$/;
+ const formatHint = 'Formato de CNPJ inválido. Digite os 14 números sem separadores ou use o formato 00.000.000/0000-00. Por favor, tente novamente.';
  let index = 0, timer = null, idleTimer = null, inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
 
@@ -2570,8 +2571,8 @@ accessForm.addEventListener('submit',event=>{
   appendMessage(message, true);
 
   if (phase === 'cnpj') {
-   const digits = message === exampleCnpj ? exampleDigits : message;
-   if (!/^\d{14}$/.test(digits)) return respond([formatHint], 'cnpj');
+   if (!cnpjFormat.test(message)) return respond([formatHint], 'cnpj');
+   const digits = message.replace(/\D/g, '');
    if (digits === exampleDigits) return respond([topicsQuestion], 'topics', addTopicsButton);
    return respond(['Perfeito, você digitou o CNPJ corretamente, mas não foi possível encontrar os seus dados.', transfer], 'transferred');
   }
