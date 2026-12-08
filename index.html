@@ -2368,7 +2368,6 @@ accessForm.addEventListener('submit',event=>{
  const formatHint = 'Formato de CNPJ inválido. Digite os 14 números sem separadores ou use o formato 00.000.000/0000-00. Por favor, tente novamente.';
  let index = 0, timer = null, idleTimer = null, inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
- let userTyping = null, userTypingTimer = null;
 
  function appendMessage(message, outgoing = false) {
   const row = document.createElement('span');
@@ -2388,8 +2387,8 @@ accessForm.addEventListener('submit',event=>{
   transcript.scrollTop = transcript.scrollHeight;
  }
 
- function showTyping(outgoing = false) {
-  const {row, bubble} = appendMessage('', outgoing);
+ function showTyping() {
+  const {row, bubble} = appendMessage('');
   row.classList.add('is-typing');
   row.setAttribute('aria-hidden', 'true');
   for (let dot = 0; dot < 3; dot++) {
@@ -2399,12 +2398,6 @@ accessForm.addEventListener('submit',event=>{
   }
   scrollToLatest();
   return row;
- }
-
- function clearUserTyping() {
-  clearTimeout(userTypingTimer);
-  userTyping?.remove();
-  userTyping = null;
  }
 
  function setPhase(next) {
@@ -2450,7 +2443,6 @@ accessForm.addEventListener('submit',event=>{
  }
 
  function endChatForInactivity() {
-  clearUserTyping();
   closeTopicChoices();
   setPhase('closed');
   appendMessage('Seu atendimento foi encerrado por falta de resposta');
@@ -2459,7 +2451,6 @@ accessForm.addEventListener('submit',event=>{
  }
 
  function resumeDemoAfterTransfer() {
-  clearUserTyping();
   closeTopicChoices();
   setPhase('demo');
   startRequested = false;
@@ -2589,7 +2580,6 @@ accessForm.addEventListener('submit',event=>{
  invite.addEventListener('click', () => {
   invite.classList.add('has-started');
   if (!replying) {
-   clearUserTyping();
    composer.classList.add('is-invited');
    startRequested = true;
    clearTimeout(timer);
@@ -2601,20 +2591,12 @@ accessForm.addEventListener('submit',event=>{
  });
  input.addEventListener('input', () => {
   composer.classList.remove('is-invited');
-  if (input.value.trim()) {
-   userTyping ??= showTyping(true);
-   clearTimeout(userTypingTimer);
-   userTypingTimer = setTimeout(clearUserTyping, 1000);
-  } else {
-   clearUserTyping();
-  }
   scheduleIdle();
  });
  composer.addEventListener('submit', event => {
   event.preventDefault();
   const message = input.value.trim();
   if (!message || replying) return;
-  clearUserTyping();
   composer.classList.remove('is-invited');
   input.value = '';
   input.focus({preventScroll:true});
