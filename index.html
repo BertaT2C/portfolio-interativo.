@@ -153,6 +153,9 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
  font-size:.84rem;font-weight:750;line-height:1.3
 }
 .chat-invite[hidden]{display:none}
+.chat-invite-copy{display:grid;gap:3px}
+.chat-invite-nudge{color:#ffdf93;font-size:.96rem}
+.chat-invite.has-started .chat-invite-nudge{display:none}
 .chat-invite:hover .chat-invite-label{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.chat-invite{padding-inline-end:40px}}
 #telas-whatsapp .chat-message.is-typing .bubble{display:inline-flex;align-items:center;gap:4px;padding:9px 11px}
@@ -174,13 +177,20 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-compose.is-invited .chat-compose-row{border-color:#713eb0;box-shadow:0 0 0 2px #bb8dea85,0 0 13px #9663d078}
 @media(prefers-reduced-motion:no-preference){
  .chat-invite.is-in-view:not(.has-started) .interaction-orb{animation:chat-invite-pulse 1.6s ease-in-out 3}
- .chat-compose.is-invited button[type="submit"]:not(:disabled){animation:chat-send-pulse 1.25s ease-in-out 4}
+ #telas-whatsapp:has(.chat-invite.is-in-view:not(.has-started)) .chat-compose button[type="submit"]:not(:disabled),
+ .chat-compose.is-invited button[type="submit"]:not(:disabled){animation:chat-send-pulse 1.8s ease-in-out 4}
+ #telas-whatsapp:has(.chat-invite.is-in-view:not(.has-started)) .chat-compose button[type="submit"]:not(:disabled) svg,
+ .chat-compose.is-invited button[type="submit"]:not(:disabled) svg{animation:chat-send-spin 1.8s ease-in-out 4;transform-origin:center}
 }
 @keyframes chat-invite-pulse{
  50%{box-shadow:0 0 0 4px #ffe29c58,0 0 20px #ffe3a4bb}
 }
 @keyframes chat-send-pulse{
  50%{background-color:#7449b6;box-shadow:0 0 0 4px #f5cf7da8,0 0 14px #bb86f1a8}
+}
+@keyframes chat-send-spin{
+ 0%,16%{transform:rotate(0)}
+ 75%,100%{transform:rotate(360deg)}
 }
 .chat-compose input{
  flex:1;min-width:0;height:36px;border:0;background:transparent;color:#31234a;font:inherit;font-size:16px
@@ -1061,7 +1071,10 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="interaction-orb" aria-hidden="true">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c1 6 4 9 10 10-6 1-9 4-10 10-1-6-4-9-10-10 6-1 9-4 10-10Z"/></svg>
  </span>
-  <span class="chat-invite-label">Clique para interagir com o teste de chatbot do WhatsApp</span>
+  <span class="chat-invite-copy">
+   <strong class="chat-invite-nudge">Venha interagir!</strong>
+   <span class="chat-invite-label">Clique para interagir com o teste de chatbot do WhatsApp</span>
+  </span>
  </button>
  <div class="chat-phone"><div class="chat-top"><span class="chat-avatar" aria-hidden="true">B</span><span>Atendimento digital<small>WhatsApp · Chatbot</small></span></div><div class="chat-body chat-transcript" id="chat-demo-transcript">
  <span class="chat-thread">
@@ -2420,6 +2433,7 @@ accessForm.addEventListener('submit',event=>{
  }
 
  function enterChat() {
+  invite.classList.add('has-started');
   cancelDemoTimer();
   clearTimeout(idleTimer);
   transcript.classList.remove('is-playing');
@@ -2617,6 +2631,7 @@ accessForm.addEventListener('submit',event=>{
   input.focus();
  });
  input.addEventListener('input', () => {
+  if (input.value.trim()) invite.classList.add('has-started');
   composer.classList.remove('is-invited');
   scheduleIdle();
  });
