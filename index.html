@@ -1072,7 +1072,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="chat-message" data-chat-wait="3500"><span class="chat-message-content"><span class="bubble incoming">Que bom tê-lo por aqui. Sobre qual assunto quer tratar hoje?<button type="button" class="chat-options-label" data-chat-show-topics aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</button></span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="2200"><span class="chat-message-content"><span class="bubble outgoing">Auto</span></span></span>
   <span class="chat-message" data-chat-wait="4500"><span class="chat-message-content"><span class="bubble incoming">Escolha uma das opções<span class="chat-option"><span aria-hidden="true">→</span>Abrir Sinistro</span><span class="chat-option"><span aria-hidden="true">→</span>Acompanhar sinistro</span><span class="chat-option"><span aria-hidden="true">←</span>Voltar</span></span></span></span>
-  <span class="chat-message" data-chat-wait="2400"><span class="chat-message-content"><span class="bubble incoming">Estamos aguardando sua resposta</span></span></span>
+  <span class="chat-message" data-chat-wait="2400" data-chat-waiting><span class="chat-message-content"><span class="bubble incoming">Estamos aguardando sua resposta</span></span></span>
   <span class="chat-message" data-chat-wait="4000"><span class="chat-message-content"><span class="bubble incoming">Escolha um assunto para mais informações sobre o Seguro Auto.</span></span></span>
   <span class="chat-message" data-chat-wait="3500" data-chat-loop-start><span class="chat-message-content"><span class="bubble incoming">Seu atendimento foi encerrado por falta de resposta</span></span></span>
   <span class="chat-message" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble incoming">Pra começar, é só chamar por aqui</span></span></span>
@@ -2369,7 +2369,9 @@ accessForm.addEventListener('submit',event=>{
  const formatHint = 'Formato de CNPJ inválido. Digite os 14 números sem separadores ou use o formato 00.000.000/0000-00. Por favor, tente novamente.';
  const typingDelay = 3000;
  const replyDelay = 3000;
- const idleDelay = 10000;
+ const waitingNoticeDelay = 5000;
+ const closeDelay = 6000;
+ const transferDelay = 10000;
  let index = 0, timer = null, idleTimer = null, demoTyping = null;
  let inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
@@ -2457,7 +2459,9 @@ accessForm.addEventListener('submit',event=>{
   if (next.classList.contains('chat-message-user')) {
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
   } else if (next.hasAttribute('data-chat-loop-start')) {
-   timer = setTimeout(startDemoTyping, idleDelay - typingDelay);
+   timer = setTimeout(startDemoTyping, closeDelay - typingDelay);
+  } else if (next.hasAttribute('data-chat-waiting')) {
+   timer = setTimeout(startDemoTyping, waitingNoticeDelay - typingDelay);
   } else if (messages[index - 1]?.classList.contains('chat-message-user')) {
    timer = setTimeout(startDemoTyping, replyDelay);
   } else {
@@ -2495,8 +2499,11 @@ accessForm.addEventListener('submit',event=>{
  function scheduleIdle() {
   clearTimeout(idleTimer);
   if (!replying && phase !== 'demo' && phase !== 'closed') {
-   const onIdle = phase === 'transferred' ? resumeDemoAfterTransfer : endChatForInactivity;
-   idleTimer = setTimeout(onIdle, idleDelay);
+   const transferred = phase === 'transferred';
+   idleTimer = setTimeout(
+    transferred ? resumeDemoAfterTransfer : endChatForInactivity,
+    transferred ? transferDelay : closeDelay
+   );
   }
  }
 
