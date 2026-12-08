@@ -2458,10 +2458,32 @@ accessForm.addEventListener('submit',event=>{
   scrollToLatest();
  }
 
+ function resumeDemoAfterTransfer() {
+  clearUserTyping();
+  closeTopicChoices();
+  setPhase('demo');
+  startRequested = false;
+  index = 0;
+  replaying = true;
+  transcript.removeAttribute('role');
+  if (motion.matches) {
+   for (const message of messages) {
+    const copy = message.cloneNode(true);
+    copy.hidden = false;
+    thread.append(copy);
+   }
+   index = messages.length;
+   scrollToLatest();
+  } else {
+   schedule(0);
+  }
+ }
+
  function scheduleIdle() {
   clearTimeout(idleTimer);
   if (!replying && phase !== 'demo' && phase !== 'closed') {
-   idleTimer = setTimeout(endChatForInactivity, 10000);
+   const onIdle = phase === 'transferred' ? resumeDemoAfterTransfer : endChatForInactivity;
+   idleTimer = setTimeout(onIdle, 10000);
   }
  }
 
