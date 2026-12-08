@@ -2417,28 +2417,19 @@ accessForm.addEventListener('submit',event=>{
   }
  }
 
- function resumeDemo() {
-  setPhase('demo');
-  openTopics = null;
-  index = 0;
-  replaying = true;
-  transcript.removeAttribute('role');
-  if (motion.matches) {
-   for (const message of messages) {
-    const copy = message.cloneNode(true);
-    copy.hidden = false;
-    thread.append(copy);
-   }
-   index = messages.length;
-   scrollToLatest();
-  } else {
-   schedule(160);
-  }
+ function endChatForInactivity() {
+  closeTopicChoices();
+  setPhase('closed');
+  appendMessage('Seu atendimento foi encerrado por falta de resposta');
+  appendMessage('Pra começar, é só chamar por aqui');
+  scrollToLatest();
  }
 
  function scheduleIdle() {
   clearTimeout(idleTimer);
-  if (phase === 'transferred') idleTimer = setTimeout(resumeDemo, 10000);
+  if (!replying && phase !== 'demo' && phase !== 'closed') {
+   idleTimer = setTimeout(endChatForInactivity, 10000);
+  }
  }
 
  function addTopicsButton(bubble) {
@@ -2501,6 +2492,7 @@ accessForm.addEventListener('submit',event=>{
  }
 
  async function respond(replies, next, decorate) {
+  clearTimeout(idleTimer);
   replying = true;
   sendButton.disabled = true;
   let bubble;
@@ -2548,7 +2540,7 @@ accessForm.addEventListener('submit',event=>{
   if (!replying) {
    startRequested = true;
    clearTimeout(timer);
-   clearTimeout(idleTimer);
+   scheduleIdle();
    input.placeholder = 'Digite uma mensagem';
    input.value = 'Olá';
   }
@@ -2565,7 +2557,7 @@ accessForm.addEventListener('submit',event=>{
   input.value = '';
   input.focus({preventScroll:true});
 
-  if (startRequested || phase === 'transferred') {
+  if (startRequested || phase === 'transferred' || phase === 'closed') {
    startRequested = false;
    return restartChat(message);
   }
@@ -2601,8 +2593,10 @@ accessForm.addEventListener('submit',event=>{
    }
    setPhase('topics');
    showTopicChoices(button);
+   scheduleIdle();
   } else if (phase === 'topics' && openTopics?.list.contains(button) && button.dataset.chatTopic) {
    const topic = button.dataset.chatTopic;
+   clearTimeout(idleTimer);
    replying = true;
    input.readOnly = true;
    input.value = topic;
