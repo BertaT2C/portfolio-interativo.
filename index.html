@@ -121,7 +121,16 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 #telas-whatsapp .chat-phone{box-sizing:border-box;flex:none;width:min(100%,330px)}
 #telas-whatsapp .chat-transcript{box-sizing:border-box;height:240px;justify-content:flex-end;gap:0;overflow:hidden;padding:6px 9px 10px}
 .chat-thread{flex:none;min-width:0}
-.chat-options-label{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:7px;padding-top:6px;border-top:1px solid #d6e2d7;color:#175c49;font-weight:700}
+.chat-options-label{
+ display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:7px;padding:6px 0 3px;
+ border:0;border-top:1px solid #d6e2d7;background:none;color:#175c49;font:inherit;font-weight:700
+}
+.chat-topic-options{display:grid;gap:4px;margin-top:7px}
+.chat-topic-options[hidden]{display:none}
+.chat-topic-options button{
+ padding:6px 8px;border:1px solid #c5ded1;border-radius:7px;background:#edf7ee;color:#175c49;font:inherit;text-align:left
+}
+.chat-topic-options button:hover,.chat-options-label:hover{text-decoration:underline}
 .chat-option{display:flex;align-items:baseline;gap:6px;margin-top:4px}
 .chat-option>span:first-child{color:#175c49}
 @media(max-width:760px){#destaques #telas-whatsapp{min-height:400px}}
@@ -1036,7 +1045,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="chat-message chat-message-user" data-chat-wait="1700"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
   <span class="chat-message" data-chat-wait="3700"><span class="chat-message-content"><span class="bubble incoming">Olá! Bem-vindo ao WhatsApp para corretores!<br>Para validar seu acesso, digite o CNPJ de corretor.</span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble outgoing"><span class="chat-cnpj">53.888.338/0005-67</span></span></span></span>
-  <span class="chat-message" data-chat-wait="3500"><span class="chat-message-content"><span class="bubble incoming">Que bom tê-lo por aqui. Sobre qual assunto quer tratar hoje?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
+  <span class="chat-message" data-chat-wait="3500"><span class="chat-message-content"><span class="bubble incoming">Que bom tê-lo por aqui. Sobre qual assunto quer tratar hoje?<button type="button" class="chat-options-label" data-chat-show-topics aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</button></span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="2200"><span class="chat-message-content"><span class="bubble outgoing">Seguro Auto</span></span></span>
   <span class="chat-message" data-chat-wait="4500"><span class="chat-message-content"><span class="bubble incoming">Escolha uma das opções<span class="chat-option"><span aria-hidden="true">→</span>Abrir Sinistro</span><span class="chat-option"><span aria-hidden="true">→</span>Acompanhar sinistro</span><span class="chat-option"><span aria-hidden="true">←</span>Voltar</span></span></span></span>
   <span class="chat-message" data-chat-wait="2400"><span class="chat-message-content"><span class="bubble incoming">Estamos aguardando sua resposta</span></span></span>
@@ -1045,7 +1054,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   <span class="chat-message" data-chat-wait="3100"><span class="chat-message-content"><span class="bubble incoming">Pra começar, é só chamar por aqui</span></span></span>
   <span class="chat-message chat-message-user" data-chat-wait="1900"><span class="chat-message-content"><span class="bubble outgoing">Olá</span></span></span>
   <span class="chat-message" data-chat-wait="4400"><span class="chat-message-content"><span class="bubble incoming">Que bom que você voltou, já tenho seus dados!<br>Então vamos continuar.</span></span></span>
-  <span class="chat-message" data-chat-wait="5600"><span class="chat-message-content"><span class="bubble incoming">Sobre qual assunto você quer falar?<span class="chat-options-label"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</span></span></span></span>
+  <span class="chat-message" data-chat-wait="5600"><span class="chat-message-content"><span class="bubble incoming">Sobre qual assunto você quer falar?<button type="button" class="chat-options-label" data-chat-show-topics aria-expanded="false"><svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Mostrar opções</button></span></span></span>
  </span>
 </div>
  <form class="chat-compose" id="chat-demo-compose" autocomplete="off" hidden>
@@ -2320,24 +2329,21 @@ accessForm.addEventListener('submit',event=>{
  const transcript = document.getElementById('chat-demo-transcript');
  const composer = document.getElementById('chat-demo-compose');
  const input = document.getElementById('chat-demo-input');
- if (!transcript || !composer || !input) return;
-
+ const invite = document.getElementById('chat-demo-invite');
  const thread = transcript.querySelector('.chat-thread');
- if (!thread) return;
+ const sendButton = composer.querySelector('button[type="submit"]');
  const messages = [...thread.querySelectorAll('.chat-message')];
  const loopStart = messages.findIndex(message => message.hasAttribute('data-chat-loop-start'));
- if (loopStart < 0) return;
+ const exampleCnpj = thread.querySelector('.chat-cnpj').textContent.trim();
+ const exampleDigits = exampleCnpj.replace(/\D/g, '');
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
- let index = 0, timer = null, inView = false, replaying = false;
- let interactive = false, replying = false, step = 0;
- const replies = [
-  ['Olá! Bem-vindo ao WhatsApp para corretores!', 'Para validar seu acesso, digite o CNPJ de corretor.'],
-  ['Desculpe, não consegui encontrar os seus dados.', 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️👋']
- ];
- const sendButton = composer.querySelector('button[type="submit"]');
- const invite = document.getElementById('chat-demo-invite');
- invite.addEventListener('click', () => input.focus());
- invite.hidden = false;
+ const canObserve = 'IntersectionObserver' in window;
+ const welcome = ['Olá! Bem-vindo ao WhatsApp para corretores!', 'Para validar seu acesso, digite o CNPJ de corretor.'];
+ const topicsQuestion = 'Que bom tê-lo por aqui! Qual assunto você quer tratar hoje?';
+ const transfer = 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️';
+ const formatHint = 'O CNPJ tem 14 dígitos. Por favor, digite apenas números e tente novamente.';
+ let index = 0, timer = null, idleTimer = null, inView = !canObserve, replaying = false;
+ let phase = 'demo', replying = false, openTopics = null;
 
  function appendMessage(message, outgoing = false) {
   const row = document.createElement('span');
@@ -2350,54 +2356,29 @@ accessForm.addEventListener('submit',event=>{
   content.append(bubble);
   row.append(content);
   thread.append(row);
-  return row;
+  return {row, bubble};
  }
 
  function scrollToLatest() {
   transcript.scrollTop = transcript.scrollHeight;
  }
 
- composer.addEventListener('submit', async event => {
-  event.preventDefault();
-  const message = input.value.trim();
-  if (!message || replying) return;
+ function setPhase(next) {
+  phase = next;
+  input.placeholder = phase === 'cnpj' ? 'Digite os 14 dígitos do CNPJ' : 'Digite uma mensagem';
+  input.inputMode = phase === 'cnpj' ? 'numeric' : 'text';
+ }
 
-  if (!interactive) {
-   interactive = true;
-   clearTimeout(timer);
-   timer = null;
-   transcript.classList.remove('is-playing');
-   transcript.classList.add('is-interactive');
-   transcript.setAttribute('role', 'log');
-   transcript.setAttribute('aria-label', 'Conversa simulada com o chatbot');
-   transcript.setAttribute('aria-relevant', 'additions');
-  }
-
-  appendMessage(message, true);
-  input.value = '';
-  input.focus({preventScroll:true});
-  replying = true;
-  sendButton.disabled = true;
-
-  for (const [index, reply] of replies[step].entries()) {
-   const typing = appendMessage('Digitando…');
-   typing.classList.add('is-typing');
-   typing.setAttribute('aria-hidden', 'true');
-   scrollToLatest();
-   await new Promise(resolve => setTimeout(resolve, index === 0 ? 1100 : 1500));
-   typing.remove();
-   appendMessage(reply);
-   scrollToLatest();
-  }
-
-  step = (step + 1) % replies.length;
-  input.placeholder = step === 1 ? 'Digite um CNPJ fictício' : 'Digite uma mensagem';
-  replying = false;
-  sendButton.disabled = false;
- });
-
- composer.hidden = false;
- if (!('IntersectionObserver' in window)) return;
+ function enterChat() {
+  clearTimeout(timer);
+  clearTimeout(idleTimer);
+  timer = null;
+  transcript.classList.remove('is-playing');
+  transcript.classList.add('is-interactive');
+  transcript.setAttribute('role', 'log');
+  transcript.setAttribute('aria-label', 'Conversa simulada com o chatbot');
+  transcript.setAttribute('aria-relevant', 'additions');
+ }
 
  function showNext() {
   timer = null;
@@ -2405,26 +2386,195 @@ accessForm.addEventListener('submit',event=>{
    index = loopStart;
    replaying = true;
   }
-
   const message = messages[index++];
   if (replaying) {
-   thread.append(message.cloneNode(true));
+   const copy = message.cloneNode(true);
+   copy.hidden = false;
+   thread.append(copy);
   } else {
    message.hidden = false;
   }
+  if (transcript.classList.contains('is-interactive')) scrollToLatest();
   schedule(Number(message.dataset.chatWait));
  }
 
  function schedule(delay) {
   clearTimeout(timer);
   timer = null;
-  if (!interactive && inView && !motion.matches && !document.hidden) {
+  if (phase === 'demo' && inView && !motion.matches && !document.hidden) {
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
   }
  }
 
+ function resumeDemo() {
+  setPhase('demo');
+  openTopics = null;
+  index = 0;
+  replaying = true;
+  transcript.removeAttribute('role');
+  if (motion.matches) {
+   for (const message of messages) {
+    const copy = message.cloneNode(true);
+    copy.hidden = false;
+    thread.append(copy);
+   }
+   index = messages.length;
+   scrollToLatest();
+  } else {
+   schedule(160);
+  }
+ }
+
+ function scheduleIdle() {
+  clearTimeout(idleTimer);
+  if (phase === 'transferred') idleTimer = setTimeout(resumeDemo, 10000);
+ }
+
+ function addTopicsButton(bubble) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'chat-options-label';
+  button.setAttribute('data-chat-show-topics', '');
+  button.setAttribute('aria-expanded', 'false');
+  button.textContent = '☰ Mostrar opções';
+  bubble.append(button);
+ }
+
+ function showTopicChoices(button) {
+  if (openTopics?.button === button) {
+   openTopics.list.hidden = !openTopics.list.hidden;
+   button.setAttribute('aria-expanded', String(!openTopics.list.hidden));
+  } else {
+   closeTopicChoices();
+   const list = document.createElement('span');
+   list.className = 'chat-topic-options';
+   for (const name of ['Seguro Auto', 'Residência']) {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.textContent = name;
+    choice.dataset.chatTopic = name;
+    list.append(choice);
+   }
+   button.after(list);
+   button.setAttribute('aria-expanded', 'true');
+   openTopics = {button, list};
+  }
+  scrollToLatest();
+ }
+
+ function closeTopicChoices() {
+  if (!openTopics) return;
+  openTopics.button.setAttribute('aria-expanded', 'false');
+  openTopics.list.remove();
+  openTopics = null;
+ }
+
+ function showAutoOptions(bubble) {
+  for (const option of ['→ Abrir Sinistro', '→ Acompanhar sinistro']) {
+   const line = document.createElement('span');
+   line.className = 'chat-option';
+   line.textContent = option;
+   bubble.append(line);
+  }
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'chat-options-label';
+  back.setAttribute('data-chat-auto-back', '');
+  back.textContent = '← Voltar';
+  bubble.append(back);
+ }
+
+ async function respond(replies, next, decorate) {
+  replying = true;
+  sendButton.disabled = true;
+  let bubble;
+  for (const [index, message] of replies.entries()) {
+   const {row:typing} = appendMessage('Digitando…');
+   typing.classList.add('is-typing');
+   typing.setAttribute('aria-hidden', 'true');
+   scrollToLatest();
+   await new Promise(resolve => setTimeout(resolve, index === 0 ? 1100 : 1500));
+   typing.remove();
+   ({bubble} = appendMessage(message));
+   scrollToLatest();
+  }
+  setPhase(next);
+  decorate?.(bubble);
+  scrollToLatest();
+  replying = false;
+  sendButton.disabled = false;
+  scheduleIdle();
+ }
+
+ function restartChat(message) {
+  enterChat();
+  closeTopicChoices();
+  if (message) appendMessage(message, true);
+  return respond(welcome, 'cnpj');
+ }
+
+ function handleTopic(message) {
+  closeTopicChoices();
+  const topic = message.toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ');
+  if (topic === 'auto' || topic === 'seguro auto') {
+   return respond(['Escolha uma das opções'], 'auto', showAutoOptions);
+  }
+  return respond(['Desculpe, ainda não estamos tratando esse assunto via WhatsApp. Entre em contato com os nossos atendentes.', transfer], 'transferred');
+ }
+
+ invite.addEventListener('click', () => {
+  input.focus();
+  if (phase === 'transferred' && !replying) restartChat();
+ });
+ input.addEventListener('input', scheduleIdle);
+ composer.addEventListener('submit', event => {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message || replying) return;
+  input.value = '';
+  input.focus({preventScroll:true});
+
+  if (phase === 'transferred') return restartChat(message);
+  if (phase === 'demo') {
+   if (message !== exampleCnpj && message !== exampleDigits) return restartChat(message);
+   enterChat();
+   appendMessage(message, true);
+   return respond([topicsQuestion], 'topics', addTopicsButton);
+  }
+  appendMessage(message, true);
+
+  if (phase === 'cnpj') {
+   const digits = message === exampleCnpj ? exampleDigits : message;
+   if (!/^\d{14}$/.test(digits)) return respond([formatHint], 'cnpj');
+   if (digits === exampleDigits) return respond([topicsQuestion], 'topics', addTopicsButton);
+   return respond(['Perfeito, você digitou o CNPJ corretamente, mas não foi possível encontrar os seus dados.', transfer], 'transferred');
+  }
+  if (phase === 'topics') return handleTopic(message);
+  if (message.toLocaleLowerCase('pt-BR') === 'voltar') return respond([topicsQuestion], 'topics', addTopicsButton);
+  return respond(['Escolha um assunto para mais informações sobre o Seguro Auto.'], 'auto', showAutoOptions);
+ });
+
+ thread.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button || replying) return;
+  if (phase === 'transferred') return restartChat();
+
+  if (button.hasAttribute('data-chat-show-topics') && (phase === 'demo' || phase === 'topics')) {
+   if (phase === 'demo') {
+    enterChat();
+    setPhase('topics');
+   }
+   showTopicChoices(button);
+  } else if (phase === 'topics' && openTopics?.list.contains(button) && button.dataset.chatTopic) {
+   appendMessage(button.dataset.chatTopic, true);
+   handleTopic(button.dataset.chatTopic);
+  } else if (phase === 'auto' && button.hasAttribute('data-chat-auto-back')) {
+   respond([topicsQuestion], 'topics', addTopicsButton);
+  }
+ });
+
  function syncMotion() {
-  if (interactive) return;
+  if (phase !== 'demo') return;
   if (motion.matches && !replaying) {
    messages.forEach(message => { message.hidden = false; });
    index = messages.length;
@@ -2432,10 +2582,14 @@ accessForm.addEventListener('submit',event=>{
   schedule();
  }
 
- new IntersectionObserver(([entry]) => {
-  inView = entry.intersectionRatio >= .5;
-  schedule();
- }, {threshold: .5}).observe(transcript);
+ invite.hidden = false;
+ composer.hidden = false;
+ if (canObserve) {
+  new IntersectionObserver(([entry]) => {
+   inView = entry.intersectionRatio >= .5;
+   schedule();
+  }, {threshold: .5}).observe(transcript);
+ }
  document.addEventListener('visibilitychange', () => schedule());
  if (!motion.matches) messages.forEach(message => { message.hidden = true; });
  transcript.classList.add('is-playing');
