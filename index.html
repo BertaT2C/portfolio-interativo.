@@ -2355,7 +2355,7 @@ accessForm.addEventListener('submit',event=>{
  const transfer = 'Estamos transferindo para um de nossos atendentes. 🙋‍♀️';
  const formatHint = 'O CNPJ tem 14 dígitos. Por favor, digite apenas números e tente novamente.';
  let index = 0, timer = null, idleTimer = null, inView = !canObserve, replaying = false;
- let phase = 'demo', replying = false, openTopics = null;
+ let phase = 'demo', replying = false, openTopics = null, startRequested = false;
 
  function appendMessage(message, outgoing = false) {
   const row = document.createElement('span');
@@ -2377,8 +2377,7 @@ accessForm.addEventListener('submit',event=>{
 
  function setPhase(next) {
   phase = next;
-  input.placeholder = phase === 'cnpj' ? 'Digite os 14 dígitos do CNPJ' : 'Digite uma mensagem';
-  input.inputMode = phase === 'cnpj' ? 'numeric' : 'text';
+  input.placeholder = phase === 'cnpj' ? 'Digite o CNPJ de corretor' : 'Digite uma mensagem';
  }
 
  function enterChat() {
@@ -2413,7 +2412,7 @@ accessForm.addEventListener('submit',event=>{
  function schedule(delay) {
   clearTimeout(timer);
   timer = null;
-  if (phase === 'demo' && inView && !motion.matches && !document.hidden) {
+  if (phase === 'demo' && !startRequested && inView && !motion.matches && !document.hidden) {
    timer = setTimeout(showNext, delay ?? (index ? Number(messages[index - 1].dataset.chatWait) : 160));
   }
  }
@@ -2546,8 +2545,14 @@ accessForm.addEventListener('submit',event=>{
  invite.addEventListener('click', () => {
   invite.classList.add('has-started');
   composer.classList.add('is-invited');
+  if (!replying) {
+   startRequested = true;
+   clearTimeout(timer);
+   clearTimeout(idleTimer);
+   input.placeholder = 'Digite uma mensagem';
+   input.value = 'Olá';
+  }
   input.focus();
-  if (!replying && (phase === 'demo' || phase === 'transferred')) restartChat();
  });
  input.addEventListener('input', () => {
   composer.classList.remove('is-invited');
@@ -2560,7 +2565,10 @@ accessForm.addEventListener('submit',event=>{
   input.value = '';
   input.focus({preventScroll:true});
 
-  if (phase === 'transferred') return restartChat(message);
+  if (startRequested || phase === 'transferred') {
+   startRequested = false;
+   return restartChat(message);
+  }
   if (phase === 'demo') {
    if (message !== exampleCnpj && message !== exampleDigits) return restartChat(message);
    enterChat();
@@ -2587,6 +2595,10 @@ accessForm.addEventListener('submit',event=>{
 
   if (button.hasAttribute('data-chat-show-topics') && (phase === 'demo' || phase === 'topics' || phase === 'auto')) {
    if (phase === 'demo') enterChat();
+   if (startRequested) {
+    startRequested = false;
+    input.value = '';
+   }
    setPhase('topics');
    showTopicChoices(button);
   } else if (phase === 'topics' && openTopics?.list.contains(button) && button.dataset.chatTopic) {
