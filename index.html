@@ -154,16 +154,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 }
 .chat-invite[hidden]{display:none}
 .chat-invite-copy{display:grid;gap:3px}
-.chat-invite-nudge{justify-self:start;color:#ffdf93;font-size:.96rem}
-.chat-guide-arrow{
- position:absolute;inset:0;z-index:1;width:100%;height:100%;color:#fff9e8;
- opacity:0;pointer-events:none;filter:drop-shadow(0 1px 2px #132f29)
-}
-.chat-invite.is-in-view:not(.has-started) ~ .chat-guide-arrow{opacity:1}
-@media(prefers-reduced-motion:no-preference){
- .chat-invite.is-in-view:not(.has-started) ~ .chat-guide-arrow{animation:chat-guide-blink 2.2s ease-in-out infinite}
-}
-@keyframes chat-guide-blink{0%,100%{opacity:0}32%,69%{opacity:1}}
+.chat-invite-nudge{color:#ffdf93;font-size:.96rem}
 .chat-invite.has-started .chat-invite-nudge{display:none}
 .chat-invite:hover .chat-invite-label{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.chat-invite{padding-inline-end:40px}}
@@ -1112,12 +1103,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
   </div>
  </form>
  <span class="chat-foot">Simulação de atendimento</span>
-</div>
-<svg class="chat-guide-arrow" id="chat-demo-guide" aria-hidden="true" focusable="false" fill="none" preserveAspectRatio="none">
- <defs><marker id="chat-guide-tip" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M2 1 10 6 2 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
- <path id="chat-guide-path" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" marker-end="url(#chat-guide-tip)"/>
-</svg>
-<button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
+</div><button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
   <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da importação no ERP Oracle R12">
     <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
     <span class="import-cover-art" aria-hidden="true">
@@ -2719,43 +2705,9 @@ accessForm.addEventListener('submit',event=>{
   schedule();
  }
 
- function positionGuide() {
-  if (invite.classList.contains('has-started')) return;
-  const bounds = cover.getBoundingClientRect();
-  const caption = nudge.getBoundingClientRect();
-  const button = sendButton.getBoundingClientRect();
-  const handset = phone.getBoundingClientRect();
-  if (!bounds.width || !bounds.height || !caption.width) return;
-  const startX = caption.right - bounds.left + 9;
-  const startY = caption.top - bounds.top + caption.height / 2;
-  const endX = button.right - bounds.left + 5;
-  const endY = button.top - bounds.top + 4;
-  const outerX = Math.min(bounds.width - 7, Math.max(handset.right - bounds.left + 22, endX + 24, startX + 20));
-  const midY = startY + (endY - startY) * .46;
-  guide.setAttribute('viewBox', '0 0 ' + bounds.width + ' ' + bounds.height);
-  guidePath.setAttribute('d', 'M ' + startX + ' ' + startY +
-   ' C ' + (startX + (outerX - startX) * .65) + ' ' + startY +
-   ' ' + outerX + ' ' + (startY + 26) + ' ' + outerX + ' ' + midY +
-   ' S ' + (outerX - 5) + ' ' + (endY - 32) + ' ' + endX + ' ' + endY);
- }
-
- const guide = document.getElementById('chat-demo-guide');
- const guidePath = document.getElementById('chat-guide-path');
- const cover = guide.parentElement;
- const phone = transcript.closest('.chat-phone');
- const nudge = invite.querySelector('.chat-invite-nudge');
  invite.hidden = false;
  invite.classList.toggle('is-in-view', inView);
  composer.hidden = false;
- positionGuide();
- if ('ResizeObserver' in window) {
-  const guideObserver = new ResizeObserver(positionGuide);
-  guideObserver.observe(cover);
-  guideObserver.observe(phone);
-  guideObserver.observe(nudge);
- } else {
-  window.addEventListener('resize', positionGuide);
- }
  if (canObserve) {
   new IntersectionObserver(([entry]) => {
    inView = entry.intersectionRatio >= .5;
