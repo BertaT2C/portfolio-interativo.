@@ -1891,7 +1891,7 @@ accessForm.addEventListener('submit',event=>{
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interaction = $('sx-interact');
   const compactSkills = matchMedia('(max-width: 760px)');
-  const st = { mode: 'grid', active: false, speed: 0.5, resetN: 0 };
+  const st = { mode: 'grid', active: false, speed: 0.5 };
 
   let W = 0, H = 0;
   let hovered = null, dragged = null, start = { x: 0, y: 0 }, moved = false;
@@ -2008,21 +2008,21 @@ accessForm.addEventListener('submit',event=>{
   }
 
   function selectInteraction(mode) {
+    const modeChanged = Boolean(mode && mode !== st.mode);
     st.active = Boolean(mode);
-    st.mode = mode || 'grid';
-    if (!st.active) {
-      st.resetN++;
+    if (mode) st.mode = mode;
+    if (!st.active || modeChanged) {
       if (dragged) dragged.drag = false;
       dragged = null;
       hovered = null;
       pointer = null;
     }
     syncUI();
-    resize();
+    if (modeChanged) resize();
   }
 
   modeButtons.forEach(b => b.addEventListener('click', () => selectInteraction(b.dataset.mode)));
-  interaction.addEventListener('click', () => selectInteraction(st.active ? null : 'grid'));
+  interaction.addEventListener('click', () => selectInteraction(st.active ? null : 'physics'));
   glowButton.addEventListener('click', () => {
     glowEnabled = !glowEnabled;
     panel.classList.toggle('is-luminous', glowEnabled);
@@ -2186,7 +2186,7 @@ accessForm.addEventListener('submit',event=>{
   }
 
   // ---------- loop ----------
-  let lastMode = null, lastReset = 0;
+  let lastMode = null;
 
   function frame() {
     frameId = 0;
@@ -2194,12 +2194,7 @@ accessForm.addEventListener('submit',event=>{
     frameId = requestAnimationFrame(frame);
     if (dialog.open) return;
 
-    const resetPositions = st.resetN !== lastReset;
     const enteringGrid = st.mode === 'grid' && lastMode !== st.mode;
-    if (resetPositions) {
-      lastReset = st.resetN;
-      nodes.forEach((n) => { n.cx = n.cy = null; });
-    }
     if (st.mode !== lastMode) {
       lastMode = st.mode;
       if (st.mode === 'physics') nodes.forEach((n) => { n.vx = (Math.random() - 0.5) * 4; n.vy = (Math.random() - 0.5) * 4; });
@@ -2215,7 +2210,7 @@ accessForm.addEventListener('submit',event=>{
 
     nodes.forEach((n, i) => {
       n.hoverT += ((n === hovered && !reduce ? 1 : 0) - n.hoverT) * .2;
-      if (n.drag) return;
+      if (n.drag || (!st.active && !enteringGrid)) return;
 
       if (st.mode === 'grid') {
         const padTop = 20;
@@ -2224,7 +2219,7 @@ accessForm.addEventListener('submit',event=>{
         const rows = Math.ceil(N / cols), cw = W / cols, ch = (H - padTop - padBottom) / rows;
         const tx = n.cx !== null ? n.cx * W : cw * ((i % cols) + 0.5);
         const ty = n.cy !== null ? n.cy * H : padTop + ch * (Math.floor(i / cols) + 0.5);
-        if (resetPositions || enteringGrid) {
+        if (enteringGrid) {
           n.x = tx; n.y = ty;
         } else {
           n.x += (tx - n.x) * .3; n.y += (ty - n.y) * .3;
@@ -2256,7 +2251,7 @@ accessForm.addEventListener('submit',event=>{
     });
 
     // Grade: a esfera segurada empurra as vizinhas, que ficam onde foram empurradas
-    if (st.mode === 'grid') {
+    if (st.active && st.mode === 'grid') {
       const before = nodes.map((n) => [n.x, n.y]);
       for (let pass = 0; pass < 4; pass++) {
         for (let a = 0; a < N; a++) for (let b = a + 1; b < N; b++) {
