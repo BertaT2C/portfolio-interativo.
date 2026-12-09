@@ -31,10 +31,11 @@
 .flow-panel{grid-column:1/-1}
 .flow{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .step{min-height:84px}
-.cabinet{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;background:linear-gradient(115deg,#324650,#152b36 75%);border:5px solid #83959c;border-radius:24px;padding:16px;box-shadow:0 14px 30px #102c4033;color:white}
+.cabinet{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(240px,1fr);gap:10px;background:linear-gradient(115deg,#324650,#152b36 75%);border:5px solid #83959c;border-radius:24px;padding:10px;box-shadow:0 14px 30px #102c4033;color:white}
 .dispenser{
  display:flex;align-items:center;justify-content:center;min-width:0;overflow:hidden;border-radius:16px;
- background:radial-gradient(ellipse at 32% 20%,#385765,#0d202b 76%)
+ background:radial-gradient(ellipse at 32% 20%,#385765,#0d202b 76%);
+ box-shadow:inset 0 0 0 1px #718b9729,inset 0 0 24px #0519225c
 }
 .machine{width:100%;height:auto;aspect-ratio:248/260;background:transparent}
 .refill-console{min-width:0;display:flex;flex-direction:column;gap:12px}
@@ -43,19 +44,46 @@
 #refillClock{font:700 clamp(32px,4vw,56px)/1.1 monospace;color:#80f3c7;letter-spacing:2px;margin:4px}
 #refillMessage{margin:5px 0;color:#e6f2f1;font-size:14px}
 .choice-label{font-weight:750;font-size:17px}
-.drink-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.drink-buttons button{background:#223e4a;border:1px solid #78919c;color:#e4eef0;font-size:15px;min-height:42px;text-align:left;padding:9px;display:flex;align-items:center;gap:7px}
-.drink-buttons button:disabled{opacity:.45}
-.drink-buttons button:not(:disabled){background:#e4fff3;color:#123e31;border-color:#6ffee0;box-shadow:0 0 9px #48eca67a}
-.drink-buttons button:not(:disabled):hover{background:#98ffdf}
-.drink-buttons button .led{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7f9299;flex-shrink:0}
-.drink-buttons button:not(:disabled) .led{background:#10cd7e;box-shadow:0 0 10px #0aff98}
+.drink-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.drink-buttons button{
+ display:flex;align-items:center;gap:7px;min-width:0;min-height:44px;padding:7px 8px;
+ border:1px solid #6d8f9d;border-bottom:3px solid #102732;border-radius:8px;
+ background:linear-gradient(155deg,#4c6877 0%,#2b4857 52%,#203945 100%);
+ color:#edf7f8;font-size:.875rem;line-height:1.2;text-align:left;overflow-wrap:anywhere;
+ box-shadow:inset 0 1px 1px #d7edf24d,inset 0 -1px 2px #071a2288,0 3px 5px #06172088;
+ transition:transform .15s ease,box-shadow .15s ease
+}
+.drink-buttons button:disabled{opacity:1;color:#b0c4cb;border-top-color:#5b7481}
+.drink-buttons button:not(:disabled){
+ background:linear-gradient(155deg,#ecfff6,#92dfc2 62%,#56bc9b);
+ color:#123e31;border-color:#a5eed2;border-bottom-color:#246f5d;
+ box-shadow:inset 0 1px 2px #fff,0 3px 6px #06172091,0 0 8px #48eca655
+}
+.drink-buttons button:not(:disabled):hover{background:linear-gradient(155deg,#fff,#abf2d7 60%,#67c9a8)}
+.drink-buttons button:not(:disabled):active{
+ transform:translateY(2px);box-shadow:inset 0 2px 4px #1e715a70,0 1px 2px #06172091
+}
+.drink-buttons button .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#b9c9d0,#6f8995 60%,#3a5663);box-shadow:0 0 0 1px #102e3b;flex:none}
+.drink-buttons button:not(:disabled) .led{background:radial-gradient(circle at 35% 28%,#e6fff1,#15b77a 63%,#157a55);box-shadow:0 0 0 1px #157853,0 0 6px #1adc92}
 .ice-control{display:flex;align-items:center;gap:8px;color:#e9f5f5;margin:0;font-size:15px}
 .ice-control input{width:20px;height:20px;accent-color:#0c9b78}
 .ticket-area{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.printer{background:#172c36;border-radius:9px;text-align:center;padding:10px;min-height:105px}
-.printer>span{font-size:10px;font-weight:bold;color:#a9c5ce}
-.printer-slot{height:9px;border-radius:5px;background:#050e13;margin:8px 0 0;border-bottom:1px solid #778b95}
+.printer{
+ min-width:0;min-height:105px;padding:9px 7px 10px;text-align:center;
+ border:1px solid #75919e;border-bottom:4px solid #0d222f;border-radius:10px;
+ background:linear-gradient(154deg,#4f6876,#254352 49%,#142c39 100%);
+ box-shadow:inset 0 1px 1px #cce3ec69,inset -3px -2px 7px #06192579,0 4px 7px #08192280
+}
+.printer>span{display:block;font-size:10px;font-weight:750;color:#d9e9ee;letter-spacing:.04em}
+.printer-slot{
+ position:relative;height:15px;margin:7px 0 0;border:1px solid #061720;border-bottom:2px solid #92aab6;
+ border-radius:6px 6px 3px 3px;background:linear-gradient(#071017 13%,#02080c 67%,#233f4e);
+ box-shadow:inset 0 3px 4px #000,0 1px 2px #081a24
+}
+.printer-slot::after{
+ content:"";position:absolute;inset:2px 6% auto;height:1px;background:#abc3cf55
+}
+.printer .ticket{width:94%;margin:0 auto;box-shadow:0 4px 7px #0518228f,inset 0 3px 4px #9b95704d}
 .ticket{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fffef1;color:#1c2933;border:0;border-radius:0 0 3px 3px;width:100%;padding:8px 4px;box-shadow:0 5px 10px #0006;cursor:grab;user-select:none;touch-action:none;animation:printTicket .6s ease-out;position:relative;z-index:2}
 .ticket[hidden],.expire-demo[hidden],.order-note[hidden]{display:none}
 .ticket canvas{width:min(100%, 116px);height:auto;image-rendering:pixelated}
