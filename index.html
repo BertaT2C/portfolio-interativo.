@@ -441,11 +441,12 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .portfolio-nav .mobile-menu-toggle{display:none}
 @media(max-width:760px){
  .portfolio-nav:has(.mobile-menu-toggle:not([hidden])){
-  --menu-bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--menu-keyboard-offset,0px));
-  min-height:64px;padding:9px 20px;flex-wrap:nowrap
+  --menu-top:calc(max(12px,env(safe-area-inset-top)) + var(--menu-viewport-top,0px));
+  --menu-right:max(14px,env(safe-area-inset-right));
+  min-height:64px;padding:9px 112px 9px 20px;flex-wrap:nowrap
  }
  .portfolio-nav .mobile-menu-toggle:not([hidden]){
-  display:inline-flex;position:fixed;z-index:42;inset-inline:0;bottom:var(--menu-bottom);margin-inline:auto;
+  display:inline-flex;position:fixed;z-index:42;top:var(--menu-top);right:var(--menu-right);
   width:max-content;min-height:44px;align-items:center;justify-content:center;gap:8px;padding:8px 17px;
   border:1px solid var(--line);border-radius:999px;background:var(--theme-surface);color:var(--ink);
   box-shadow:0 6px 22px #102d2854;font-size:.95rem;font-weight:750
@@ -453,8 +454,8 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
  .portfolio-nav .mobile-menu-toggle[aria-expanded="true"]{border-color:#caac66}
  .portfolio-nav .mobile-menu-toggle:not([hidden]) + .navlinks{display:none}
  .portfolio-nav .mobile-menu-toggle[aria-expanded="true"]:not([hidden]) + .navlinks{
-  display:flex;position:fixed;z-index:41;inset-inline:0;top:auto;bottom:calc(var(--menu-bottom) + 52px);
-  margin-inline:auto;width:min(320px,calc(100% - 32px));
+  display:flex;position:fixed;z-index:41;top:calc(var(--menu-top) + 52px);right:var(--menu-right);
+  bottom:auto;width:min(320px,calc(100% - 32px));
   max-height:calc(var(--menu-visible-height,100dvh) - 80px - env(safe-area-inset-bottom));
   overflow-y:auto;overscroll-behavior:contain;flex-direction:column;flex-wrap:nowrap;
   align-items:stretch;justify-content:flex-start;gap:10px;padding:10px;border:1px solid var(--line);
@@ -800,10 +801,7 @@ dialog:has(.whatsapp-walkthrough) .dialog-body{padding:16px 20px 22px}
 .back-to-top:hover{background:#245547}
 .back-to-top:focus-visible{outline:3px solid #efcf78;outline-offset:3px}
 .back-to-top[hidden]{display:none}
-@media(max-width:760px){
- .footer{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
- .back-to-top{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 52px)}
-}
+@media(max-width:760px){.footer{padding-bottom:70px}}
 </style><style id="skills-spheres">
 .sx-toolbar{display:grid;gap:10px;margin-bottom:14px}
 .sx-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;min-width:0;width:min(100%,22rem)}
@@ -1457,8 +1455,8 @@ setInterval(()=>{
  };
  function fitMobileMenu(){
   if(!mobile.matches || !viewport) return;
-  const keyboardOffset=viewport.scale<=1.01 ? Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop) : 0;
-  nav.style.setProperty('--menu-keyboard-offset',keyboardOffset+'px');
+  const viewportTop=viewport.scale<=1.01 ? Math.max(0,viewport.offsetTop) : 0;
+  nav.style.setProperty('--menu-viewport-top',viewportTop+'px');
   nav.style.setProperty('--menu-visible-height',viewport.height+'px');
  }
 
