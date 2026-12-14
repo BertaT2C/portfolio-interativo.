@@ -1854,18 +1854,18 @@ accessForm.addEventListener('submit',event=>{
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
   // Waypoints: progress, position along the panel's top edge, lift from the edge, arc height.
   const routes=[
-   {panelId:'nf-result',duration:3150,points:[[.72,.54,0,0],[.87,.62,18,25],[1,.67,0,7]],hits:[0]},
-   {panelId:'resultado-whatsapp',duration:3650,points:[[.57,.36,0,62],[.68,.43,19,9],[.76,.49,0,5],[1,.74,0,0]],hits:[0,2]},
-   {panelId:'resultado-etapa-oracle',duration:3650,points:[[.27,.82,28,29],[.8,.87,0,9],[1,.75,4,33]],hits:[1]},
-   {panelId:'resultado-automacao-auditoria',duration:3750,points:[[.79,.47,0,83],[1,.59,5,27]],hits:[0]},
-   {panelId:'resultado-capacidade-rpa',duration:3900,points:[[.25,.78,12,30],[.41,.63,24,14],[1,.68,0,21]],hits:[2]}
+   {panelId:'nf-result',duration:4000,points:[[.74,.54,0,0],[.88,.62,18,25],[1,.67,0,7]],hits:[0]},
+   {panelId:'resultado-whatsapp',duration:6550,points:[[.47,.68,0,62],[.53,.6,19,9],[.59,.53,0,5],[1,0,0,0]],hits:[0,2],rollFrom:.59},
+   {panelId:'resultado-etapa-oracle',duration:5000,points:[[.28,0,-100,0],[.86,.87,0,0],[1,.75,4,33]],hits:[1],dropsFromPrevious:true},
+   {panelId:'resultado-automacao-auditoria',duration:4700,points:[[.8,.47,0,83],[1,.59,5,27]],hits:[0]},
+   {panelId:'resultado-capacidade-rpa',duration:5000,points:[[.25,.78,12,30],[.41,.63,24,14],[1,.68,0,21]],hits:[2]}
   ];
   for(const route of routes){
    route.panel=document.getElementById(route.panelId);
    const card=route.panel.closest('article');
    route.heading=document.getElementById(card.getAttribute('aria-labelledby'));
   }
-  let audio, noise, activeCard, startPosition, radius, frame=0, previousTime=null, step=0, elapsed=0;
+  let audio, noise, rollingNoise, rollingSound, activeCard, startPosition, radius, frame=0, previousTime=null, step=0, elapsed=0;
   let hitIndex=0, mode='idle', scrollStart=0, scrollStartProgress=0;
 
   function unlockSound(){
@@ -1877,9 +1877,43 @@ accessForm.addEventListener('submit',event=>{
      noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.024),audio.sampleRate);
      const samples=noise.getChannelData(0);
      for(let i=0;i<samples.length;i++) samples[i]=(Math.random()*2-1)*Math.exp(-i/samples.length*8);
+    rollingNoise=audio.createBuffer(1,audio.sampleRate*2,audio.sampleRate);
+    const rollingSamples=rollingNoise.getChannelData(0);
+    for(let i=0;i<rollingSamples.length;i++){
+     const seconds=i/audio.sampleRate;
+     const texture=.75+.16*Math.sin(2*Math.PI*17*seconds)+.09*Math.sin(2*Math.PI*29*seconds);
+     rollingSamples[i]=(Math.random()*2-1)*texture;
+    }
     }
     if(audio.state==='suspended') audio.resume().catch(()=>{});
    }catch{}
+  }
+
+  function setRollingSound(rolling){
+   if(!rolling){
+    if(!rollingSound) return;
+    const {source,gain}=rollingSound;
+    const now=audio.currentTime;
+    gain.gain.setTargetAtTime(0,now,.03);
+    source.stop(now+.14);
+    rollingSound=null;
+    return;
+   }
+   if(rollingSound || audio?.state!=='running' || !rollingNoise) return;
+   const source=audio.createBufferSource();
+   const filter=audio.createBiquadFilter();
+   const gain=audio.createGain();
+   source.buffer=rollingNoise;
+   source.loop=true;
+   filter.type='bandpass';
+   filter.frequency.value=310;
+   filter.Q.value=.6;
+   gain.gain.value=0;
+   source.connect(filter).connect(gain).connect(audio.destination);
+   gain.gain.setTargetAtTime(.32,audio.currentTime,.07);
+   source.onended=()=>gain.disconnect();
+   source.start();
+   rollingSound={source,gain};
   }
 
   function impactSound(doubleTap){
@@ -1948,12 +1982,14 @@ accessForm.addEventListener('submit',event=>{
    const next=route.points.findIndex(point=>progress<=point[0]);
    const end=route.points[next];
    const start=next?route.points[next-1]:null;
-   const from=start?point(route.panel,start):origin();
-   const to=point(route.panel,end);
+   const previousPanel=routes[step-1]?.panel;
+   const from=start?point(route.dropsFromPrevious && next===1?previousPanel:route.panel,start):origin();
+   const to=point(route.dropsFromPrevious && next===0?previousPanel:route.panel,end);
    const t=Math.max(0,(progress-(start?.[0]??0))/(end[0]-(start?.[0]??0)));
    const x=mix(from.x,to.x,t);
-   const y=mix(from.y,to.y,t)-Math.sin(t*Math.PI)*end[3];
-   const angle=reducedMotion.matches?0:(step+progress)*460;
+   const falling=route.dropsFromPrevious && next===0;
+   const y=mix(from.y,to.y,falling?t*t:t)-Math.sin(t*Math.PI)*end[3];
+   const angle=reducedMotion.matches?0:(x-startPosition.x)/radius*180/Math.PI;
    ball.style.transform='translate3d('+x+'px,'+(y-window.scrollY)+'px,0) translate(-50%,-50%) rotate('+angle+'deg)';
   }
 
@@ -1986,6 +2022,7 @@ accessForm.addEventListener('submit',event=>{
     hitIndex++;
     back.disabled=false;
    }
+   setRollingSound(!reducedMotion.matches && progress>=route.rollFrom && progress<1);
    if(!reducedMotion.matches || hitIndex>0) draw(reducedMotion.matches?route.points[route.hits[hitIndex-1]][0]:progress);
    if(progress===1){
     if(step===routes.length-1){
@@ -2003,6 +2040,7 @@ accessForm.addEventListener('submit',event=>{
   }
 
   function pause(){
+   setRollingSound(false);
    cancelAnimationFrame(frame);
    frame=0;
    mode='paused';
@@ -2010,6 +2048,7 @@ accessForm.addEventListener('submit',event=>{
   }
 
   function reset(){
+   setRollingSound(false);
    cancelAnimationFrame(frame);
    frame=step=elapsed=hitIndex=0;
    mode='idle';
