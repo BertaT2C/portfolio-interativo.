@@ -925,28 +925,28 @@ html{scroll-padding-top:var(--portfolio-header-height,74px)}
 .billiard-controls button:hover:not(:disabled){background:#758b792a}
 .billiard-controls button:disabled{opacity:.5;cursor:default}
 .billiard-sphere{
- display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;
+ display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;
  background:radial-gradient(circle at 30% 23%,#fff7c4 0%,#ebc266 26%,#a36618 65%,#472b13 91%);
  box-shadow:inset 0 -2px 5px #361c15b5,0 4px 7px #0b161b5e;
 }
 .billiard-sphere::after{
  content:"8";display:grid;place-items:center;width:45%;height:45%;border-radius:50%;
- background:#fff7df;color:#281c16;font:800 13px/1 Georgia,serif
+ background:#fff7df;color:#281c16;font:800 17px/1 Georgia,serif
 }
 .billiard-flight{position:fixed;top:0;left:0;z-index:13;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;will-change:transform}
-.billiard-flight .billiard-sphere{width:34px;height:34px}
-.impact-section.is-guide-dark{
- background:#101b19;color:#edf4eb;border-radius:20px
+.billiard-guide[data-mode="idle"] .billiard-sphere,
+.billiard-guide[data-mode="finished"] .billiard-sphere{
+ animation:billiard-invite-spin 2.8s linear infinite
 }
-.impact-section.is-guide-dark :is(.impact-heading .eyebrow,.editorial-title){color:#edf4eb}
-.impact-section.is-guide-dark .impact-project-grid > article{background:#192925;color:#edf4eb;border-color:#3a5048}
-.impact-section.is-guide-dark .impact-project-grid > article :is(h3,.fiscal-context,.impact-tag,.impact-card-kicker,.impact-project-lead,.impact-contribution span,.impact-contribution p,.fiscal-selector label,.fiscal-gain-toggle,.oracle-integration span){color:#edf4eb}
-.impact-section.is-guide-dark .billiard-guide{background:#192925;color:#edf4eb;border-color:#3a5048}
-.impact-project-grid > article.is-guide-current{
- outline:2px solid #e3c572;outline-offset:-2px;box-shadow:0 0 20px #b689414d
+@keyframes billiard-invite-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){
+ .billiard-guide .billiard-sphere{animation:none!important}
 }
-.impact-project-grid > .executive-panel.is-guide-current{
- outline-color:#78e9a7;box-shadow:0 0 25px #5cdc9d66
+.impact-section :is(.fiscal-result,[data-result-lights]).is-guide-current{
+ outline:2px solid #e3c572;outline-offset:-2px;box-shadow:0 0 20px #b6894170
+}
+.impact-section .fiscal-result.is-guide-current{
+ outline-color:#78e9a7;box-shadow:0 0 25px #5cdc9d80
 }
 @media(max-width:480px){
  .billiard-guide{column-gap:4px}
@@ -1070,15 +1070,12 @@ html{scroll-padding-top:var(--portfolio-header-height,74px)}
   <div class="impact-heading"><p class="eyebrow">RESULTADOS · TRANSFORMAÇÃO DIGITAL</p><h2 class="editorial-title" id="impact-title">Da mudança operacional ao resultado mensurável.</h2></div>
   <div class="billiard-guide" role="group" aria-label="Bola de Bilhar Guia" hidden>
     <button type="button" class="billiard-launch" id="billiard-launch" aria-controls="impact-tour-cards">
-      <span class="billiard-sphere" aria-hidden="true"></span><span id="billiard-label">Clique e veja o que acontece</span>
+      <span class="billiard-sphere" aria-hidden="true"></span><span id="billiard-label">Fazer percurso</span>
     </button>
     <div class="billiard-controls" id="billiard-controls" hidden>
       <button type="button" id="billiard-stop">Parar</button>
       <button type="button" id="billiard-back" disabled>Voltar</button>
     </div>
-    <button type="button" class="panel-light-toggle" id="billiard-lights" aria-controls="impact-tour-cards" aria-pressed="false">
-      <span class="panel-light-label">Apagar luzes</span>
-    </button>
     <span class="icon-control-label" id="billiard-status" role="status"></span>
   </div>
   <button type="button" class="billiard-flight" tabindex="-1" aria-label="Pausar bola guia" hidden><span class="billiard-sphere" aria-hidden="true"></span></button>
@@ -1845,7 +1842,7 @@ accessForm.addEventListener('submit',event=>{
  gainButton.addEventListener('click',()=>{
   setHighlight(!result.classList.contains('is-gain-highlighted'));
  });
- function initBilliardGuide(section, setLightsOut){
+ function initBilliardGuide(section, lightPanel){
   const guide=section.querySelector('.billiard-guide');
   const ball=section.querySelector('.billiard-flight');
   const launch=document.getElementById('billiard-launch');
@@ -1855,19 +1852,20 @@ accessForm.addEventListener('submit',event=>{
   const back=document.getElementById('billiard-back');
   const status=document.getElementById('billiard-status');
   const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  // Each waypoint specifies time, horizontal and vertical position, then the arc height.
+  // Waypoints: progress, position along the panel's top edge, lift from the edge, arc height.
   const routes=[
-   {title:'fiscal-title',duration:1550,points:[[.64,.22,42,38],[.83,.32,24,28],[1,.43,48,8]],hits:[0]},
-   {title:'channel-title',duration:2130,points:[[.5,.24,42,34],[.64,.32,24,24],[.73,.39,42,6],[1,.73,77,0]],hits:[0,2]},
-   {title:'oracle-impact-title',duration:1650,points:[[.24,.21,0,21],[.73,.32,44,0],[1,.46,34,26]],hits:[1]},
-   {title:'audit-impact-title',duration:2100,points:[[.25,.24,-9,38],[.78,.42,44,8],[1,.52,35,23]],hits:[1]},
-   {title:'rpa-transferencias-title',duration:1920,points:[[.58,.64,28,16],[.76,.47,20,7],[1,.57,48,6]],hits:[2]}
+   {panelId:'nf-result',duration:3150,points:[[.72,.54,0,0],[.87,.62,18,25],[1,.67,0,7]],hits:[0]},
+   {panelId:'resultado-whatsapp',duration:3650,points:[[.57,.36,0,62],[.68,.43,19,9],[.76,.49,0,5],[1,.74,0,0]],hits:[0,2]},
+   {panelId:'resultado-etapa-oracle',duration:3650,points:[[.27,.82,28,29],[.8,.87,0,9],[1,.75,4,33]],hits:[1]},
+   {panelId:'resultado-automacao-auditoria',duration:3750,points:[[.79,.47,0,83],[1,.59,5,27]],hits:[0]},
+   {panelId:'resultado-capacidade-rpa',duration:3900,points:[[.25,.78,12,30],[.41,.63,24,14],[1,.68,0,21]],hits:[2]}
   ];
   for(const route of routes){
-   route.heading=document.getElementById(route.title);
-   route.card=route.heading.closest('article');
+   route.panel=document.getElementById(route.panelId);
+   const card=route.panel.closest('article');
+   route.heading=document.getElementById(card.getAttribute('aria-labelledby'));
   }
-  let audio, noise, activeCard, startPosition, frame=0, previousTime=null, step=0, elapsed=0;
+  let audio, noise, activeCard, startPosition, radius, frame=0, previousTime=null, step=0, elapsed=0;
   let hitIndex=0, mode='idle', scrollStart=0, scrollStartProgress=0;
 
   function unlockSound(){
@@ -1918,25 +1916,26 @@ accessForm.addEventListener('submit',event=>{
   }
 
   function renderControls(){
+   guide.dataset.mode=mode;
    controls.hidden=mode==='idle';
    ball.hidden=mode==='idle';
    back.disabled=step===0 && hitIndex===0;
-   ball.setAttribute('aria-label',mode==='playing'?'Pausar bola guia':mode==='finished'?'Repetir percurso':'Continuar bola guia');
+   ball.setAttribute('aria-label',mode==='playing'?'Pausar bola guia':mode==='finished'?'Fazer percurso':'Continuar bola guia');
    label.textContent={
-    idle:'Clique e veja o que acontece',playing:'Pausar bola guia',
-    paused:'Continuar bola guia',finished:'Repetir percurso'
+    idle:'Fazer percurso',playing:'Pausar bola guia',
+    paused:'Continuar bola guia',finished:'Fazer percurso'
    }[mode];
   }
 
-  function point(card,waypoint){
-   const box=card.getBoundingClientRect();
-   return {x:box.left+box.width*waypoint[1],y:box.top+window.scrollY+waypoint[2]};
+  function point(panel,waypoint){
+   const box=panel.getBoundingClientRect();
+   return {x:box.left+box.width*waypoint[1],y:box.top+window.scrollY-radius-waypoint[2]};
   }
 
   function origin(){
    if(step>0){
     const previous=routes[step-1];
-    return point(previous.card,previous.points.at(-1));
+    return point(previous.panel,previous.points.at(-1));
    }
    return startPosition;
   }
@@ -1949,13 +1948,13 @@ accessForm.addEventListener('submit',event=>{
    const next=route.points.findIndex(point=>progress<=point[0]);
    const end=route.points[next];
    const start=next?route.points[next-1]:null;
-   const from=start?point(route.card,start):origin();
-   const to=point(route.card,end);
+   const from=start?point(route.panel,start):origin();
+   const to=point(route.panel,end);
    const t=Math.max(0,(progress-(start?.[0]??0))/(end[0]-(start?.[0]??0)));
    const x=mix(from.x,to.x,t);
    const y=mix(from.y,to.y,t)-Math.sin(t*Math.PI)*end[3];
-   const angle=reducedMotion.matches?0:(step+progress)*250;
-   ball.style.transform='translate3d('+(x-17)+'px,'+(y-window.scrollY-17)+'px,0) rotate('+angle+'deg)';
+   const angle=reducedMotion.matches?0:(step+progress)*460;
+   ball.style.transform='translate3d('+x+'px,'+(y-window.scrollY)+'px,0) translate(-50%,-50%) rotate('+angle+'deg)';
   }
 
   function beginScroll(){
@@ -1964,9 +1963,10 @@ accessForm.addEventListener('submit',event=>{
   }
 
   function follow(route,progress){
-   const top=route.card.getBoundingClientRect().top+window.scrollY;
+   const top=route.panel.getBoundingClientRect().top+window.scrollY;
    const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--portfolio-header-height'))||74;
-   const target=Math.max(0,top-header-guide.offsetHeight-22);
+   const landingLine=Math.max(window.innerHeight*.49,header+guide.offsetHeight+radius*2+24);
+   const target=Math.max(0,top-landingLine);
    const fraction=Math.min(1,Math.max(0,(progress-scrollStartProgress)/Math.max(.12,route.points[route.hits[0]][0]-scrollStartProgress)));
    window.scrollTo({top:mix(scrollStart,target,reducedMotion.matches?1:ease(fraction)),behavior:'instant'});
   }
@@ -1979,8 +1979,8 @@ accessForm.addEventListener('submit',event=>{
    if(!reducedMotion.matches) follow(route,progress);
    while(hitIndex<route.hits.length && progress>=route.points[route.hits[hitIndex]][0]){
     if(reducedMotion.matches) follow(route,progress);
-    setLightsOut(true);
-    highlight(route.card);
+    lightPanel(route.panel);
+    highlight(route.panel);
     status.textContent=route.heading.textContent;
     impactSound(hitIndex>0);
     hitIndex++;
@@ -2027,7 +2027,8 @@ accessForm.addEventListener('submit',event=>{
    unlockSound();
    if(mode==='idle'){
     const box=launchSphere.getBoundingClientRect();
-    startPosition={x:box.left+box.width/2,y:box.top+window.scrollY+box.height/2};
+    radius=box.width/2;
+    startPosition={x:box.left+radius,y:box.top+window.scrollY+box.height/2};
    }
    mode='playing';
    previousTime=null;
@@ -2057,7 +2058,7 @@ accessForm.addEventListener('submit',event=>{
    const lastHit=route.hits.at(-1);
    elapsed=route.duration*route.points[lastHit][0];
    hitIndex=route.hits.length;
-   highlight(route.card);
+   highlight(route.panel);
    status.textContent=route.heading.textContent;
    scrollStart=window.scrollY;
    scrollStartProgress=0;
@@ -2080,6 +2081,7 @@ accessForm.addEventListener('submit',event=>{
   }
   window.addEventListener('scroll',keepPosition,{passive:true});
   window.addEventListener('resize',keepPosition);
+  renderControls();
   guide.hidden=false;
  }
 
@@ -2101,17 +2103,7 @@ accessForm.addEventListener('submit',event=>{
  }
 
  const impactSection=document.getElementById('indicadores-resultados');
- const guideLights=document.getElementById('billiard-lights');
- guideLights.prepend(lightButton.querySelector('svg').cloneNode(true));
- const resultPanels=[{panel:result,button:lightButton,onToggle:lightsOut=>{if(lightsOut) setHighlight(true);}}];
- let sectionLightsOut=false;
- function setResultLights(lightsOut){
-  sectionLightsOut=lightsOut;
-  impactSection.classList.toggle('is-guide-dark',lightsOut);
-  reflectLights(guideLights,lightsOut);
-  for(const {panel,button,onToggle} of resultPanels) setPanelLights(button,panel,lightsOut,onToggle);
- }
- guideLights.addEventListener('click',()=>setResultLights(!sectionLightsOut));
+ const resultPanels=new Map([[result,{button:lightButton,onToggle:lightsOut=>{if(lightsOut) setHighlight(true);}}]]);
  impactSection.querySelectorAll('[data-result-lights]').forEach(panel=>{
   const actions=document.createElement('div');
   actions.className='result-light-actions';
@@ -2120,15 +2112,17 @@ accessForm.addEventListener('submit',event=>{
   button.setAttribute('aria-controls',panel.id);
   actions.append(button);
   panel.prepend(actions);
-  resultPanels.push({panel,button});
+  resultPanels.set(panel,{button});
  });
- for(const {panel,button,onToggle} of resultPanels){
+ for(const [panel,{button,onToggle}] of resultPanels){
   button.addEventListener('click',()=>{
-   if(sectionLightsOut) setResultLights(false);
-   else setPanelLights(button,panel,!panel.classList.contains('is-lights-out'),onToggle);
+   setPanelLights(button,panel,!panel.classList.contains('is-lights-out'),onToggle);
   });
  }
- initBilliardGuide(impactSection,setResultLights);
+ initBilliardGuide(impactSection,panel=>{
+  const {button,onToggle}=resultPanels.get(panel);
+  setPanelLights(button,panel,true,onToggle);
+ });
  document.querySelectorAll('#destaques .feature-card').forEach(card=>{
   const cover=card.firstElementChild;
   const button=lightButton.cloneNode(true);
