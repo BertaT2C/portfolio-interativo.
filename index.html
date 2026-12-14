@@ -1973,12 +1973,11 @@ accessForm.addEventListener('submit',event=>{
 
   function tick(time){
    const route=routes[step];
-   if(previousTime!==null) elapsed=Math.min(route.duration,elapsed+Math.min(48,time-previousTime));
+   if(previousTime!==null) elapsed=Math.min(route.duration,elapsed+time-previousTime);
    previousTime=time;
    const progress=elapsed/route.duration;
    if(!reducedMotion.matches) follow(route,progress);
-   const hit=route.points[route.hits[hitIndex]];
-   if(hit && progress>=hit[0]){
+   while(hitIndex<route.hits.length && progress>=route.points[route.hits[hitIndex]][0]){
     if(reducedMotion.matches) follow(route,progress);
     setLightsOut(true);
     highlight(route.card);
