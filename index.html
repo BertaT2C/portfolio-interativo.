@@ -904,7 +904,57 @@ html{scroll-padding-top:var(--portfolio-header-height,74px)}
 .sx-dialog{margin:auto auto 0;width:100%;max-width:none;border-radius:18px 18px 0 0;padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .sx-dialog .sx-btn{width:100%}
 }
-</style></head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#inicio" aria-current="location">Sobre</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
+</style>
+<style id="billiard-guide-styles">
+.billiard-guide[hidden],.billiard-guide [hidden],.billiard-flight[hidden]{display:none}
+.billiard-guide{
+ position:sticky;top:calc(var(--portfolio-header-height,74px) + 6px);z-index:12;
+ display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;width:fit-content;max-width:100%;
+ margin:0 0 22px;padding:5px 7px;border:1px solid var(--line);border-radius:16px;
+ background:var(--paper);color:var(--ink);box-shadow:0 4px 16px #0b201b24
+}
+.billiard-guide button{font:inherit;color:inherit;cursor:pointer}
+.billiard-launch{
+ display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 5px;
+ background:none;border:0;font-weight:700!important;text-align:left
+}
+.billiard-controls{display:flex;align-items:center;gap:2px}
+.billiard-controls button{
+ min-height:44px;padding:3px 8px;border:0;border-radius:8px;background:none;font-size:.8rem
+}
+.billiard-controls button:hover:not(:disabled){background:#758b792a}
+.billiard-controls button:disabled{opacity:.5;cursor:default}
+.billiard-sphere{
+ display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;
+ background:radial-gradient(circle at 30% 23%,#fff7c4 0%,#ebc266 26%,#a36618 65%,#472b13 91%);
+ box-shadow:inset 0 -2px 5px #361c15b5,0 4px 7px #0b161b5e;
+}
+.billiard-sphere::after{
+ content:"8";display:grid;place-items:center;width:45%;height:45%;border-radius:50%;
+ background:#fff7df;color:#281c16;font:800 13px/1 Georgia,serif
+}
+.billiard-flight{position:fixed;top:0;left:0;z-index:13;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;will-change:transform}
+.billiard-flight .billiard-sphere{width:34px;height:34px}
+.impact-section.is-guide-dark{
+ background:#101b19;color:#edf4eb;border-radius:20px
+}
+.impact-section.is-guide-dark :is(.impact-heading .eyebrow,.editorial-title){color:#edf4eb}
+.impact-section.is-guide-dark .impact-project-grid > article{background:#192925;color:#edf4eb;border-color:#3a5048}
+.impact-section.is-guide-dark .impact-project-grid > article :is(h3,.fiscal-context,.impact-tag,.impact-card-kicker,.impact-project-lead,.impact-contribution span,.impact-contribution p,.fiscal-selector label,.fiscal-gain-toggle,.oracle-integration span){color:#edf4eb}
+.impact-section.is-guide-dark .billiard-guide{background:#192925;color:#edf4eb;border-color:#3a5048}
+.impact-project-grid > article.is-guide-current{
+ outline:2px solid #e3c572;outline-offset:-2px;box-shadow:0 0 20px #b689414d
+}
+.impact-project-grid > .executive-panel.is-guide-current{
+ outline-color:#78e9a7;box-shadow:0 0 25px #5cdc9d66
+}
+@media(max-width:480px){
+ .billiard-guide{column-gap:4px}
+ .billiard-launch{font-size:.85rem!important}
+ .billiard-controls button{padding-inline:6px}
+}
+</style>
+</head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#inicio" aria-current="location">Sobre</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo soluções.</em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
     <div class="orbit-ring" aria-hidden="true"></div>
@@ -1018,7 +1068,21 @@ html{scroll-padding-top:var(--portfolio-header-height,74px)}
 </section>
 <section class="impact-section" id="indicadores-resultados" aria-labelledby="impact-title">
   <div class="impact-heading"><p class="eyebrow">RESULTADOS · TRANSFORMAÇÃO DIGITAL</p><h2 class="editorial-title" id="impact-title">Da mudança operacional ao resultado mensurável.</h2></div>
-  <div class="impact-project-grid">
+  <div class="billiard-guide" role="group" aria-label="Bola de Bilhar Guia" hidden>
+    <button type="button" class="billiard-launch" id="billiard-launch" aria-controls="impact-tour-cards">
+      <span class="billiard-sphere" aria-hidden="true"></span><span id="billiard-label">Clique e veja o que acontece</span>
+    </button>
+    <div class="billiard-controls" id="billiard-controls" hidden>
+      <button type="button" id="billiard-stop">Parar</button>
+      <button type="button" id="billiard-back" disabled>Voltar</button>
+    </div>
+    <button type="button" class="panel-light-toggle" id="billiard-lights" aria-controls="impact-tour-cards" aria-pressed="false">
+      <span class="panel-light-label">Apagar luzes</span>
+    </button>
+    <span class="icon-control-label" id="billiard-status" role="status"></span>
+  </div>
+  <button type="button" class="billiard-flight" tabindex="-1" aria-label="Pausar bola guia" hidden><span class="billiard-sphere" aria-hidden="true"></span></button>
+  <div class="impact-project-grid" id="impact-tour-cards">
     <article class="executive-panel" aria-labelledby="fiscal-title">
       <div class="executive-panel-head"><span class="impact-tag">AUTOMAÇÃO DE PROCESSOS · GESTÃO DA MUDANÇA</span><h3 id="fiscal-title">Robotização do processo de notas fiscais</h3><p class="fiscal-context">Comparativo de janeiro a junho. A automação entrou em operação no fim de maio.</p></div>
       <div class="fiscal-dashboard">
@@ -1781,28 +1845,291 @@ accessForm.addEventListener('submit',event=>{
  gainButton.addEventListener('click',()=>{
   setHighlight(!result.classList.contains('is-gain-highlighted'));
  });
- function bindLights(button,panel,onToggle){
+ function initBilliardGuide(section, setLightsOut){
+  const guide=section.querySelector('.billiard-guide');
+  const ball=section.querySelector('.billiard-flight');
+  const launch=document.getElementById('billiard-launch');
+  const launchSphere=launch.querySelector('.billiard-sphere');
+  const label=document.getElementById('billiard-label');
+  const controls=document.getElementById('billiard-controls');
+  const back=document.getElementById('billiard-back');
+  const status=document.getElementById('billiard-status');
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  // Each waypoint specifies time, horizontal and vertical position, then the arc height.
+  const routes=[
+   {title:'fiscal-title',duration:1550,points:[[.64,.22,42,38],[.83,.32,24,28],[1,.43,48,8]],hits:[0]},
+   {title:'channel-title',duration:2130,points:[[.5,.24,42,34],[.64,.32,24,24],[.73,.39,42,6],[1,.73,77,0]],hits:[0,2]},
+   {title:'oracle-impact-title',duration:1650,points:[[.24,.21,0,21],[.73,.32,44,0],[1,.46,34,26]],hits:[1]},
+   {title:'audit-impact-title',duration:2100,points:[[.25,.24,-9,38],[.78,.42,44,8],[1,.52,35,23]],hits:[1]},
+   {title:'rpa-transferencias-title',duration:1920,points:[[.58,.64,28,16],[.76,.47,20,7],[1,.57,48,6]],hits:[2]}
+  ];
+  for(const route of routes){
+   route.heading=document.getElementById(route.title);
+   route.card=route.heading.closest('article');
+  }
+  let audio, noise, activeCard, startPosition, frame=0, previousTime=null, step=0, elapsed=0;
+  let hitIndex=0, mode='idle', scrollStart=0, scrollStartProgress=0;
+
+  function unlockSound(){
+   try{
+    const Audio=window.AudioContext || window.webkitAudioContext;
+    if(!Audio) return;
+    if(!audio){
+     audio=new Audio();
+     noise=audio.createBuffer(1,Math.ceil(audio.sampleRate*.024),audio.sampleRate);
+     const samples=noise.getChannelData(0);
+     for(let i=0;i<samples.length;i++) samples[i]=(Math.random()*2-1)*Math.exp(-i/samples.length*8);
+    }
+    if(audio.state==='suspended') audio.resume().catch(()=>{});
+   }catch{}
+  }
+
+  function impactSound(doubleTap){
+   if(audio?.state!=='running' || !noise) return;
+   const now=audio.currentTime;
+   const transient=audio.createBufferSource();
+   const filter=audio.createBiquadFilter();
+   const tone=audio.createOscillator();
+   const volume=audio.createGain();
+   const toneVolume=audio.createGain();
+   transient.buffer=noise;
+   filter.type='bandpass';
+   filter.frequency.value=1560;
+   filter.Q.value=.65;
+   volume.gain.value=doubleTap ? .31 : .4;
+   transient.connect(filter).connect(volume);
+   tone.frequency.setValueAtTime(doubleTap?960:780,now);
+   tone.frequency.exponentialRampToValueAtTime(420,now+.017);
+   toneVolume.gain.setValueAtTime(.38,now);
+   toneVolume.gain.exponentialRampToValueAtTime(.001,now+.045);
+   tone.connect(toneVolume).connect(volume);
+   volume.connect(audio.destination);
+   tone.onended=()=>volume.disconnect();
+   transient.start(now);
+   tone.start(now);
+   tone.stop(now+.048);
+  }
+
+  function highlight(card){
+   if(activeCard===card) return;
+   activeCard?.classList.remove('is-guide-current');
+   card?.classList.add('is-guide-current');
+   activeCard=card;
+  }
+
+  function renderControls(){
+   controls.hidden=mode==='idle';
+   ball.hidden=mode==='idle';
+   back.disabled=step===0 && hitIndex===0;
+   ball.setAttribute('aria-label',mode==='playing'?'Pausar bola guia':mode==='finished'?'Repetir percurso':'Continuar bola guia');
+   label.textContent={
+    idle:'Clique e veja o que acontece',playing:'Pausar bola guia',
+    paused:'Continuar bola guia',finished:'Repetir percurso'
+   }[mode];
+  }
+
+  function point(card,waypoint){
+   const box=card.getBoundingClientRect();
+   return {x:box.left+box.width*waypoint[1],y:box.top+window.scrollY+waypoint[2]};
+  }
+
+  function origin(){
+   if(step>0){
+    const previous=routes[step-1];
+    return point(previous.card,previous.points.at(-1));
+   }
+   return startPosition;
+  }
+
+  const mix=(from,to,amount)=>from+(to-from)*amount;
+  const ease=t=>t*t*(3-2*t);
+
+  function draw(progress){
+   const route=routes[Math.min(step,routes.length-1)];
+   const next=route.points.findIndex(point=>progress<=point[0]);
+   const end=route.points[next];
+   const start=next?route.points[next-1]:null;
+   const from=start?point(route.card,start):origin();
+   const to=point(route.card,end);
+   const t=Math.max(0,(progress-(start?.[0]??0))/(end[0]-(start?.[0]??0)));
+   const x=mix(from.x,to.x,t);
+   const y=mix(from.y,to.y,t)-Math.sin(t*Math.PI)*end[3];
+   const angle=reducedMotion.matches?0:(step+progress)*250;
+   ball.style.transform='translate3d('+(x-17)+'px,'+(y-window.scrollY-17)+'px,0) rotate('+angle+'deg)';
+  }
+
+  function beginScroll(){
+   scrollStart=window.scrollY;
+   scrollStartProgress=elapsed/routes[step].duration;
+  }
+
+  function follow(route,progress){
+   const top=route.card.getBoundingClientRect().top+window.scrollY;
+   const header=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--portfolio-header-height'))||74;
+   const target=Math.max(0,top-header-guide.offsetHeight-22);
+   const fraction=Math.min(1,Math.max(0,(progress-scrollStartProgress)/Math.max(.12,route.points[route.hits[0]][0]-scrollStartProgress)));
+   window.scrollTo({top:mix(scrollStart,target,reducedMotion.matches?1:ease(fraction)),behavior:'instant'});
+  }
+
+  function tick(time){
+   const route=routes[step];
+   if(previousTime!==null) elapsed=Math.min(route.duration,elapsed+Math.min(48,time-previousTime));
+   previousTime=time;
+   const progress=elapsed/route.duration;
+   if(!reducedMotion.matches) follow(route,progress);
+   const hit=route.points[route.hits[hitIndex]];
+   if(hit && progress>=hit[0]){
+    if(reducedMotion.matches) follow(route,progress);
+    setLightsOut(true);
+    highlight(route.card);
+    status.textContent=route.heading.textContent;
+    impactSound(hitIndex>0);
+    hitIndex++;
+    back.disabled=false;
+   }
+   if(!reducedMotion.matches || hitIndex>0) draw(reducedMotion.matches?route.points[route.hits[hitIndex-1]][0]:progress);
+   if(progress===1){
+    if(step===routes.length-1){
+     mode='finished';
+     frame=0;
+     renderControls();
+     return;
+    }
+    step++;
+    elapsed=0;
+    hitIndex=0;
+    beginScroll();
+   }
+   frame=requestAnimationFrame(tick);
+  }
+
+  function pause(){
+   cancelAnimationFrame(frame);
+   frame=0;
+   mode='paused';
+   renderControls();
+  }
+
+  function reset(){
+   cancelAnimationFrame(frame);
+   frame=step=elapsed=hitIndex=0;
+   mode='idle';
+   highlight(null);
+   status.textContent='';
+   renderControls();
+  }
+
+  function togglePlayback(){
+   if(mode==='playing'){
+    pause();
+    return;
+   }
+   if(mode==='finished') reset();
+   unlockSound();
+   if(mode==='idle'){
+    const box=launchSphere.getBoundingClientRect();
+    startPosition={x:box.left+box.width/2,y:box.top+window.scrollY+box.height/2};
+   }
+   mode='playing';
+   previousTime=null;
+   renderControls();
+   beginScroll();
+   draw(elapsed/routes[step].duration);
+   frame=requestAnimationFrame(tick);
+  }
+  launch.addEventListener('click',togglePlayback);
+  ball.addEventListener('click',togglePlayback);
+  document.getElementById('billiard-stop').addEventListener('click',()=>{
+   reset();
+   launch.focus({preventScroll:true});
+   section.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'start'});
+  });
+  back.addEventListener('click',()=>{
+   pause();
+   const previous=step-1;
+   if(previous<0){
+    reset();
+    launch.focus({preventScroll:true});
+    section.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'start'});
+    return;
+   }
+   step=previous;
+   const route=routes[step];
+   const lastHit=route.hits.at(-1);
+   elapsed=route.duration*route.points[lastHit][0];
+   hitIndex=route.hits.length;
+   highlight(route.card);
+   status.textContent=route.heading.textContent;
+   scrollStart=window.scrollY;
+   scrollStartProgress=0;
+   follow(route,1);
+   draw(elapsed/route.duration);
+   renderControls();
+  });
+  window.addEventListener('wheel',()=>{if(mode==='playing') pause();},{passive:true});
+  let touchStart;
+  window.addEventListener('touchstart',event=>{touchStart=event.touches[0]?.clientY;},{passive:true});
+  window.addEventListener('touchmove',event=>{
+   if(mode==='playing' && Math.abs(event.touches[0]?.clientY-touchStart)>12) pause();
+  },{passive:true});
+  function keepPosition(){
+   if(mode==='paused'||mode==='finished'){
+    const route=routes[step];
+    const progress=reducedMotion.matches?(route.points[route.hits[hitIndex-1]]?.[0]??0):elapsed/route.duration;
+    draw(progress);
+   }
+  }
+  window.addEventListener('scroll',keepPosition,{passive:true});
+  window.addEventListener('resize',keepPosition);
+  guide.hidden=false;
+ }
+
+ function reflectLights(button,lightsOut){
   const label=button.querySelector('.panel-light-label');
+  button.setAttribute('aria-pressed',String(lightsOut));
+  label.textContent=lightsOut?'Acender luzes':'Apagar luzes';
+  button.title=label.textContent;
+ }
+ function setPanelLights(button,panel,lightsOut,onToggle){
+  panel.classList.toggle('is-lights-out',lightsOut);
+  reflectLights(button,lightsOut);
+  onToggle?.(lightsOut);
+ }
+ function bindLights(button,panel){
   button.addEventListener('click',()=>{
-   const lightsOut=panel.classList.toggle('is-lights-out');
-   button.setAttribute('aria-pressed',String(lightsOut));
-   label.textContent=lightsOut?'Acender luzes':'Apagar luzes';
-   button.title=label.textContent;
-   onToggle?.(lightsOut);
+   setPanelLights(button,panel,!panel.classList.contains('is-lights-out'));
   });
  }
 
- bindLights(lightButton,result,lightsOut=>{if(lightsOut) setHighlight(true);});
- document.querySelectorAll('#indicadores-resultados [data-result-lights]').forEach(panel=>{
+ const impactSection=document.getElementById('indicadores-resultados');
+ const guideLights=document.getElementById('billiard-lights');
+ guideLights.prepend(lightButton.querySelector('svg').cloneNode(true));
+ const resultPanels=[{panel:result,button:lightButton,onToggle:lightsOut=>{if(lightsOut) setHighlight(true);}}];
+ let sectionLightsOut=false;
+ function setResultLights(lightsOut){
+  sectionLightsOut=lightsOut;
+  impactSection.classList.toggle('is-guide-dark',lightsOut);
+  reflectLights(guideLights,lightsOut);
+  for(const {panel,button,onToggle} of resultPanels) setPanelLights(button,panel,lightsOut,onToggle);
+ }
+ guideLights.addEventListener('click',()=>setResultLights(!sectionLightsOut));
+ impactSection.querySelectorAll('[data-result-lights]').forEach(panel=>{
   const actions=document.createElement('div');
   actions.className='result-light-actions';
   const button=lightButton.cloneNode(true);
   button.removeAttribute('id');
   button.setAttribute('aria-controls',panel.id);
-  bindLights(button,panel);
   actions.append(button);
   panel.prepend(actions);
+  resultPanels.push({panel,button});
  });
+ for(const {panel,button,onToggle} of resultPanels){
+  button.addEventListener('click',()=>{
+   if(sectionLightsOut) setResultLights(false);
+   else setPanelLights(button,panel,!panel.classList.contains('is-lights-out'),onToggle);
+  });
+ }
+ initBilliardGuide(impactSection,setResultLights);
  document.querySelectorAll('#destaques .feature-card').forEach(card=>{
   const cover=card.firstElementChild;
   const button=lightButton.cloneNode(true);
