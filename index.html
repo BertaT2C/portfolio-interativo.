@@ -1842,7 +1842,7 @@ accessForm.addEventListener('submit',event=>{
  gainButton.addEventListener('click',()=>{
   setHighlight(!result.classList.contains('is-gain-highlighted'));
  });
- function initBilliardGuide(section, lightPanel){
+ function initBilliardGuide(section, togglePanelLights){
   const guide=section.querySelector('.billiard-guide');
   const ball=section.querySelector('.billiard-flight');
   const launch=document.getElementById('billiard-launch');
@@ -2016,7 +2016,7 @@ accessForm.addEventListener('submit',event=>{
    if(!reducedMotion.matches) follow(route,progress);
    while(hitIndex<route.hits.length && progress>=route.points[route.hits[hitIndex]][0]){
     if(reducedMotion.matches) follow(route,progress);
-    lightPanel(route.panel);
+    if(hitIndex===0) togglePanelLights(route.panel);
     highlight(route.panel);
     status.textContent=route.heading.textContent;
     impactSound(hitIndex>0);
@@ -2154,15 +2154,14 @@ accessForm.addEventListener('submit',event=>{
   panel.prepend(actions);
   resultPanels.set(panel,{button});
  });
- for(const [panel,{button,onToggle}] of resultPanels){
-  button.addEventListener('click',()=>{
-   setPanelLights(button,panel,!panel.classList.contains('is-lights-out'),onToggle);
-  });
- }
- initBilliardGuide(impactSection,panel=>{
+ function toggleResultPanelLights(panel){
   const {button,onToggle}=resultPanels.get(panel);
-  setPanelLights(button,panel,true,onToggle);
- });
+  setPanelLights(button,panel,!panel.classList.contains('is-lights-out'),onToggle);
+ }
+ for(const [panel,{button}] of resultPanels){
+  button.addEventListener('click',()=>toggleResultPanelLights(panel));
+ }
+ initBilliardGuide(impactSection,toggleResultPanelLights);
  document.querySelectorAll('#destaques .feature-card').forEach(card=>{
   const cover=card.firstElementChild;
   const button=lightButton.cloneNode(true);
