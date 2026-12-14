@@ -957,6 +957,93 @@ html{scroll-padding-top:var(--portfolio-header-height,74px)}
  .billiard-controls button{padding-inline:6px}
 }
 </style>
+<style id="portfolio-reading-scale">
+:root{
+ --portfolio-section-title:clamp(2.25rem,4vw,3.625rem);
+ --portfolio-card-title:clamp(1.5rem,2.2vw,2.125rem);
+ --portfolio-copy:clamp(1.0625rem,1.4vw,1.25rem);
+ --portfolio-caption:clamp(.875rem,1.12vw,1rem);
+ --portfolio-label:clamp(.75rem,1vw,.875rem);
+ --portfolio-card-padding:clamp(1.125rem,2.2vw,1.875rem);
+}
+main :is(.editorial-title,#projects-title,#career-numbers-title,#help-title,#contact-title){
+ font-size:var(--portfolio-section-title);line-height:1.12
+}
+main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
+.hero-copy .hero-cta a,.orbit-toggle{font-size:var(--portfolio-copy)}
+.hero-orbit{width:min(100%,33rem)}
+.orbit-stage .hero-photo{max-width:27rem}
+.career-numbers li span{font-size:var(--portfolio-copy)}
+#projetos .section-top p,.gmo-integrated .gmo-lead,#contato .contact-intro p:not(.eyebrow){
+ font-size:var(--portfolio-copy);line-height:1.6
+}
+#grid .card-bottom,.feature-copy,.help-grid .help-stage:not(.media-stage){padding:var(--portfolio-card-padding)}
+#grid .card-bottom h3,.feature-copy h3,.help-grid h3{
+ font-size:var(--portfolio-card-title);line-height:1.2
+}
+#grid .card-bottom p,.feature-copy p,.feature-copy details p,.help-grid .help-stage p{
+ font-size:var(--portfolio-copy);line-height:1.55
+}
+#grid .card-bottom .tag,.feature-tag,.help-grid .help-number,
+.impact-project-grid :is(.impact-tag,.impact-card-kicker,.impact-contribution>span){
+ font-size:var(--portfolio-label)
+}
+.feature-copy summary,.help-grid .help-open,.help-grid .help-controls button,
+.help-grid .slide-count,.help-grid :is(.visual-steps span,.evidence-board span,.evidence-board b){
+ font-size:var(--portfolio-caption)
+}
+.help-grid .help-controls button{min-height:40px}
+.help-grid .help-stage{min-height:clamp(21rem,30vw,27rem)}
+.help-grid .media-caption strong{font-size:var(--portfolio-copy)}
+.help-grid .media-caption small,.help-gallery .media-caption small{font-size:var(--portfolio-caption)}
+.impact-project-grid :is(.impact-lead,.impact-project-lead,.fiscal-context,.impact-contribution p),
+.impact-project-grid :is(.oracle-stage-detail p,.oracle-integration),.impact-project-grid .channel-impact b{
+ font-size:var(--portfolio-copy);line-height:1.55
+}
+.impact-project-grid .channel-impact small,.impact-project-grid .audit-view-tabs button,
+.fiscal-result .fiscal-axis,.fiscal-result .fiscal-column>span{font-size:var(--portfolio-caption)}
+.fiscal-selector label,.impact-select{font-size:var(--portfolio-copy)}
+.fiscal-result .impact-note{font-size:var(--portfolio-caption)!important}
+.fiscal-column{height:clamp(11.5rem,16vw,15rem)}
+.fiscal-bar{width:min(72%,7.5rem)}
+#habilidades .sx-option>button,#habilidades .sx-list summary{font-size:var(--portfolio-copy)}
+#habilidades :is(.sx-option>p,.sx-legend,.sx-motion,.sx-hint){font-size:var(--portfolio-caption)}
+#habilidades .sx-legend{grid-template-columns:repeat(3,minmax(0,max-content))}
+.sx-panel-actions > :is(.sx-interact,.sx-sound,.panel-light-toggle){
+ width:44px;flex-basis:44px;min-height:44px
+}
+.gmo-phases strong{font-size:clamp(1.125rem,1.6vw,1.5rem);overflow-wrap:anywhere}
+.gmo-phases button span,.gmo-phases small{font-size:var(--portfolio-caption)}
+.contact-section .contact-options a{font-size:var(--portfolio-copy);overflow-wrap:anywhere}
+.footer,.footer .portfolio-service{font-size:var(--portfolio-caption)}
+#destaques #telas-whatsapp .chat-phone{width:min(96%,23rem)}
+#telas-whatsapp :is(.bubble,.chat-top,.chat-options-label,#chat-demo-input){
+ font-size:var(--portfolio-caption)
+}
+#destaques :is(#open-audit,#open-import) .audit-cover-copy strong{font-size:var(--portfolio-card-title)}
+#destaques :is(#open-audit,#open-import) .audit-cover-copy small,
+#destaques .import-cover-stage>span{font-size:var(--portfolio-caption)}
+#destaques #open-audit .audit-cover-kicker{font-size:var(--portfolio-label)}
+#destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv) .video-play{font-size:var(--portfolio-caption)}
+#destaques #open-pdv .pdv-maquette{max-width:min(100%,34rem)}
+@media(min-width:761px){
+ #destaques :is(#open-import,#open-pdv){aspect-ratio:auto;min-height:clamp(24rem,33vw,29rem)}
+ #destaques #open-audit .audit-illustration{height:clamp(11rem,17vw,15rem)}
+ #destaques #open-audit :is(.gear-one,.gear-two){scale:1.15}
+}
+@media(max-width:760px){
+ .hero-orbit{width:min(100%,24rem)}
+ #destaques :is(.featured-pair,.featured-grid) :is(#open-import,#open-pdv){aspect-ratio:auto;min-height:clamp(14rem,72vw,23rem)}
+ #destaques #open-audit .audit-illustration{height:11rem}
+ #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv) .video-play{width:auto}
+ #destaques :is(#telas-whatsapp,#open-audit,#open-import,#open-pdv) .video-play svg{width:44px;height:44px}
+}
+@media(max-width:420px){
+ .hero-copy .hero-cta{flex-wrap:wrap}
+ .hero-copy .hero-cta a{flex:1 1 auto}
+ .help-grid .evidence-board{grid-template-columns:repeat(auto-fit,minmax(7rem,1fr))}
+}
+</style>
 </head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#inicio" aria-current="location">Sobre</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo soluções.</em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
@@ -2580,7 +2667,7 @@ accessForm.addEventListener('submit',event=>{
   // ---------- desenho ----------
   function label(text, x, y, r) {
     const words = text.split(' ');
-    let fs = Math.min(19, r * .33);
+    let fs = Math.min(22, r * .36);
     ctx.font = `700 ${fs}px Inter, Arial, sans-serif`;
     const width = (line) => ctx.measureText(line).width;
     const maxWidth = r * 1.64;
