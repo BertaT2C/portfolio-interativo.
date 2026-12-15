@@ -1175,6 +1175,14 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  position:absolute;transform:translate(-50%,-50%);font:normal clamp(13px,2.3vw,28px)/1 Georgia,serif;
  color:#ffdc7b;text-shadow:0 0 4px #604109,0 0 9px #ffcd68;
 }
+@media(prefers-reduced-motion:no-preference) {
+ .personal-story-star-layer i {animation:personal-photo-twinkle 2.6s ease-in-out infinite both;}
+}
+@keyframes personal-photo-twinkle {
+ 0%,100% {opacity:0;scale:.72;}
+ 46% {opacity:1;scale:1;}
+ 62% {opacity:.8;scale:1;}
+}
 .personal-story-star-layer i:nth-child(3n) {color:#fff4ca;font-size:clamp(10px,1.5vw,19px);}
 @media(prefers-reduced-motion:reduce) {
  .personal-story-stars i {animation:none;}
@@ -1464,7 +1472,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
   <div class="personal-story-copy">
     <div class="personal-story-intro">
       <p class="personal-story-kicker">SOBRE MIM · FORA DAS TELAS</p>
-      <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista! <button class="personal-story-stars" type="button" aria-label="Acender estrelas ao redor da foto"><i aria-hidden="true">✨</i></button></span></h2>
+      <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista! <button class="personal-story-stars" type="button" aria-label="Estrelas ao redor da foto" aria-pressed="false"><i aria-hidden="true">✨</i></button></span></h2>
     </div>
     <div class="personal-story-note">
       <button class="personal-story-pin" type="button" aria-label="Pendurar o papel pelo canto" aria-pressed="false"></button>
@@ -3434,34 +3442,24 @@ accessForm.addEventListener('submit',event=>{
  layer.className = 'personal-story-star-layer';
  layer.setAttribute('aria-hidden','true');
  photo.append(layer);
- const motion = matchMedia('(prefers-reduced-motion: reduce)');
  const points = [[7,3],[24,2],[41,3],[61,2],[80,3],[94,7],[98,21],[97,40],
   [98,59],[97,78],[94,93],[76,98],[55,97],[32,98],[12,97],[4,86],[2,66],[3,47],[2,26],[5,11]];
- let clearTimer;
  button.addEventListener('click', () => {
-  clearTimeout(clearTimer);
+  const active = button.getAttribute('aria-pressed') === 'true';
+  button.setAttribute('aria-pressed', String(!active));
+  if (active) {
+   layer.replaceChildren();
+   return;
+  }
   const stars = points.map(([x,y],index) => {
    const star = document.createElement('i');
    star.textContent = index % 3 === 0 ? '✧' : '✦';
    star.style.left = x + '%';
    star.style.top = y + '%';
+   star.style.animationDelay = (index % 7) * 125 + 'ms';
    return star;
   });
   layer.replaceChildren(...stars);
-  if (!motion.matches) {
-   stars.forEach((star,index) => {
-    const [x,y] = points[index];
-    const driftX = (x - 50) * .20;
-    const driftY = (y - 50) * .20;
-    star.animate([
-     {opacity:0,translate:'0 0',scale:.45},
-     {opacity:1,scale:1,offset:.24},
-     {opacity:1,scale:1,offset:.63},
-     {opacity:0,translate:driftX+'px '+driftY+'px',scale:.65},
-    ],{duration:1850,delay:(index % 7)*60,easing:'ease-out',fill:'both'});
-   });
-  }
-  clearTimer = setTimeout(() => layer.replaceChildren(),2400);
  });
 })();
 </script>
