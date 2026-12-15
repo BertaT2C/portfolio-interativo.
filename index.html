@@ -1343,16 +1343,6 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 
   <details class="sx-list"><summary>Ver habilidades em lista</summary><ul id="sx-sr"></ul></details>
 
-  <dialog id="skill-dialog" class="skill-dialog sx-dialog" aria-labelledby="skill-dialog-title">
-    <p id="skill-dialog-category" class="sx-category-tag"></p>
-    <h3 id="skill-dialog-title"></h3>
-    <p id="skill-dialog-description"></p>
-    <div class="sx-detail-impact">
-      <strong>Impacto na prática</strong>
-      <p id="skill-dialog-impact"></p>
-    </div>
-    <form method="dialog"><button type="submit" class="sx-btn" autofocus>Fechar</button></form>
-  </dialog>
 
 </section>
 <section class="impact-section" id="indicadores-resultados" aria-labelledby="impact-title">
@@ -2816,7 +2806,7 @@ accessForm.addEventListener('submit',event=>{
 
   const $ = (id) => document.getElementById(id);
   const stage = $('sx-stage'), canvas = $('sx-canvas'), ctx = canvas.getContext('2d');
-  const dialog = $('skill-dialog'), hint = $('sx-hint');
+  const hint = $('sx-hint');
   const section = stage.closest('section');
   const panel = $('sx-panel'), glowButton = $('sx-glow');
   let glowEnabled = false;
@@ -2850,15 +2840,6 @@ accessForm.addEventListener('submit',event=>{
   let visible = true, frameId = 0, pointer = null;
 
   // ---------- interface ----------
-  function open(n) {
-    $('skill-dialog-title').textContent = n.name;
-    $('skill-dialog-description').textContent = n.desc;
-    const category = $('skill-dialog-category');
-    category.textContent = CATEGORIES[n.category].name;
-    category.className = 'sx-category-tag sx-category-' + n.category;
-    $('skill-dialog-impact').textContent = n.impact;
-    dialog.showModal();
-  }
   const soundButton = $('sx-sound');
   const Audio = window.AudioContext || window.webkitAudioContext;
   const impactVolume = .90;
@@ -2934,10 +2915,10 @@ accessForm.addEventListener('submit',event=>{
     interaction.title = st.active ? 'Parar interação' : 'Iniciar interação';
     $('sx-interact-label').textContent = interaction.title;
     hint.textContent = !st.active
-      ? 'Deslize para rolar a página ou toque em uma esfera para ler os detalhes.'
+      ? 'Use Física ou Arrastar para interagir com as esferas.'
       : st.mode === 'grid'
-        ? 'Arraste para reorganizar ou toque em uma esfera para ver os detalhes.'
-        : 'Arraste e solte uma esfera para lançá-la ou toque para ver os detalhes.';
+        ? 'Arraste as esferas para reorganizá-las.'
+        : 'Arraste e solte uma esfera para lançá-la.';
   }
 
   function selectInteraction(mode) {
@@ -2964,13 +2945,12 @@ accessForm.addEventListener('submit',event=>{
     $('sx-glow-label').textContent = glowButton.title;
   });
   $('sx-speed').addEventListener('input', (e) => { st.speed = parseFloat(e.target.value); $('sx-speed-out').textContent = st.speed.toFixed(1) + 'x'; });
-  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 
-  // lista invisível para teclado e leitor de tela
-  $('sx-sr').append(...nodes.map((n) => {
-    const li = document.createElement('li'), b = document.createElement('button');
-    b.type = 'button'; b.className = 'sx-btn'; b.textContent = n.name; b.addEventListener('click', () => open(n));
-    li.append(b); return li;
+  // Lista de nomes disponível como alternativa ao canvas.
+  $('sx-sr').append(...nodes.map(({name}) => {
+    const item = document.createElement('li');
+    item.textContent = name;
+    return item;
   }));
 
   // ---------- ponteiro (mouse e toque) ----------
@@ -3001,7 +2981,7 @@ accessForm.addEventListener('submit',event=>{
     const p = pos(e);
     if (!dragged) {
       hovered = hit(p);
-      canvas.style.cursor = hovered ? 'pointer' : 'default';
+      canvas.style.cursor = hovered && st.active ? 'grab' : 'default';
       return;
     }
     if (Math.abs(p.x - start.x) > 3 || Math.abs(p.y - start.y) > 3) moved = true;
@@ -3017,7 +2997,6 @@ accessForm.addEventListener('submit',event=>{
     pointer = null;
     if (!dragged) return;
     const n = dragged; dragged = null; n.drag = false;
-    if (!moved) open(n);
   };
   canvas.addEventListener('pointerup', up);
   for (const type of ['pointercancel','lostpointercapture']) {
