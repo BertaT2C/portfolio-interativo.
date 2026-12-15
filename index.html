@@ -1124,7 +1124,34 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 #grid .card:hover{transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 12px 28px #092b2526}
 .contact-options a{transition:scale .18s;scale:var(--zoom,1)}
 }}
-</style></head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
+</style><style id="personal-story-star-effects">
+.personal-story-stars {
+ display:inline-grid;place-items:center;vertical-align:middle;min-width:44px;min-height:44px;
+ padding:0;border:0;border-radius:12px;background:transparent;color:#ffe38d;
+ font-size:.77em;line-height:1;cursor:pointer;
+}
+.personal-story-stars i {font-style:normal;animation:personal-star-glow 2.8s ease-in-out infinite;}
+.personal-story-stars:hover i,.personal-story-stars:focus-visible i {
+ animation-play-state:paused;opacity:1;filter:drop-shadow(0 0 6px #f6bd58);
+}
+.personal-story-stars:focus-visible {outline:2px solid #ffe38d;outline-offset:2px;}
+@keyframes personal-star-glow {
+ 0%,100% {opacity:.48;filter:drop-shadow(0 0 0 transparent);}
+ 50% {opacity:1;filter:drop-shadow(0 0 7px #ffd87b);}
+}
+#sobre-mim .personal-story-photo {position:relative;overflow:visible;}
+#sobre-mim .personal-story-photo img {border-radius:17px;}
+.personal-story-star-layer {position:absolute;inset:0;pointer-events:none;}
+.personal-story-star-layer i {
+ position:absolute;transform:translate(-50%,-50%);font:normal clamp(13px,2.3vw,28px)/1 Georgia,serif;
+ color:#ffdc7b;text-shadow:0 0 4px #604109,0 0 9px #ffcd68;
+}
+.personal-story-star-layer i:nth-child(3n) {color:#fff4ca;font-size:clamp(10px,1.5vw,19px);}
+@media(prefers-reduced-motion:reduce) {
+ .personal-story-stars i {animation:none;}
+}
+</style>
+</head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
     <div class="orbit-ring" aria-hidden="true"></div>
@@ -1408,7 +1435,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
   <div class="personal-story-copy">
     <div class="personal-story-intro">
       <p class="personal-story-kicker">SOBRE MIM · FORA DAS TELAS</p>
-      <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista! ✨</span></h2>
+      <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista! <button class="personal-story-stars" type="button" aria-label="Acender estrelas ao redor da foto"><i aria-hidden="true">✨</i></button></span></h2>
     </div>
     <div class="personal-story-note">
       <p>Fora dos projetos, sou alegre, espontânea e curiosa. Adoro descobrir lugares bonitos e reparar nos detalhes que quase passam despercebidos.</p>
@@ -3362,4 +3389,44 @@ accessForm.addEventListener('submit',event=>{
  motion.addEventListener('change', syncMotion);
  syncMotion();
 })();
-</script></body></html>
+</script><script>
+(() => {
+ const section = document.getElementById('sobre-mim');
+ const button = section.querySelector('.personal-story-stars');
+ const photo = section.querySelector('.personal-story-photo');
+ const layer = document.createElement('div');
+ layer.className = 'personal-story-star-layer';
+ layer.setAttribute('aria-hidden','true');
+ photo.append(layer);
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const points = [[7,3],[24,2],[41,3],[61,2],[80,3],[94,7],[98,21],[97,40],
+  [98,59],[97,78],[94,93],[76,98],[55,97],[32,98],[12,97],[4,86],[2,66],[3,47],[2,26],[5,11]];
+ let clearTimer;
+ button.addEventListener('click', () => {
+  clearTimeout(clearTimer);
+  const stars = points.map(([x,y],index) => {
+   const star = document.createElement('i');
+   star.textContent = index % 3 === 0 ? '✧' : '✦';
+   star.style.left = x + '%';
+   star.style.top = y + '%';
+   return star;
+  });
+  layer.replaceChildren(...stars);
+  if (!motion.matches) {
+   stars.forEach((star,index) => {
+    const [x,y] = points[index];
+    const driftX = (x - 50) * .20;
+    const driftY = (y - 50) * .20;
+    star.animate([
+     {opacity:0,translate:'0 0',scale:.45},
+     {opacity:1,scale:1,offset:.24},
+     {opacity:1,scale:1,offset:.63},
+     {opacity:0,translate:driftX+'px '+driftY+'px',scale:.65},
+    ],{duration:1850,delay:(index % 7)*60,easing:'ease-out',fill:'both'});
+   });
+  }
+  clearTimer = setTimeout(() => layer.replaceChildren(),2400);
+ });
+})();
+</script>
+</body></html>
