@@ -1064,9 +1064,38 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  background:repeating-linear-gradient(to bottom,transparent 0 30px,#739d7326 31px 32px) 0 11px,#e4efdb;
  color:#173e35;box-shadow:5px 7px 0 #102f2880,0 15px 25px #0b221d52;
 }
-.personal-story-note::before{
- content:"";position:absolute;top:-8px;left:calc(50% - 9px);width:18px;height:18px;border-radius:50%;
- background:radial-gradient(circle at 33% 28%,#ff9d9c,#b92f43 51%,#74152a 88%);box-shadow:2px 4px 5px #34131b70;
+.personal-story-note {
+ transform-origin:22px 0;
+ transition:rotate .48s cubic-bezier(.25,.8,.3,1);
+}
+.personal-story-note.is-hanging {
+ rotate:4deg;
+ transition-delay:.1s;
+}
+.personal-story-pin {
+ position:absolute;top:0;left:50%;translate:-50% -50%;z-index:1;
+ display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;
+ border-radius:50%;background:transparent;cursor:pointer;
+ transition:left .42s cubic-bezier(.25,.8,.3,1);
+}
+.personal-story-note.is-hanging .personal-story-pin {left:22px;}
+.personal-story-pin::before {
+ content:"";display:block;width:24px;height:24px;border-radius:50%;
+ background:radial-gradient(circle at 33% 28%,#ff9d9c,#b92f43 51%,#74152a 88%);
+ box-shadow:2px 4px 5px #34131b70;
+ animation:personal-pin-glow 2.5s ease-in-out infinite;
+}
+.personal-story-pin:focus-visible {outline:2px solid #9c2a42;outline-offset:1px;background:#fff4dfa6;}
+@keyframes personal-pin-glow {
+ 0%,100% {filter:brightness(.88);}
+ 50% {filter:brightness(1.32) drop-shadow(0 0 4px #ffa0a0b3);}
+}
+@media(max-width:760px) {
+ .personal-story-note.is-hanging {rotate:2deg;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .personal-story-note,.personal-story-pin {transition:none;}
+ .personal-story-pin::before {animation:none;}
 }
 .personal-story-note p{margin:0 0 15px;font-size:var(--portfolio-copy,1.125rem);line-height:1.6}
 .personal-story-note p:last-child{margin-bottom:0}
@@ -1438,6 +1467,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
       <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista! <button class="personal-story-stars" type="button" aria-label="Acender estrelas ao redor da foto"><i aria-hidden="true">✨</i></button></span></h2>
     </div>
     <div class="personal-story-note">
+      <button class="personal-story-pin" type="button" aria-label="Pendurar o papel pelo canto" aria-pressed="false"></button>
       <p>Fora dos projetos, sou alegre, espontânea e curiosa. Adoro descobrir lugares bonitos e reparar nos detalhes que quase passam despercebidos.</p>
       <p>Uma manhã boa, pra mim, começa com <strong>café no coador e um podcast</strong>. Gosto de praticar <strong>esportes</strong>, tenho um carinho enorme pelos <strong>animais</strong> e, quando chega a hora de desacelerar, adoro uma boa série. Com um romance de época como <em>Bridgerton</em>, é fácil querer assistir só mais um episódio.</p>
     </div>
@@ -3392,6 +3422,12 @@ accessForm.addEventListener('submit',event=>{
 </script><script>
 (() => {
  const section = document.getElementById('sobre-mim');
+ const pin = section.querySelector('.personal-story-pin');
+ const note = pin.closest('.personal-story-note');
+ pin.addEventListener('click', () => {
+  const hanging = note.classList.toggle('is-hanging');
+  pin.setAttribute('aria-pressed',String(hanging));
+ });
  const button = section.querySelector('.personal-story-stars');
  const photo = section.querySelector('.personal-story-photo');
  const layer = document.createElement('div');
