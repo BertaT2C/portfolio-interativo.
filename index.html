@@ -1188,6 +1188,47 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  .personal-story-stars i {animation:none;}
 }
 </style>
+<style id="pdv-interaction-styles">
+.pdv-interactive-scene {position:relative;width:100%;min-width:0;}
+#destaques #open-pdv .pdv-interactive-scene {max-width:34rem;}
+#destaques #open-pdv .pdv-maquete {max-width:none;}
+#detail .pdv-demo-preview .pdv-maquete {max-width:none;}
+#destaques #open-pdv .pdv-open-details {
+ position:absolute;inset:0 0 0 auto;width:96px;padding:0;border:0;background:transparent;color:inherit;
+}
+#destaques #open-pdv .pdv-open-details .video-play {pointer-events:none;}
+#destaques #open-pdv .pdv-open-details:focus-visible {outline-offset:-3px;}
+.pdv-send-order {
+ position:absolute;left:35%;top:46.9%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;
+ border:0;border-radius:50%;background:transparent;cursor:pointer;
+}
+.pdv-send-order span {
+ width:clamp(11px,2.6vw,22px);aspect-ratio:1;border-radius:50%;
+ background:#ffdc71;border:2px solid #593d0b;box-shadow:0 0 0 2px #ffedab;
+ animation:pdv-button-glow 1.65s ease-in-out infinite;
+}
+.pdv-send-order[aria-disabled="true"] {cursor:wait;}
+.pdv-send-order[aria-disabled="true"] span {animation:none;}
+.pdv-order-signal,.pdv-pour {opacity:0;transition:opacity .18s ease;}
+.pdv-liquid {transform-box:fill-box;transform-origin:center bottom;scale:1 0;transition:scale .45s ease-in;}
+.pdv-interactive-scene[data-stage="sending"] .pdv-order-signal {opacity:1;animation:pdv-signal-travel .75s linear infinite;}
+.pdv-interactive-scene[data-stage="filling"] .pdv-order-signal {opacity:.58;}
+.pdv-interactive-scene[data-stage="filling"] .pdv-pour {opacity:1;animation:pdv-flow .3s linear infinite;}
+.pdv-interactive-scene:is([data-stage="filling"],[data-stage="ready"]) .pdv-liquid {scale:1 1;transition:scale 1.35s linear;}
+.pdv-announcement {
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+@keyframes pdv-button-glow {50% {box-shadow:0 0 0 4px #fff1af,0 0 12px 3px #f2bc43;}}
+@keyframes pdv-signal-travel {to {stroke-dashoffset:-28;}}
+@keyframes pdv-flow {to {stroke-dashoffset:-12;}}
+@media(max-width:760px) {
+ #destaques #open-pdv .pdv-open-details {inset:auto 0 0;width:100%;height:61px;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .pdv-interactive-scene * {animation:none !important;transition:none !important;}
+}
+</style>
 </head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
@@ -1452,7 +1493,63 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
   <div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · ERP INDUSTRIAL</span><h3>Fluxo de importação no ERP Oracle R12</h3><p>Da redigitação de itens à integração entre Compras, Logística, Fiscal e Estoque.</p></div><details><summary>Minha atuação</summary><p>Mapeei o fluxo do recebimento ao estoque com as áreas envolvidas. Apoiei a implantação e a homologação das integrações no Oracle R12, validando com a equipe o trânsito dos dados de importação entre Compras, Logística, Fiscal e Estoque.</p><p><strong>Evolução proposta</strong> — acompanhar as falhas de integração e preparar o reprocessamento de pedidos com divergência.</p></details></div>
 </article>
 <article class="feature-card" id="featured-pdv">
-  <button id="open-pdv" type="button" aria-label="Explorar: Do pedido ao preparo da bebida"><img class="pdv-maquette" src="assets/pdv-maquete.svg" alt="O atendente registra o pedido 042 no caixa. O painel indica o andamento e a máquina serve o refrigerante." width="560" height="290"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button>
+  <div id="open-pdv" class="pdv-project-cover">
+  <div class="pdv-interactive-scene">
+ <svg class="pdv-maquete" viewBox="0 0 560 290" role="img" aria-label="Atendente atrás do balcão Caixa PDV, com o computador em cima do balcão e a máquina ABS à direita">
+  <defs>
+   <pattern id="pdv-card-floor" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(28) skewX(-24)">
+    <rect width="34" height="34" fill="#e8efe5"/>
+    <path d="M0 0h17v17H0zm17 17h17v17H17z" fill="#d6e3d7"/>
+   </pattern>
+   <linearGradient id="pdv-card-wood" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#e9c397"/><stop offset="1" stop-color="#c78d62"/>
+   </linearGradient>
+  </defs>
+  <rect width="560" height="290" rx="24" fill="#eaf2e7"/>
+  <path d="M16 233l124-58 403 56-129 48z" fill="url(#pdv-card-floor)" stroke="#b0cab9" stroke-width="2"/>
+  <path class="pdv-order-signal" pathLength="100" d="M196 136 C247 136 247 98 290 98 S336 112 355 130" fill="none" stroke="#93630b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 3"/>
+  <g stroke="#2f453c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M72 171v-26c0-17 11-27 28-27s29 10 29 27v26z" fill="#356953"/>
+   <circle cx="100" cy="98" r="19" fill="#deb184"/>
+   <path d="M81 98c-2-20 29-30 37-8l-10 1-8-7-8 9z" fill="#333632"/>
+   <path d="M119 134q14 17 31 19" fill="none" stroke="#deb184" stroke-width="8"/>
+
+   <path d="M38 172l35-17h184l-28 17z" fill="#f3d4ad" stroke="#8d6045"/>
+   <path d="M229 172l28-17v69l-28 17z" fill="#a97555" stroke="#8d6045"/>
+   <path d="M38 172h191v69H38z" fill="url(#pdv-card-wood)" stroke="#8d6045"/>
+   <path d="M43 180h181" stroke="#f5dbb6"/>
+
+   <path d="M193 150v12m-15 0h30" fill="none" stroke-width="5"/>
+   <rect x="155" y="111" width="75" height="43" rx="5" fill="#2d4b43"/>
+   <rect x="161" y="117" width="63" height="30" rx="3" fill="#b6dac0"/>
+   <path d="M167 124h14m-14 6h10m-10 6h12" stroke="#52836d" stroke-width="2"/>
+
+   <path d="M351 132l27-17 108 12-29 20z" fill="#a7bdb0"/>
+   <path d="M457 147l29-20v94l-29 20z" fill="#79958a"/>
+   <rect x="351" y="132" width="107" height="109" rx="7" fill="#3a544b"/>
+   <rect x="368" y="152" width="72" height="81" rx="5" fill="#172f2a"/>
+   <path d="M396 153v11h17v-11" fill="#d8e3d8"/>
+   <path class="pdv-pour" d="M405 166v46" stroke="#daa66b" stroke-width="5" stroke-dasharray="7 5"/>
+   <path d="M386 196h38l-6 33h-26z" fill="#f5e9cc" stroke="#c5d7c8"/>
+   <path class="pdv-liquid" d="M390 201h30l-5 25h-20z" fill="#a26638" stroke="none"/>
+   <path d="M386 196h38" stroke="#fff9eb" stroke-width="3"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="800">
+   <text x="134" y="217" text-anchor="middle" font-size="20" fill="#214839">Caixa PDV</text>
+   <text x="418" y="263" text-anchor="middle" font-size="15" fill="#234a3b">MÁQUINA · ABS</text>
+   <rect x="294" y="17" width="242" height="66" rx="12" fill="#143c32"/>
+   <text x="312" y="40" font-size="12" letter-spacing="1.5" fill="#e3eee3">PAINEL DE PEDIDOS</text>
+   <text x="312" y="67" font-size="22" fill="#ffe498">#042</text>
+   <text class="pdv-scene-status" x="378" y="66" font-size="15" fill="#f3f8ee">Aguardando</text>
+  </g>
+ </svg>
+ <button class="pdv-send-order" type="button" aria-label="Enviar pedido do caixa para a máquina ABS" title="Enviar pedido">
+  <span aria-hidden="true"></span>
+ </button>
+ <span class="pdv-announcement" role="status"></span>
+</div>
+  <button id="pdv-open-details" class="pdv-open-details" type="button" aria-label="Explorar: Do pedido ao preparo da bebida"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button>
+  </div>
   <div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÃO · REGRAS E BDD</span><h3>Do pedido ao preparo da bebida</h3><p>Integração do ponto de venda ao sistema automatizado de bebidas (ABS).</p></div><details><summary>Minha atuação</summary><p>Detalhei as regras de categoria, sabor, copo, gelo, tamanho e consumo em histórias de usuário, critérios de aceite e cenários BDD.</p></details></div>
 </article></div></div></section>
 <div aria-labelledby="projects-title"><div class="section-top"><div><h3 id="projects-title">Demais projetos</h3><p>Aqui, você encontra alguns trabalhos, de canais digitais e automação a integrações e implantação de ERP.</p></div></div><div class="grid" id="grid"></div><div class="more-row"><button class="more" id="more" aria-expanded="false">Ver outros projetos +</button></div></div>
@@ -1631,7 +1728,60 @@ function shell(tag,title,body,journey){
 const pdvSimulatorUrl = './projetos/abs/';
 const pdvPreview = `
  <div class="pdv-demo-preview">
-  <img class="pdv-maquette" src="assets/pdv-maquete.svg" alt="O atendente registra o pedido 042 no caixa. O painel indica o andamento e a máquina serve o refrigerante." width="560" height="290">
+  <div class="pdv-interactive-scene">
+ <svg class="pdv-maquete" viewBox="0 0 560 290" role="img" aria-label="Atendente atrás do balcão Caixa PDV, com o computador em cima do balcão e a máquina ABS à direita">
+  <defs>
+   <pattern id="pdv-detail-floor" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(28) skewX(-24)">
+    <rect width="34" height="34" fill="#e8efe5"/>
+    <path d="M0 0h17v17H0zm17 17h17v17H17z" fill="#d6e3d7"/>
+   </pattern>
+   <linearGradient id="pdv-detail-wood" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#e9c397"/><stop offset="1" stop-color="#c78d62"/>
+   </linearGradient>
+  </defs>
+  <rect width="560" height="290" rx="24" fill="#eaf2e7"/>
+  <path d="M16 233l124-58 403 56-129 48z" fill="url(#pdv-detail-floor)" stroke="#b0cab9" stroke-width="2"/>
+  <path class="pdv-order-signal" pathLength="100" d="M196 136 C247 136 247 98 290 98 S336 112 355 130" fill="none" stroke="#93630b" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 3"/>
+  <g stroke="#2f453c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <path d="M72 171v-26c0-17 11-27 28-27s29 10 29 27v26z" fill="#356953"/>
+   <circle cx="100" cy="98" r="19" fill="#deb184"/>
+   <path d="M81 98c-2-20 29-30 37-8l-10 1-8-7-8 9z" fill="#333632"/>
+   <path d="M119 134q14 17 31 19" fill="none" stroke="#deb184" stroke-width="8"/>
+
+   <path d="M38 172l35-17h184l-28 17z" fill="#f3d4ad" stroke="#8d6045"/>
+   <path d="M229 172l28-17v69l-28 17z" fill="#a97555" stroke="#8d6045"/>
+   <path d="M38 172h191v69H38z" fill="url(#pdv-detail-wood)" stroke="#8d6045"/>
+   <path d="M43 180h181" stroke="#f5dbb6"/>
+
+   <path d="M193 150v12m-15 0h30" fill="none" stroke-width="5"/>
+   <rect x="155" y="111" width="75" height="43" rx="5" fill="#2d4b43"/>
+   <rect x="161" y="117" width="63" height="30" rx="3" fill="#b6dac0"/>
+   <path d="M167 124h14m-14 6h10m-10 6h12" stroke="#52836d" stroke-width="2"/>
+
+   <path d="M351 132l27-17 108 12-29 20z" fill="#a7bdb0"/>
+   <path d="M457 147l29-20v94l-29 20z" fill="#79958a"/>
+   <rect x="351" y="132" width="107" height="109" rx="7" fill="#3a544b"/>
+   <rect x="368" y="152" width="72" height="81" rx="5" fill="#172f2a"/>
+   <path d="M396 153v11h17v-11" fill="#d8e3d8"/>
+   <path class="pdv-pour" d="M405 166v46" stroke="#daa66b" stroke-width="5" stroke-dasharray="7 5"/>
+   <path d="M386 196h38l-6 33h-26z" fill="#f5e9cc" stroke="#c5d7c8"/>
+   <path class="pdv-liquid" d="M390 201h30l-5 25h-20z" fill="#a26638" stroke="none"/>
+   <path d="M386 196h38" stroke="#fff9eb" stroke-width="3"/>
+  </g>
+  <g font-family="system-ui,sans-serif" font-weight="800">
+   <text x="134" y="217" text-anchor="middle" font-size="20" fill="#214839">Caixa PDV</text>
+   <text x="418" y="263" text-anchor="middle" font-size="15" fill="#234a3b">MÁQUINA · ABS</text>
+   <rect x="294" y="17" width="242" height="66" rx="12" fill="#143c32"/>
+   <text x="312" y="40" font-size="12" letter-spacing="1.5" fill="#e3eee3">PAINEL DE PEDIDOS</text>
+   <text x="312" y="67" font-size="22" fill="#ffe498">#042</text>
+   <text class="pdv-scene-status" x="378" y="66" font-size="15" fill="#f3f8ee">Aguardando</text>
+  </g>
+ </svg>
+ <button class="pdv-send-order" type="button" aria-label="Enviar pedido do caixa para a máquina ABS" title="Enviar pedido">
+  <span aria-hidden="true"></span>
+ </button>
+ <span class="pdv-announcement" role="status"></span>
+</div>
   <a class="pdv-demo-play" href="${pdvSimulatorUrl}">
    <span class="pdv-demo-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg></span>
    <span>Experimente o caixa do fast-food</span>
@@ -1658,7 +1808,7 @@ const pdvEvidence = `
 function openProject(p){const projectLink=p.id==='pdv'?'':p.upcoming?'<p>Em breve</p><a class="source-link" data-portfolio-return href="#inicio">Voltar ao portfólio</a>':`<a class="source-link" href="${p.url}">Abrir estudo completo</a>`;shell(p.tag,p.title,`${p.id==='pdv'?pdvPreview:''}<div class="tabs" role="tablist" aria-label="Explorar projeto"><button id="tab-contexto" role="tab" aria-controls="panel" data-tab="contexto" aria-selected="true">Contexto</button><button id="tab-atuacao" role="tab" aria-controls="panel" data-tab="atuacao" aria-selected="false" tabindex="-1">Minha atuação</button><button id="tab-entregas" role="tab" aria-controls="panel" data-tab="entregas" aria-selected="false" tabindex="-1">Entregas</button></div><div class="detail" id="panel" role="tabpanel" aria-labelledby="tab-contexto" tabindex="0"></div>${p.id==='pdv'?pdvEvidence:''}${projectLink}`,p.id==='pdv'?'pdv':undefined);if(p.upcoming)dialog.querySelector('[data-portfolio-return]').onclick=()=>{opener=null;dialog.close();};const tabs=[...dialog.querySelectorAll('[data-tab]')];function select(b){const id=b.dataset.tab;tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===b));t.tabIndex=t===b?0:-1});dialog.querySelector('#panel').setAttribute('aria-labelledby',b.id);dialog.querySelector('#panel').innerHTML=id==='entregas'?p.deliver:`<h3>${id==='contexto'?'O problema de negócio':'Como contribuí'}</h3><p>${id==='contexto'?p.context:p.role}</p>`;}tabs.forEach((b,i)=>{b.onclick=()=>select(b);b.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(i+1)%3;if(e.key==='ArrowLeft')n=(i+2)%3;if(e.key==='Home')n=0;if(e.key==='End')n=2;if(n!==undefined){e.preventDefault();select(tabs[n]);tabs[n].focus();}}});select(tabs[0]);}
 grid.onclick=e=>{const b=e.target.closest('[data-project]');if(b)openProject(projects.find(p=>p.id===b.dataset.project));};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;render()});more.onclick=()=>{expanded=!expanded;render()};dialog.addEventListener('close',()=>{if(opener?.isConnected)opener.focus()});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 render();
-const pdvButton=document.getElementById('open-pdv');
+const pdvButton=document.getElementById('pdv-open-details');
 pdvButton.addEventListener('click',()=>openProject(featuredPdv));
 
 const helpContent={"discovery":{"tag":"DISCOVERY + IA GENERATIVA","title":"Da escuta às descobertas.","body":"<p>A partir da escuta dos usuários e da análise de transcrições de reuniões, identifico dores, organizo necessidades e registro decisões.</p><ol><li><strong>Reunir:</strong> falas, transcrições e registros do entendimento.</li><li><strong>Analisar com IA:</strong> identificar temas recorrentes, dúvidas e oportunidades.</li><li><strong>Conectar evidências:</strong> relacionar descobertas aos trechos de origem e pontos a validar.</li></ol><div class=\"evidence\">Escuta · Transcrição · Análise com IA · Descobertas</div>"},"processos":{"tag":"BPMN + MIRO + MURAL","title":"Descobertas conectadas ao processo.","body":"<p>Utilizo o Miro e o Mural para montar boards e organizar evidências de descobertas. Uso esses entendimentos para revisar e atualizar o processo.</p><ol><li><strong>Boards no Miro e no Mural:</strong> dores, achados e evidências organizados visualmente.</li><li><strong>Processo atualizado:</strong> fluxos BPMN AS IS e TO BE estruturados com apoio de IA.</li><li><strong>Rastreabilidade:</strong> conexão entre evidência, descoberta e proposta de melhoria.</li></ol><div class=\"evidence\">Evidência · Descoberta · Miro / Mural · Processo BPMN</div>"},"bdd":{"tag":"IA GENERATIVA + REGRAS + BDD","title":"Da descoberta aos critérios de aceite.","body":"<p>Transformar os entendimentos do negócio em regras, histórias de usuário e cenários BDD. Reviso os cenários e valido o conteúdo com usuários e equipe.</p><ol><li><strong>Estruturar:</strong> regras de negócio, requisitos e critérios de aceite.</li><li><strong>Detalhar:</strong> cenários Dado / Quando / Então, exceções e pontos de atenção.</li><li><strong>Refinar:</strong> incorporar feedback e atualizar os artefatos com apoio de IA.</li></ol><div class=\"evidence\">Descobertas · Regras · BDD · Validação com usuários</div>"},"validacao":{"tag":"VALIDAÇÃO COM USUÁRIOS + IA","title":"Feedback que atualiza a solução.","body":"<p>Utilizo IA para organizar os registros de validação, comparar feedback com os requisitos e apoiar a atualização dos processos, regras e cenários.</p><ol><li><strong>Validar com pessoas:</strong> conferir entendimento e aderência às necessidades.</li><li><strong>Organizar:</strong> consolidar dúvidas, ajustes e decisões.</li><li><strong>Atualizar:</strong> refletir os ajustes no board, no processo e nos critérios de aceite.</li></ol><div class=\"evidence\">Validação · Feedback · Apoio da IA · Artefatos atualizados</div>"},"gmo":{"tag":"GMO · GESTÃO DE MUDANÇAS ORGANIZACIONAIS","title":"Preparar pessoas para a mudança.","body":"<p>Apoio a preparação dos usuários para novos processos e soluções, conectando entendimento dos impactos, comunicação e acompanhamento da adoção.</p><ol><li><strong>Entender impactos:</strong> identificar públicos envolvidos e mudanças na rotina.</li><li><strong>Preparar usuários:</strong> organizar comunicação, orientações, treinamentos e materiais de apoio.</li><li><strong>Acompanhar a adoção:</strong> reunir dúvidas e feedbacks para direcionar ajustes.</li></ol><div class=\"evidence\">Impactos · Comunicação · Treinamento · Adoção</div><p><a class=\"source-link\" href=\"gestao-de-mudancas.html\">Acompanhar a evolução do portfólio</a></p>"}};
@@ -3460,6 +3610,33 @@ accessForm.addEventListener('submit',event=>{
    return star;
   });
   layer.replaceChildren(...stars);
+ });
+})();
+</script>
+<script>
+(() => {
+ const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
+ const steps = [
+  {stage:'sending', label:'Enviado', message:'Pedido enviado à máquina ABS.', duration:850},
+  {stage:'filling', label:'Em preparo', message:'A máquina está enchendo o copo.', duration:1450},
+  {stage:'ready', label:'Pronto', message:'Bebida pronta.', duration:850},
+  {stage:'empty', label:'Aguardando', message:'Copo vazio. Você pode enviar outro pedido.', duration:500}
+ ];
+
+ document.addEventListener('click', async event => {
+  const button = event.target.closest('.pdv-send-order');
+  if (!button || button.getAttribute('aria-disabled') === 'true') return;
+  const scene = button.closest('.pdv-interactive-scene');
+  const status = scene.querySelector('.pdv-scene-status');
+  const announcement = scene.querySelector('.pdv-announcement');
+  button.setAttribute('aria-disabled', 'true');
+  for (const step of steps) {
+   scene.dataset.stage = step.stage;
+   status.textContent = step.label;
+   announcement.textContent = step.message;
+   await pause(step.duration);
+  }
+  button.removeAttribute('aria-disabled');
  });
 })();
 </script>
