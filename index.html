@@ -1086,24 +1086,39 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 .portfolio-menu a{position:relative}
 .portfolio-menu a::after{content:"";position:absolute;bottom:2px;left:12%;right:12%;height:2px;background:#d7a640;transform:scaleX(0);transition:transform .28s}
 .portfolio-menu a:is(:hover,:focus-visible,[aria-current])::after{transform:scaleX(1)}
-.bb-mark{position:relative;white-space:nowrap}
+.bb-mark{position:relative}
 .bb-mark svg{position:absolute;width:100%;height:.2em;left:0;bottom:-.09em;pointer-events:none}
-.bb-digit{display:inline-block;vertical-align:bottom;height:1em;overflow:hidden;line-height:1}
-.bb-digit i{display:block;font:inherit}
+.career-numbers strong .bb-digit {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  font: inherit;
+  color: inherit;
+  vertical-align: top;
+}
+.career-numbers strong .bb-digit-placeholder {
+  visibility: hidden;
+  font: inherit;
+}
+.career-numbers .bb-digit-strip {
+  position: absolute;
+  inset: 0 auto auto 0;
+  font: inherit;
+}
 @media(prefers-reduced-motion:no-preference){
 @keyframes bb-down{from{opacity:0;translate:0 -12px}}
 @keyframes bb-in{from{opacity:0;translate:0 12px}}
 @keyframes bb-line{from{stroke-dashoffset:1}}
 .hero-copy>*{animation:bb-in .62s backwards}
 @keyframes bb-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
-.hero-copy>.eyebrow{width:fit-content;animation:bb-type 1.3s steps(36) backwards}
+.hero-copy>.eyebrow{animation:bb-type 1.3s steps(36) backwards}
 .hero-copy h1{animation-delay:.12s}
 .hero-copy .hero-summary{animation-delay:.25s}
 .hero-copy .hero-cta{animation-delay:.39s}
 .bb-mark path{animation:bb-line .92s .55s ease-out backwards}
 .mobile-menu-toggle[aria-expanded=true]+.navlinks{animation:bb-down .3s backwards}
 @media(hover:hover) and (pointer:fine){
-#grid .card,.help-grid button{position:relative;transition:transform .18s,box-shadow .2s;overflow:hidden}
+#grid .card,.help-grid button{position:relative;transition:transform .18s,box-shadow .2s}
 :is(#grid .card,.help-grid button)::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--bx,-500px) var(--by,-500px),#ffda802b,transparent);border-radius:inherit;opacity:0;transition:opacity .25s}
 :is(#grid,.help-grid):hover button::after{opacity:1}
 #grid .card:hover{transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 12px 28px #092b2526}
@@ -1791,11 +1806,31 @@ cycleStages('[data-gmo-phase]',document.querySelector('.gmo-phases'),6500);
     observer.unobserve(metric);
     if (reduceMotion.matches) continue;
 
-    metric.innerHTML = [...metric.dataset.count].map((digit,index)=>{
-      const strip=Array.from({length:11},(_,i)=>(Number(digit)+i)%10).join('<br>');
-      return '<span class="bb-digit" aria-hidden="true"><i>'+strip+'</i></span>';
-    }).join('')+'+';
-    metric.querySelectorAll('i').forEach((el,i)=>el.animate([{transform:'translateY(-10em)'},{transform:'translateY(0)'}],{duration:950+i*160,easing:'cubic-bezier(.2,.7,.2,1)'}));
+    const original = metric.textContent;
+    const digits = Array.from(metric.dataset.count, digit => {
+     const column = document.createElement('span');
+     column.className = 'bb-digit';
+     column.setAttribute('aria-hidden', 'true');
+
+     const placeholder = document.createElement('span');
+     placeholder.className = 'bb-digit-placeholder';
+     placeholder.textContent = digit;
+
+     const strip = document.createElement('i');
+     strip.className = 'bb-digit-strip';
+     strip.innerHTML = Array.from({length: 11}, (_, step) => (Number(digit) + step) % 10).join('<br>');
+     column.append(placeholder, strip);
+     return {column, strip};
+    });
+
+    metric.replaceChildren(...digits.map(({column}) => column), '+');
+    const animations = digits.map(({strip}, index) => strip.animate([
+     {transform: 'translateY(-10em)'},
+     {transform: 'translateY(0)'},
+    ], {duration: 950 + index * 160, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'both'}));
+    Promise.allSettled(animations.map(animation => animation.finished)).then(() => {
+     metric.textContent = original;
+    });
    }
   }, {threshold: .75});
   metrics.forEach(metric => metricObserver.observe(metric));
