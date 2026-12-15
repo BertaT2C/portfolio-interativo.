@@ -1066,10 +1066,11 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 }
 .personal-story-note {
  transform-origin:22px 0;
- transition:rotate .48s cubic-bezier(.25,.8,.3,1);
+ transition:rotate .55s cubic-bezier(.25,.8,.3,1), translate .55s ease;
 }
 .personal-story-note.is-hanging {
- rotate:4deg;
+ rotate:12deg;
+ translate:10px 0;
  transition-delay:.1s;
 }
 .personal-story-pin {
@@ -1091,7 +1092,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  50% {filter:brightness(1.32) drop-shadow(0 0 4px #ffa0a0b3);}
 }
 @media(max-width:760px) {
- .personal-story-note.is-hanging {rotate:2deg;}
+ .personal-story-note.is-hanging {rotate:6deg;translate:12px 0;}
 }
 @media(prefers-reduced-motion:reduce) {
  .personal-story-note,.personal-story-pin {transition:none;}
@@ -1229,7 +1230,20 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  .pdv-interactive-scene * {animation:none !important;transition:none !important;}
 }
 </style>
-</head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
+<style id="personal-note-letter-effects">
+.personal-story-note.has-moving-letters > p {opacity:0;}
+.personal-note-letters {
+ position:absolute;inset:0;pointer-events:none;user-select:none;
+}
+.personal-note-letter {
+ position:absolute;white-space:pre;line-height:1;transform-origin:center;
+ transition:transform .56s cubic-bezier(.2,.75,.3,1) var(--letter-return);
+}
+.personal-story-note.is-hanging .personal-note-letter {
+ transform:translate(var(--letter-x),var(--letter-y)) rotate(var(--letter-angle));
+ transition:transform .66s cubic-bezier(.49,.03,.76,1) var(--letter-delay);
+}
+</style></head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
     <div class="orbit-ring" aria-hidden="true"></div>
@@ -3582,10 +3596,93 @@ accessForm.addEventListener('submit',event=>{
  const section = document.getElementById('sobre-mim');
  const pin = section.querySelector('.personal-story-pin');
  const note = pin.closest('.personal-story-note');
+ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+ let lettersLayer;
+ let clearLettersTimer;
+
+ function prepareLetters() {
+  const paper = note.getBoundingClientRect();
+  const range = document.createRange();
+  const letters = [];
+  const segmenter = typeof Intl.Segmenter === 'function'
+   ? new Intl.Segmenter('pt-BR', {granularity:'grapheme'})
+   : null;
+
+  for (const paragraph of note.querySelectorAll('p')) {
+   const walker = document.createTreeWalker(paragraph, NodeFilter.SHOW_TEXT);
+   while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const style = getComputedStyle(node.parentElement);
+    let offset = 0;
+    const characters = segmenter
+     ? Array.from(segmenter.segment(node.textContent), part => part.segment)
+     : Array.from(node.textContent);
+    for (const character of characters) {
+     range.setStart(node, offset);
+     offset += character.length;
+     if (!character.trim()) continue;
+     range.setEnd(node, offset);
+     const rect = range.getBoundingClientRect();
+     letters.push({
+      character,
+      x: rect.left - paper.left - note.clientLeft,
+      y: rect.top - paper.top - note.clientTop,
+      font: style.font,
+      height: rect.height,
+     });
+    }
+   }
+  }
+
+  const distance = letter => (paper.width - letter.x) / paper.width +
+   (paper.height - letter.y) / paper.height * .65;
+  letters.sort((first, second) => distance(first) - distance(second));
+  const layer = document.createElement('div');
+  layer.className = 'personal-note-letters';
+  layer.setAttribute('aria-hidden','true');
+  letters.forEach(({character,x,y,font,height}, index) => {
+   const glyph = document.createElement('i');
+   glyph.className = 'personal-note-letter';
+   glyph.textContent = character;
+   glyph.style.font = font;
+   glyph.style.lineHeight = height + 'px';
+   glyph.style.left = x + 'px';
+   glyph.style.top = y + 'px';
+
+   const pileWidth = Math.min(paper.width * .48, 148);
+   const column = (index * 13) % 23;
+   const row = Math.floor(index / 23);
+   const endX = paper.width - 18 - column * pileWidth / 23;
+   const endY = paper.height - height - 7 - row * Math.min(5.5, paper.height / 65);
+   glyph.style.setProperty('--letter-x', (endX - x) + 'px');
+   glyph.style.setProperty('--letter-y', (endY - y) + 'px');
+   glyph.style.setProperty('--letter-angle', ((index * 29) % 95 - 40) + 'deg');
+   glyph.style.setProperty('--letter-delay', (140 + index * 3) + 'ms');
+   glyph.style.setProperty('--letter-return', ((letters.length - index) * .65) + 'ms');
+   layer.append(glyph);
+  });
+  note.append(layer);
+  note.classList.add('has-moving-letters');
+  layer.getBoundingClientRect();
+  return layer;
+ }
+
+ function clearLetters() {
+  clearTimeout(clearLettersTimer);
+  lettersLayer?.remove();
+  lettersLayer = null;
+  note.classList.remove('has-moving-letters');
+ }
+
  pin.addEventListener('click', () => {
-  const hanging = note.classList.toggle('is-hanging');
-  pin.setAttribute('aria-pressed',String(hanging));
+  const hanging = !note.classList.contains('is-hanging');
+  clearTimeout(clearLettersTimer);
+  if (hanging && !reducedMotion.matches && !lettersLayer) lettersLayer = prepareLetters();
+  note.classList.toggle('is-hanging', hanging);
+  pin.setAttribute('aria-pressed', String(hanging));
+  if (!hanging && lettersLayer) clearLettersTimer = setTimeout(clearLetters, 880);
  });
+ reducedMotion.addEventListener('change', clearLetters);
  const button = section.querySelector('.personal-story-stars');
  const photo = section.querySelector('.personal-story-photo');
  const layer = document.createElement('div');
