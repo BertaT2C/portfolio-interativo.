@@ -142,7 +142,9 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-cnpj{display:inline-block;font-family:ui-monospace,monospace;white-space:nowrap}
 .chat-message[hidden]{display:none}
 #telas-whatsapp .chat-transcript.is-interactive{display:block;overflow-y:auto;overscroll-behavior:contain}
-.chat-transcript.is-interactive .chat-thread{display:block}
+.chat-transcript.is-interactive .chat-thread{
+ display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;
+}
 #telas-whatsapp .chat-message .bubble{overflow-wrap:anywhere}
 .chat-compose{padding:0 9px 8px;text-align:left}
 .chat-compose[hidden]{display:none}
@@ -206,7 +208,7 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-compose button[type="submit"] svg{width:19px;height:19px}
 #telas-whatsapp #explore-whatsapp{border:0;background:none;padding:0}
 @media(prefers-reduced-motion:no-preference){
- #telas-whatsapp .chat-transcript.is-playing .chat-message:not([hidden]){animation:chat-message-rise .56s ease-out both}
+ #telas-whatsapp .chat-transcript:is(.is-playing,.is-interactive) .chat-message:not([hidden]):not(.is-typing){animation:chat-message-rise .56s ease-out both}
  #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing 1.65s steps(18,end) .38s both}
 }
 @keyframes chat-message-rise{
@@ -1088,8 +1090,8 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 }
 .personal-story-pin:focus-visible {outline:2px solid #9c2a42;outline-offset:1px;background:#fff4dfa6;}
 @keyframes personal-pin-glow {
- 0%,100% {filter:brightness(.88);}
- 50% {filter:brightness(1.32) drop-shadow(0 0 4px #ffa0a0b3);}
+ 0%,100% {opacity:.42;filter:brightness(.68);}
+ 50% {opacity:1;filter:brightness(1.5) drop-shadow(0 0 10px #ff6d81);}
 }
 @media(max-width:760px) {
  .personal-story-note.is-hanging {rotate:6deg;translate:12px 0;}
@@ -1173,7 +1175,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 #sobre-mim .personal-story-photo img {border-radius:17px;}
 .personal-story-star-layer {position:absolute;inset:0;pointer-events:none;}
 .personal-story-star-layer i {
- position:absolute;transform:translate(-50%,-50%);font:normal clamp(13px,2.3vw,28px)/1 Georgia,serif;
+ position:absolute;transform:translate(-50%,-50%);font:normal clamp(17px,3vw,34px)/1 Georgia,serif;
  color:#ffdc7b;text-shadow:0 0 4px #604109,0 0 9px #ffcd68;
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -1184,7 +1186,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  46% {opacity:1;scale:1;}
  62% {opacity:.8;scale:1;}
 }
-.personal-story-star-layer i:nth-child(3n) {color:#fff4ca;font-size:clamp(10px,1.5vw,19px);}
+.personal-story-star-layer i:nth-child(3n) {color:#fff4ca;font-size:clamp(13px,2vw,24px);}
 @media(prefers-reduced-motion:reduce) {
  .personal-story-stars i {animation:none;}
 }
@@ -1245,6 +1247,20 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 .personal-story-note.is-hanging .personal-note-letter {
  transform:translate(var(--letter-x),var(--letter-y)) rotate(var(--letter-angle));
  transition:transform .66s cubic-bezier(.49,.03,.76,1) var(--letter-delay);
+}
+</style><style id="personal-story-interaction-prompts">
+#sobre-mim .personal-story-stars {
+ display:inline-flex;align-items:center;gap:.5rem;margin-top:.45rem;
+ font:700 var(--portfolio-caption,.95rem)/1.35 system-ui,sans-serif;text-align:left;
+}
+#sobre-mim .personal-story-stars i {font-size:1.65em;}
+.personal-story-pin span {
+ position:absolute;left:calc(100% - 4px);top:50%;translate:0 -50%;
+ padding:3px 8px;border-radius:1rem;white-space:nowrap;
+ background:#65192d;color:#fff5e7;font:800 .82rem/1.35 system-ui,sans-serif;
+}
+@media(prefers-reduced-motion:reduce) {
+ .personal-story-pin::before {filter:brightness(1.28) drop-shadow(0 0 5px #ff6d81);}
 }
 </style></head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
@@ -1577,10 +1593,11 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
   <div class="personal-story-copy">
     <div class="personal-story-intro">
       <p class="personal-story-kicker">SOBRE MIM · FORA DAS TELAS</p>
-      <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista! <button class="personal-story-stars" type="button" aria-label="Estrelas ao redor da foto" aria-pressed="false"><i aria-hidden="true">✨</i></button></span></h2>
+      <h2 id="sobre-mim-title" class="personal-story-title">Muito prazer, <span>sou a Berta Batista!</span></h2>
+      <button class="personal-story-stars" type="button" aria-pressed="false"><i aria-hidden="true">✨</i><span>Clique aqui nas estrelas e veja o que acontece.</span></button>
     </div>
     <div class="personal-story-note">
-      <button class="personal-story-pin" type="button" aria-label="Pendurar o papel pelo canto" aria-pressed="false"></button>
+      <button class="personal-story-pin" type="button" aria-label="Clique aqui para pendurar ou endireitar o papel" aria-pressed="false"><span aria-hidden="true">Clique aqui</span></button>
       <p>Fora dos projetos, sou alegre, espontânea e curiosa. Adoro descobrir lugares bonitos e reparar nos detalhes que quase passam despercebidos.</p>
       <p>Uma manhã boa, pra mim, começa com <strong>café no coador e um podcast</strong>. Gosto de praticar <strong>esportes</strong>, tenho um carinho enorme pelos <strong>animais</strong> e, quando chega a hora de desacelerar, adoro uma boa série. Com um romance de época como <em>Bridgerton</em>, é fácil querer assistir só mais um episódio.</p>
     </div>
@@ -3241,6 +3258,7 @@ accessForm.addEventListener('submit',event=>{
  let index = 0, timer = null, idleTimer = null, demoTyping = null;
  let inView = !canObserve, replaying = false;
  let phase = 'demo', replying = false, openTopics = null, startRequested = false;
+ let invalidCnpjAttempts = 0;
 
  function appendMessage(message, outgoing = false) {
   const row = document.createElement('span');
@@ -3253,6 +3271,7 @@ accessForm.addEventListener('submit',event=>{
   content.append(bubble);
   row.append(content);
   thread.append(row);
+  if (transcript.classList.contains('is-interactive')) scrollToLatest();
   return {row, bubble};
  }
 
@@ -3346,22 +3365,23 @@ accessForm.addEventListener('submit',event=>{
 
  function resumeDemo() {
   closeTopicChoices();
+  cancelDemoTimer();
   setPhase('demo');
   startRequested = false;
-  index = 0;
-  replaying = true;
+  invalidCnpjAttempts = 0;
+  if (composer.classList.contains('is-invited')) input.value = '';
+  composer.classList.remove('is-invited');
+  index = motion.matches ? messages.length : 0;
+  replaying = false;
+  messages.forEach(message => { message.hidden = !motion.matches; });
+  thread.replaceChildren(...messages);
+  transcript.classList.remove('is-interactive');
+  transcript.classList.add('is-playing');
   transcript.removeAttribute('role');
-  if (motion.matches) {
-   for (const message of messages) {
-    const copy = message.cloneNode(true);
-    copy.hidden = false;
-    thread.append(copy);
-   }
-   index = messages.length;
-   scrollToLatest();
-  } else {
-   schedule(0);
-  }
+  transcript.removeAttribute('aria-label');
+  transcript.removeAttribute('aria-relevant');
+  transcript.scrollTop = 0;
+  schedule(0);
  }
 
  function scheduleIdle() {
@@ -3455,9 +3475,15 @@ accessForm.addEventListener('submit',event=>{
   if (phase !== 'closed') scheduleIdle();
  }
 
- function restartChat(message) {
+ function clearForNewChat() {
   enterChat();
   closeTopicChoices();
+  thread.replaceChildren();
+  invalidCnpjAttempts = 0;
+ }
+
+ function restartChat(message) {
+  clearForNewChat();
   if (message) appendMessage(message, true);
   return respond(welcome, 'cnpj');
  }
@@ -3474,12 +3500,12 @@ accessForm.addEventListener('submit',event=>{
  invite.addEventListener('click', () => {
   invite.classList.add('has-started');
   if (!replying) {
+   clearForNewChat();
+   setPhase('demo');
    composer.classList.add('is-invited');
    startRequested = true;
-   cancelDemoTimer();
-   scheduleIdle();
-   input.placeholder = 'Digite uma mensagem';
    input.value = 'Olá';
+   scheduleIdle();
   }
   input.focus();
  });
@@ -3509,7 +3535,14 @@ accessForm.addEventListener('submit',event=>{
   appendMessage(message, true);
 
   if (phase === 'cnpj') {
-   if (!cnpjFormat.test(message)) return respond([formatHint], 'cnpj');
+   if (!cnpjFormat.test(message)) {
+    invalidCnpjAttempts++;
+    if (invalidCnpjAttempts >= 2) {
+     return respond(['Desculpe, ainda não entendi o número do CNPJ.', transfer], 'transferred');
+    }
+    return respond([formatHint], 'cnpj');
+   }
+   invalidCnpjAttempts = 0;
    const digits = message.replace(/\D/g, '');
    if (digits === exampleDigits) return respond([topicsQuestion], 'topics', addTopicsButton);
    return respond(['Perfeito, você digitou o CNPJ corretamente, mas não foi possível encontrar os seus dados.', transfer], 'transferred');
