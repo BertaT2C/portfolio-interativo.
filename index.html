@@ -1285,6 +1285,70 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 }
 @media(prefers-reduced-motion:reduce){.journey-art .journey-pulse {animation:none;}}
 </style>
+<style id="oracle-dock-animation">
+#destaques #open-import .dock-interaction {min-width:0;width:100%;grid-column:1/-1;}
+#destaques #open-import .dock-panels {width:100%;padding-bottom:0;}
+#destaques #open-import .import-cover-stage {animation:none;align-content:end;}
+#destaques #open-import .import-cover-stage>span {display:block;}
+.dock-trigger {
+ display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:0 0 8px;
+ padding:4px 10px;border:1px solid #a4bd9b;border-radius:9px;background:#245345;color:#fff2cc;font-weight:750;
+}
+.dock-trigger svg {width:44px;height:auto;}
+.dock-trigger[aria-disabled="true"] {opacity:.7;cursor:wait;}
+#destaques #open-import #import-open-details {
+ position:absolute;inset:0 0 0 auto;width:96px;padding:0;border:0;background:transparent;color:inherit;
+}
+#import-open-details .video-play {pointer-events:none;}
+#destaques #open-import #import-open-details:focus-visible {outline-offset:-3px;}
+.dock-window {position:relative;width:100%;height:clamp(58px,8.5vw,98px);}
+.dock-window .dock-paper,.dock-worker,.dock-parcel,.dock-stock-worker {position:absolute;z-index:2;}
+#open-import .dock-window svg {width:100%;height:auto;filter:none;}
+.dock-doorway {position:absolute;inset:8% 8% 0;background:#102c25;border:2px solid #91b5a2;border-radius:6px;overflow:hidden;opacity:0;}
+.dock-door {position:absolute;inset:0;z-index:1;transform-origin:top;transition:transform .52s ease;
+ background:repeating-linear-gradient(#94b5a4 0 5px,#6b9985 5px 7px);}
+.dock-arrived {position:absolute;bottom:8%;left:4%;width:69%;opacity:0;}
+.dock-worker {bottom:0;right:4%;width:34%;opacity:0;}
+.dock-parcel {bottom:3%;right:25%;width:17%;aspect-ratio:1;background:#e3ad60;border:1px solid #946231;border-radius:2px;opacity:0;}
+.dock-intake-note {top:15%;right:26%;width:21%;opacity:0;}
+.dock-paper {display:block;width:22px;aspect-ratio:36/46;}
+.dock-paper svg {display:block;width:100%;height:auto;}
+.dock-database {position:absolute;inset:9% 15% auto;display:grid;gap:4px;opacity:0;}
+.dock-database i {display:block;height:8px;border-radius:4px;background:linear-gradient(90deg,#bfe2cf 65%,#467d65 65%,#467d65 73%,#bfe2cf 73%);}
+.dock-outputs {position:absolute;inset:auto 1px 0;display:flex;justify-content:space-evenly;gap:3px;opacity:0;}
+.dock-outputs>span {display:grid;justify-items:center;min-width:0;}
+.dock-outputs .dock-paper {width:clamp(12px,1.8vw,22px);}
+.dock-outputs small {font:700 clamp(7px,.7vw,10px)/1.1 system-ui,sans-serif;white-space:nowrap;color:#fff2c5;}
+.dock-stock-worker {bottom:0;left:-3%;width:31%;opacity:0;}
+.dock-stock-note {top:24%;left:13%;width:16%;opacity:0;}
+.dock-shelves {position:absolute;inset:19% 6% 1% 22%;border:2px solid #b9d8c5;border-radius:4px;padding:3px;
+ display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:4px;
+ background:linear-gradient(to bottom,transparent 50%,#b9d8c5 50% 54%,transparent 54%);}
+.dock-shelves i {aspect-ratio:1.32;max-height:95%;width:100%;background:#edbb68;border:1px solid #9d713d;border-radius:2px;opacity:0;transition:opacity .25s;}
+.dock-shelves i.is-stocked {opacity:1;}
+.dock-interaction.is-door-visible .dock-doorway,
+.dock-interaction.is-truck-in .dock-arrived,
+.dock-interaction.is-unloading :is(.dock-worker,.dock-parcel,.dock-intake-note),
+.dock-interaction.is-database .dock-database,
+.dock-interaction.is-issued .dock-outputs,
+.dock-interaction.is-stocking :is(.dock-stock-worker,.dock-stock-note) {opacity:1;}
+.dock-interaction.is-door-open .dock-door {transform:scaleY(.08);}
+.dock-interaction.is-processing .dock-database i {animation:dock-db-row .8s ease-in-out infinite alternate;}
+.dock-interaction.is-processing .dock-database i:nth-child(2) {animation-delay:.18s;}
+.dock-interaction.is-processing .dock-database i:nth-child(3) {animation-delay:.36s;}
+@keyframes dock-db-row {from{opacity:.3}to{opacity:1}}
+.dock-status {min-height:2.6em;margin:6px 0 0;font:.8rem/1.3 system-ui,sans-serif;text-align:left;color:#edf5e9;}
+.dock-flyer {position:absolute;pointer-events:none;z-index:60;display:block;}
+.dock-flyer svg {display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px #102f2780);}
+@media(max-width:760px) {
+ #destaques #open-import #import-open-details {inset:auto 0 0;width:100%;height:60px;}
+ #destaques #open-import .import-cover-stage>span {font-size:clamp(10px,3.15vw,14px);}
+}
+@media(prefers-reduced-motion:reduce) {
+ .dock-door,.dock-shelves i {transition:none;}
+ .dock-interaction.is-processing .dock-database i {animation:none;}
+}
+</style>
 </head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
@@ -1516,26 +1580,38 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  </form>
  <span class="chat-foot">Simulação de atendimento</span>
 </div><button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
-  <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Explorar o fluxo de importação no ERP Oracle R12">
-    <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
-    <span class="import-cover-art" aria-hidden="true">
-      <span class="import-cover-track"></span>
-      <span class="import-cover-stage" style="--step:0">
-        <svg viewBox="0 29 180 115" aria-hidden="true" focusable="false"><g transform="translate(6 23)" stroke="#285446" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 31)"><g transform="translate(4 25)"><path d="M0 8h48v34H0z" fill="#92b9a4"/><path d="M48 20h18l12 12v10H48z" fill="#d9e6d7"/><path d="M57 24h7l6 8H57z" fill="#7cab91"/><circle cx="15" cy="43" r="6" fill="#244d42"/><circle cx="63" cy="43" r="6" fill="#244d42"/></g><g transform="translate(87 32)"><path d="M0 9 17 0l17 9v22l-17 9L0 31z" fill="#d6b673"/><path d="M0 9l17 9 17-9M17 18v22m-8-36 17 9v8" fill="none"/></g><g transform="translate(110 0)"><circle cx="17" cy="14" r="9" fill="#e1b58d"/><path d="M4 65V39a13 13 0 0 1 26 0v26m-21 0v21m15-21v21m6-46 16 10h14" fill="#7caa95"/></g><g transform="translate(128 36)"><rect x="0" y="0" width="34" height="20" rx="3" fill="#efefdb"/><path d="M6 5v10m4-10v10m5-10v10m5-10v10m4-10v10m4-10v10" fill="none"/></g></g></g></svg>
-        <span>Recebimento</span>
-      </span>
-      <span class="import-cover-stage" style="--step:1">
-        <svg viewBox="0 29 180 115" aria-hidden="true" focusable="false"><g transform="translate(6 23)" stroke="#285446" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(0 38)"><g transform="translate(13 1)"><rect x="0" y="0" width="55" height="68" rx="7" fill="#c0dbcb"/><path d="M0 23h55M0 45h55M11 11h3m-3 22h3m-3 22h3m8-44h22m-22 22h22m-22 22h22" fill="none"/></g><path d="M70 35h22V10h19m-19 25v28h19" fill="none" stroke="#72e0b8" stroke-width="3"/><g transform="translate(115 -6)"><path d="M0 1h21l7 7v30H0z" fill="#fff2ce"/><path d="M21 1v8h7M6 15h15M6 22h15M6 29h10" fill="none"/></g><g transform="translate(115 44)"><path d="M0 1h21l7 7v30H0z" fill="#fff2ce"/><path d="M21 1v8h7M6 15h15M6 22h15M6 29h10" fill="none"/></g></g></g></svg>
-        <span>Oracle R12</span>
-      </span>
-      <span class="import-cover-stage" style="--step:2">
-        <svg viewBox="0 29 180 115" aria-hidden="true" focusable="false"><g transform="translate(6 23)" stroke="#285446" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(28 28)"><path d="M0 28 50 0l50 28v64H0z" fill="#c4d7c6"/><path d="M0 28 50 0l50 28M12 92V39h76v53M13 54h74M13 72h74" fill="none"/><path d="M21 54V42h16v12m7 0V41h16v13m5 18V59h17v13m-55 0V61h17v11m10 20V78h24v14" fill="#d6b673"/><circle cx="115" cy="72" r="16" fill="#b7e6bf"/><path d="m108 72 5 5 9-10" fill="none" stroke-width="3"/></g></g></svg>
-        <span>Estoque</span>
-      </span>
-    </span>
-    <span class="audit-cover-copy"><strong>Do recebimento ao estoque</strong><small>Integração de dados fiscais e de importação</small></span>
-    <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span>
-  </button>
+  <div id="open-import" class="audit-cover process-cover">
+ <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
+ <div class="dock-interaction">
+  <button type="button" class="dock-trigger" aria-label="Clique no caminhão para iniciar o recebimento"><svg viewBox="0 0 100 55" aria-hidden="true"><rect x="4" y="5" width="55" height="34" rx="6" fill="#a2cfba"/><path d="M59 14h21l15 16v9H59z" fill="#f3ce79"/><path d="M65 19h12l11 11H65z" fill="#37594b"/><circle cx="23" cy="42" r="9" fill="#15342b" stroke="#b7d9c6" stroke-width="3"/><circle cx="75" cy="42" r="9" fill="#15342b" stroke="#b7d9c6" stroke-width="3"/></svg><span>Clique no caminhão</span></button>
+  <div class="import-cover-art dock-panels">
+ <div class="import-cover-stage" data-dock-panel="receiving">
+  <div class="dock-window">
+   <div class="dock-doorway" aria-hidden="true"><div class="dock-door"></div><span class="dock-arrived"><svg viewBox="0 0 100 55" aria-hidden="true"><rect x="4" y="5" width="55" height="34" rx="6" fill="#a2cfba"/><path d="M59 14h21l15 16v9H59z" fill="#f3ce79"/><path d="M65 19h12l11 11H65z" fill="#37594b"/><circle cx="23" cy="42" r="9" fill="#15342b" stroke="#b7d9c6" stroke-width="3"/><circle cx="75" cy="42" r="9" fill="#15342b" stroke="#b7d9c6" stroke-width="3"/></svg></span></div>
+   <span class="dock-worker"><svg viewBox="0 0 60 76" aria-hidden="true"><circle cx="30" cy="16" r="12" fill="#eec298"/><path d="M18 15c-2-13 23-17 24-2l-8-2-4-4-6 6z" fill="#142e28"/><path d="M15 70V48c0-13 6-20 15-20s15 7 15 20v22" fill="#5ba283" stroke="#285446" stroke-width="3"/><path d="M40 42l13 12" stroke="#eec298" stroke-width="7" stroke-linecap="round"/></svg></span><span class="dock-parcel" aria-hidden="true"></span><span class="dock-paper dock-intake-note" aria-hidden="true"><svg viewBox="0 0 36 46"><path d="M4 2h20l8 8v34H4z" fill="#fff1c7" stroke="#9e824c" stroke-width="2"/><path d="M23 3v9h8M10 21h15m-15 7h15m-15 7h9" fill="none" stroke="#8c6d36" stroke-width="2"/></svg></span>
+  </div>
+  <span>Recebimento</span>
+ </div>
+ <div class="import-cover-stage" data-dock-panel="oracle">
+  <div class="dock-window">
+   <div class="dock-database" aria-hidden="true"><i></i><i></i><i></i></div>
+   <div class="dock-outputs"><span><span class="dock-paper " aria-hidden="true"><svg viewBox="0 0 36 46"><path d="M4 2h20l8 8v34H4z" fill="#fff1c7" stroke="#9e824c" stroke-width="2"/><path d="M23 3v9h8M10 21h15m-15 7h15m-15 7h9" fill="none" stroke="#8c6d36" stroke-width="2"/></svg></span><small>Nacionalização</small></span><span><span class="dock-paper " aria-hidden="true"><svg viewBox="0 0 36 46"><path d="M4 2h20l8 8v34H4z" fill="#fff1c7" stroke="#9e824c" stroke-width="2"/><path d="M23 3v9h8M10 21h15m-15 7h15m-15 7h9" fill="none" stroke="#8c6d36" stroke-width="2"/></svg></span><small>NF de venda</small></span></div>
+  </div>
+  <span>Oracle R12</span>
+ </div>
+ <div class="import-cover-stage" data-dock-panel="stock">
+  <div class="dock-window dock-stock">
+   <div class="dock-shelves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <span class="dock-stock-worker"><svg viewBox="0 0 60 76" aria-hidden="true"><circle cx="30" cy="16" r="12" fill="#eec298"/><path d="M18 15c-2-13 23-17 24-2l-8-2-4-4-6 6z" fill="#142e28"/><path d="M15 70V48c0-13 6-20 15-20s15 7 15 20v22" fill="#5ba283" stroke="#285446" stroke-width="3"/><path d="M40 42l13 12" stroke="#eec298" stroke-width="7" stroke-linecap="round"/></svg></span><span class="dock-paper dock-stock-note" aria-hidden="true"><svg viewBox="0 0 36 46"><path d="M4 2h20l8 8v34H4z" fill="#fff1c7" stroke="#9e824c" stroke-width="2"/><path d="M23 3v9h8M10 21h15m-15 7h15m-15 7h9" fill="none" stroke="#8c6d36" stroke-width="2"/></svg></span>
+  </div>
+  <span>Estoque</span>
+ </div>
+</div>
+  <p class="dock-status" role="status"></p>
+ </div>
+ <span class="audit-cover-copy"><strong>Do recebimento ao estoque</strong><small>Integração de dados fiscais e de importação</small></span>
+ <button id="import-open-details" type="button" aria-label="Explorar o fluxo de importação no ERP Oracle R12"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button>
+</div>
   <div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · ERP INDUSTRIAL</span><h3>Fluxo de importação no ERP Oracle R12</h3><p>Da redigitação de itens à integração entre Compras, Logística, Fiscal e Estoque.</p></div><details><summary>Minha atuação</summary><p>Mapeei o fluxo do recebimento ao estoque com as áreas envolvidas. Apoiei a implantação e a homologação das integrações no Oracle R12, validando com a equipe o trânsito dos dados de importação entre Compras, Logística, Fiscal e Estoque.</p><p><strong>Evolução proposta</strong> — acompanhar as falhas de integração e preparar o reprocessamento de pedidos com divergência.</p></details></div>
 </article>
 <article class="feature-card" id="featured-pdv">
@@ -3797,7 +3873,7 @@ accessForm.addEventListener('submit',event=>{
 </dialog>
 <script>
 (() => {
- const cover = document.getElementById('open-import');
+ const cover = document.getElementById('import-open-details');
  const modal = document.getElementById('import-journey');
  const art = modal.querySelector('.journey-art');
  const title = modal.querySelector('figcaption strong');
@@ -3936,6 +4012,93 @@ accessForm.addEventListener('submit',event=>{
    openImport();
   } else {
    cover.focus({preventScroll:true});
+  }
+ });
+})();
+</script>
+<script>
+(() => {
+ const interaction = document.querySelector('#open-import .dock-interaction');
+ const trigger = interaction.querySelector('.dock-trigger');
+ const status = interaction.querySelector('.dock-status');
+ const dock = interaction.querySelector('.dock-doorway');
+ const intake = interaction.querySelector('.dock-intake-note');
+ const oracle = interaction.querySelector('.dock-database');
+ const national = interaction.querySelector('.dock-outputs .dock-paper');
+ const stock = interaction.querySelector('.dock-stock-note');
+ const boxes = [...interaction.querySelectorAll('.dock-shelves i')];
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const noteMarkup = "<span class=\"dock-paper \" aria-hidden=\"true\"><svg viewBox=\"0 0 36 46\"><path d=\"M4 2h20l8 8v34H4z\" fill=\"#fff1c7\" stroke=\"#9e824c\" stroke-width=\"2\"/><path d=\"M23 3v9h8M10 21h15m-15 7h15m-15 7h9\" fill=\"none\" stroke=\"#8c6d36\" stroke-width=\"2\"/></svg></span>";
+ const truckMarkup = "<svg viewBox=\"0 0 100 55\" aria-hidden=\"true\"><rect x=\"4\" y=\"5\" width=\"55\" height=\"34\" rx=\"6\" fill=\"#a2cfba\"/><path d=\"M59 14h21l15 16v9H59z\" fill=\"#f3ce79\"/><path d=\"M65 19h12l11 11H65z\" fill=\"#37594b\"/><circle cx=\"23\" cy=\"42\" r=\"9\" fill=\"#15342b\" stroke=\"#b7d9c6\" stroke-width=\"3\"/><circle cx=\"75\" cy=\"42\" r=\"9\" fill=\"#15342b\" stroke=\"#b7d9c6\" stroke-width=\"3\"/></svg>";
+ const wait = ms => new Promise(resolve => setTimeout(resolve, motion.matches ? Math.min(280, ms) : ms));
+
+ function center(element) {
+  const box = element.getBoundingClientRect();
+  return [box.left + scrollX + box.width / 2, box.top + scrollY + box.height / 2];
+ }
+
+ async function fly(markup, width, origin, destination, duration, arriving) {
+  if (motion.matches) {
+   arriving?.();
+   await wait(220);
+   return;
+  }
+  const flyer = document.createElement('span');
+  flyer.className = 'dock-flyer';
+  flyer.setAttribute('aria-hidden','true');
+  flyer.style.width = width + 'px';
+  flyer.style.left = origin[0] - width / 2 + 'px';
+  flyer.style.top = origin[1] - (width * (arriving ? .275 : .6389)) + 'px';
+  flyer.innerHTML = markup;
+  document.body.append(flyer);
+  const dx = destination[0] - origin[0];
+  const dy = destination[1] - origin[1];
+  const animation = flyer.animate([
+   {transform:'translate(0,0)'},
+   {transform:'translate(' + dx * .58 + 'px,' + (dy * .58 - (arriving ? 0 : 9)) + 'px)',offset:.62},
+   {transform:'translate(' + dx + 'px,' + dy + 'px)'}
+  ], {duration, easing:'ease-in-out', fill:'forwards'});
+  const doorTimer = arriving ? setTimeout(arriving, duration * .74) : null;
+  try {await animation.finished;} finally {clearTimeout(doorTimer);flyer.remove();}
+ }
+
+ trigger.addEventListener('click', async () => {
+  if (trigger.getAttribute('aria-disabled') === 'true') return;
+  trigger.setAttribute('aria-disabled','true');
+  interaction.className = 'dock-interaction';
+  boxes.forEach(box => box.classList.remove('is-stocked'));
+  try {
+   status.textContent = 'O caminhão está a caminho do recebimento.';
+   interaction.classList.add('is-door-visible');
+   const destination = center(dock);
+   const truckWidth = dock.getBoundingClientRect().width * .69;
+   await fly(truckMarkup, truckWidth, [scrollX - truckWidth, destination[1]], destination, 1900,
+    () => interaction.classList.add('is-door-open'));
+   interaction.classList.add('is-truck-in');
+   await wait(270);
+   interaction.classList.add('is-unloading');
+   status.textContent = 'O atendente recebe a caixa e a nota fiscal.';
+   await wait(780);
+   interaction.classList.remove('is-unloading');
+   status.textContent = 'A nota fiscal segue para o Oracle R12.';
+   await fly(noteMarkup, 22, center(intake), center(oracle), 890);
+   interaction.classList.add('is-database','is-processing');
+   status.textContent = 'O Oracle R12 processa os dados.';
+   await wait(1140);
+   interaction.classList.remove('is-processing');
+   interaction.classList.add('is-issued');
+   status.textContent = 'O Oracle R12 gera a nota de nacionalização e a nota fiscal de venda.';
+   await wait(950);
+   await fly(noteMarkup, 22, center(national), center(stock), 890);
+   interaction.classList.add('is-stocking');
+   status.textContent = 'A nota de nacionalização chega ao estoque. As caixas entram uma por vez.';
+   for (const box of boxes) {
+    await wait(265);
+    box.classList.add('is-stocked');
+   }
+   status.textContent = 'Estoque atualizado. Clique no caminhão para repetir.';
+  } finally {
+   trigger.removeAttribute('aria-disabled');
   }
  });
 })();
