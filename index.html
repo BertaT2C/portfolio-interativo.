@@ -135,13 +135,13 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-option{display:flex;align-items:baseline;gap:6px;margin-top:4px}
 .chat-option>span:first-child{color:#175c49}
 @media(max-width:760px){#destaques #telas-whatsapp{min-height:400px}}
-.chat-message{display:grid;grid-template-rows:1fr}
+.chat-message{display:grid;grid-template-rows:1fr;flex:none}
 .chat-message-content{display:flex;min-height:0;overflow:hidden}
 .chat-message-user .chat-message-content{justify-content:flex-end}
 #telas-whatsapp .chat-message .bubble{box-sizing:border-box;margin-top:8px;padding:7px 9px;text-align:left;font-size:clamp(12px,1.3vw,14px);line-height:1.38}
 .chat-cnpj{display:inline-block;font-family:ui-monospace,monospace;white-space:nowrap}
 .chat-message[hidden]{display:none}
-#telas-whatsapp .chat-transcript.is-interactive{display:block;overflow-y:auto;overscroll-behavior:contain}
+#telas-whatsapp .chat-transcript.is-interactive{display:block;overflow-y:auto;overscroll-behavior:contain;overflow-anchor:none;scroll-behavior:auto}
 .chat-transcript.is-interactive .chat-thread{
  display:flex;flex-direction:column;justify-content:flex-end;min-height:100%;
 }
@@ -208,9 +208,11 @@ dialog:has(.audit-comparison){width:min(1150px,calc(100% - 24px))}
 .chat-compose button[type="submit"] svg{width:19px;height:19px}
 #telas-whatsapp #explore-whatsapp{border:0;background:none;padding:0}
 @media(prefers-reduced-motion:no-preference){
- #telas-whatsapp .chat-transcript:is(.is-playing,.is-interactive) .chat-message:not([hidden]):not(.is-typing){animation:chat-message-rise .56s ease-out both}
+ #telas-whatsapp .chat-transcript.is-playing .chat-message:not([hidden]):not(.is-typing){animation:chat-message-rise .56s ease-out both}
+ #telas-whatsapp .chat-transcript.is-interactive .chat-message:not([hidden]):not(.is-typing){animation:chat-interactive-fade .26s ease-out both}
  #telas-whatsapp .chat-transcript.is-playing .chat-cnpj{animation:chat-cnpj-typing 1.65s steps(18,end) .38s both}
 }
+@keyframes chat-interactive-fade{from{opacity:0}to{opacity:1}}
 @keyframes chat-message-rise{
  from{grid-template-rows:0fr;opacity:0;transform:translateY(8px)}
  to{grid-template-rows:1fr;opacity:1;transform:translateY(0)}
@@ -1573,7 +1575,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
   </div>
  </form>
  <span class="chat-foot">Simulação de atendimento</span>
-</div><button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p><strong>Problema</strong><br>O corretor precisava de orientação para acessar os serviços pelo WhatsApp, e parte das solicitações de rotina acabava no atendimento humano.</p><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p><strong>Problema</strong><br>O processamento dos arquivos de auditoria de Compras e Contas a Pagar era manual, o que consumia tempo da equipe antes mesmo da conferência das exceções.</p><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
+</div><button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p><strong>Problema identificado</strong><br>O corretor precisava de orientação para acessar os serviços pelo WhatsApp, e parte das solicitações de rotina acabava no atendimento humano.</p><p><strong>Atuação no projeto</strong><br>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p><p><strong>Evolução</strong><br>Evolução da jornada de autosserviço para orientar o corretor, direcionar as solicitações e encaminhar ao atendimento humano quando necessário.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p><strong>Problema identificado</strong><br>O processamento dos arquivos de auditoria de Compras e Contas a Pagar era manual, o que consumia tempo da equipe antes mesmo da conferência das exceções.</p><p><strong>Atuação no projeto</strong><br>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p><p><strong>Evolução</strong><br>Automação do processamento de arquivos, com preservação das evidências e possibilidade de ampliar o fluxo para outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
   <div id="open-import" class="audit-cover process-cover">
  <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
  <button type="button" class="chat-invite dock-trigger" aria-label="Venha interagir! Clique aqui e veja como acontece o recebimento no Oracle R12"><span class="interaction-orb" aria-hidden="true">
@@ -1680,7 +1682,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 </div>
   <button id="pdv-open-details" class="pdv-open-details" type="button" aria-label="Explorar: Do pedido ao preparo da bebida"><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button>
   </div>
-  <div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÃO · REGRAS E BDD</span><h3>Do pedido ao preparo da bebida</h3><p>Integração do ponto de venda ao sistema automatizado de bebidas (ABS).</p></div><details><summary>Minha atuação</summary><p><strong>Problema</strong><br>O cliente tinha até 30 minutos para reabastecer o copo, mas o processo não controlava esse prazo. A operação não tinha como verificar se o refil ainda estava dentro da janela permitida.</p><p>Detalhei as regras de categoria, sabor, copo, gelo, tamanho e consumo em histórias de usuário, critérios de aceite e cenários BDD.</p></details></div>
+  <div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÃO · REGRAS E BDD</span><h3>Do pedido ao preparo da bebida</h3><p>Integração do ponto de venda ao sistema automatizado de bebidas (ABS).</p></div><details><summary>Minha atuação</summary><p><strong>Problema identificado</strong><br>O cliente tinha até 30 minutos para reabastecer o copo, mas o processo não controlava esse prazo. A operação não tinha como verificar se o refil ainda estava dentro da janela permitida.</p><p><strong>Atuação no projeto</strong><br>Detalhei as regras de categoria, sabor, copo, gelo, tamanho e consumo em histórias de usuário, critérios de aceite e cenários BDD.</p><p><strong>Evolução</strong><br>Prototipagem do controle de refil com QR Code e validade de 30 minutos, integrada à jornada do caixa e da máquina de bebidas.</p></details></div>
 </article></div></div></section>
 <div aria-labelledby="projects-title"><div class="section-top"><div><h3 id="projects-title">Demais projetos</h3><p>Aqui, você encontra alguns trabalhos, de canais digitais e automação a integrações e implantação de ERP.</p></div></div><div class="grid" id="grid"></div><div class="more-row"><button class="more" id="more" aria-expanded="false">Ver outros projetos +</button></div></div>
 </section>
@@ -3399,8 +3401,15 @@ accessForm.addEventListener('submit',event=>{
   return {row, bubble};
  }
 
+ let scrollFrame;
  function scrollToLatest() {
-  transcript.scrollTop = transcript.scrollHeight;
+  transcript.scrollTo({top:transcript.scrollHeight, behavior:'instant'});
+  cancelAnimationFrame(scrollFrame);
+  scrollFrame = requestAnimationFrame(() => {
+   if (transcript.classList.contains('is-interactive')) {
+    transcript.scrollTo({top:transcript.scrollHeight, behavior:'instant'});
+   }
+  });
  }
 
  function showTyping() {
