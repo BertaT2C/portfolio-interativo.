@@ -145,43 +145,13 @@
 @media(max-width:1000px){.flow-panel .flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:550px){.flow-panel .flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media (any-pointer:fine){:root{--abs-hand:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2036%22%3E%3Cpath%20d%3D%22M11%2019V5a3%203%200%200%201%206%200v12c1-3%205-3%206%200%202-2%205-1%206%202%202-1%203%201%203%203v3c0%206-4%2010-10%2010h-4c-5%200-8-3-11-7l-5-7c-2-3%202-6%205-3l4%204Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23102c40%22%20stroke-width%3D%221.8%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M17%2017v6m6-6v6m6-4v4%22%20fill%3D%22none%22%20stroke%3D%22%23102c40%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E") 12 2, pointer}body,button,input,select,option,textarea,label,a,summary,[role="button"],[tabindex],.ticket,.reader{cursor:var(--abs-hand)!important}button *,a *,label *,[role="button"] *, .ticket *, .reader *{cursor:inherit!important}button:disabled,input:disabled,select:disabled{cursor:default!important}.ticket:active,.ticket:active *{cursor:grabbing!important}}
 
 #introDialog.postit,#pickupDialog.postit,.machine-guide.postit{position:relative;overflow:visible;background:#fff1a6;color:#3d321c;border:1px solid #ebd77b;border-radius:5px;box-shadow:2px 6px 12px #412e272b}
 #introDialog.postit,#pickupDialog.postit{position:fixed;box-sizing:border-box;max-height:calc(100dvh - 32px);padding:36px 24px 24px;overflow:auto;box-shadow:0 18px 50px #061c354d}
 .postit::before{content:"";position:absolute;top:8px;left:50%;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff9289,#b62c27 72%);box-shadow:2px 2px 3px #51231e70;transform:translateX(-50%);pointer-events:none}
 #introDialog.postit p{color:#504326}
 .intro-start-action{position:relative}
-.intro-tap-cue{
- position:absolute;z-index:1;left:84%;top:36%;width:clamp(112px,34vw,176px);aspect-ratio:1;translate:-42% -34%;
- pointer-events:none
-}
-.intro-tap-cue[hidden]{display:none}
-.intro-tap-cue img{
- display:block;width:100%;height:auto;transform-origin:top left;
- filter:drop-shadow(0 5px 7px #47231340)
-}
-.intro-tap-cue::before{
- content:"";position:absolute;top:34%;left:42%;width:28px;height:28px;border:2px solid #fff1ad;
- border-radius:50%;box-shadow:0 0 10px #ffe497b3;transform:translate(-40%,-40%);opacity:0
-}
 @media(min-height:440px){#introDialog.postit{overflow:visible}}
-@media(max-height:439px){.intro-tap-cue{display:none}}
-@media(prefers-reduced-motion:no-preference){
- #introDialog[open] .intro-tap-cue img{animation:abs-hand-tap 3.5s ease-in-out .25s infinite both}
- #introDialog[open] .intro-tap-cue::before{animation:abs-tap-ring 3.5s ease-out .25s infinite}
-}
-@keyframes abs-hand-tap{
- 0%,100%{opacity:0;transform:translate(31px,26px) rotate(4deg)}
- 21%,62%{opacity:1;transform:translate(6px,8px) rotate(2deg)}
- 36%,48%{opacity:1;transform:translate(0,0) rotate(0)}
- 83%{opacity:0;transform:translate(23px,21px) rotate(4deg)}
-}
-@keyframes abs-tap-ring{
- 0%,34%{opacity:0;transform:translate(-40%,-40%) scale(.45)}
- 39%{opacity:.9}
- 59%,100%{opacity:0;transform:translate(-40%,-40%) scale(1.35)}
-}
 .machine-heading{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:14px}
 .machine-heading h2{margin:0}
 .machine-guide.postit{max-width:26rem;flex:1 1 230px;padding:25px 14px 12px;font-size:14px;line-height:1.4}
@@ -191,19 +161,16 @@
 .order-panel .guide-target{outline:3px solid #ae7417;outline-offset:3px}
 .order-guide{display:flex;align-items:center;gap:10px;margin:10px 0 4px;padding:9px 10px;background:#fff1a6;border:1px solid #dcc66c;border-radius:6px;color:#3d321c;font-size:14px;line-height:1.4}
 .order-guide[hidden],.order-guide button[hidden]{display:none}
-.order-guide-finger{flex:none;font-size:23px;animation:guidePoint 1s ease-in-out infinite alternate}
 .order-guide button{margin-left:auto;flex:none;background:#fff9db;color:#433113;border:1px solid #a87825;min-height:44px;padding:5px 10px}
 .order-guide .guide-arrow{display:none}
 .order-panel .two > .order-guide{grid-column:1/-1}
 .order-panel .buttons > .order-guide{flex-basis:100%;order:1}
 .machine-heading .order-guide{margin:0 0 0 auto;flex:1 1 230px;max-width:26rem}
-@keyframes guidePoint{to{transform:translateY(-4px)}}
 @media(max-width:720px){
   .order-guide .guide-arrow{display:inline;font-size:22px}
   .order-guide .guide-next-label{display:none}
-  .order-guide-finger,.machine-heading .order-guide .guide-arrow{display:none}
+  .machine-heading .order-guide .guide-arrow{display:none}
 }
-@media(prefers-reduced-motion:reduce){.order-guide-finger{animation:none}}
 
 .order-panel h2{font-size:clamp(24px,2.2vw,30px)}
 .order-panel label{font-size:clamp(16px,1.3vw,18px);line-height:1.25;color:#284e5d}
@@ -211,14 +178,12 @@
 .order-panel .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .order-panel .two > div:not(.order-guide){grid-row:1;min-width:0}
 .order-panel .two > .order-guide{grid-row:2}
-.order-guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;padding:29px 8px 7px}
-.order-guide-finger{position:absolute;left:var(--guide-position,50%);top:1px;translate:-50% 0;font-size:23px;line-height:1;animation:none}
+.order-guide{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;padding:9px 8px 7px}
 #orderGuideText{align-self:center}
 .order-guide button{min-height:36px;font-size:12px;padding:4px 8px}
-.machine-heading .order-guide{padding-top:31px}
+.machine-heading .order-guide{padding-top:9px}
 @media(max-width:720px){
   .order-panel input,.order-panel select{padding-inline:6px}
-  .order-guide-finger{display:block}
   .order-guide button{min-width:44px;min-height:44px}
 }
 
@@ -308,32 +273,6 @@ html{scroll-padding-top:calc(var(--sim-nav-height,5.25rem) + 10px)}
 .sim-header .abs-portfolio-home{background:#8ce3db;color:#102c40;border-color:#8ce3db}
 #introDialog .abs-portfolio-links{justify-content:center;margin:0 0 14px}
 #introDialog .abs-portfolio-links a{color:#215c52}
-</style><style id="portfolio-tap-guide-style">
-.portfolio-tap-guide {
- position:fixed;inset:auto;margin:0;padding:0;overflow:visible;width:54px;height:54px;
- border:0;background:transparent;pointer-events:none;z-index:100;
-}
-.portfolio-tap-guide[hidden] {display:none;}
-.portfolio-tap-guide::backdrop {background:transparent;pointer-events:none;}
-.portfolio-tap-guide img {display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px #2f261880);}
-.portfolio-tap-guide::before {
- content:"";position:absolute;top:19px;left:23px;width:17px;height:17px;border:2px solid #ffd269;border-radius:50%;
- transform:translate(-50%,-50%);box-shadow:0 0 5px #4e360a;opacity:.85;
-}
-@media(prefers-reduced-motion:no-preference) {
- .portfolio-tap-guide img {animation:portfolio-finger-tap 1.7s ease-in-out infinite;}
- .portfolio-tap-guide::before {animation:portfolio-finger-ring 1.7s ease-out infinite;}
-}
-@keyframes portfolio-finger-tap {
- 0%,100% {transform:translate(9px,8px);}
- 34%,49% {transform:translate(0,0);}
- 67% {transform:translate(4px,5px);}
-}
-@keyframes portfolio-finger-ring {
- 0%,32% {opacity:0;transform:translate(-50%,-50%) scale(.48);}
- 42% {opacity:.95;}
- 75%,100% {opacity:0;transform:translate(-50%,-50%) scale(1.55);}
-}
 </style>
 
 <header class="sim-header"><h1>Máquina de bebidas ABS</h1><nav class="abs-portfolio-links" aria-label="Meu portfólio">
@@ -363,7 +302,7 @@ html{scroll-padding-top:calc(var(--sim-nav-height,5.25rem) + 10px)}
  <a class="abs-portfolio-back" href="../../#featured-pdv" data-abs-portfolio-back hidden>← Voltar ao portfólio</a>
  <a class="abs-portfolio-home" href="../../#inicio">Conheça meu portfólio</a>
 </nav>
-<div class="intro-start-action"><button type="button" id="introStart" class="primary">Começar simulação</button><span class="intro-tap-cue" aria-hidden="true"><img alt="" width="288" height="288" draggable="false" src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3Cpath%20id%3D%22click-rays%22%20d%3D%22M28%206v8M16%2010l6%206M10%2021l8%202M40%2010l-6%206M46%2021l-8%202%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23click-rays%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cuse%20href%3D%22%23click-rays%22%20fill%3D%22none%22%20stroke%3D%22%23181818%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M23%2047V24a4%204%200%200%201%208%200v15-4a3.6%203.6%200%200%201%207.2%200v6-3a3.5%203.5%200%200%201%207%200v7-3a3.5%203.5%200%200%201%207%200v8c0%204-2%207-4%209H28l-5-6-8-10a4%204%200%200%201%206-5z%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.8%22%2F%3E%3Cpath%20d%3D%22M23%2047V24a4%204%200%200%201%208%200v15-4a3.6%203.6%200%200%201%207.2%200v6-3a3.5%203.5%200%200%201%207%200v7-3a3.5%203.5%200%200%201%207%200v8c0%204-2%207-4%209H28l-5-6-8-10a4%204%200%200%201%206-5z%22%20stroke%3D%22%23181818%22%20stroke-width%3D%222.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"></span></div></dialog><main class="wrap"><section class="panel order-panel" id="ponto-de-venda" tabindex="-1"><div id="orderGuide" class="order-guide" hidden><span class="order-guide-finger" aria-hidden="true">👆</span><span id="orderGuideText" role="status" aria-live="polite"></span><button type="button" id="orderGuideNext" aria-label="Ir para o próximo campo"><span class="guide-next-label">Próximo</span><span class="guide-arrow" aria-hidden="true">↓</span></button></div><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
+<div class="intro-start-action"><button type="button" id="introStart" class="primary">Começar simulação</button></div></dialog><main class="wrap"><section class="panel order-panel" id="ponto-de-venda" tabindex="-1"><div id="orderGuide" class="order-guide" hidden><span id="orderGuideText" role="status" aria-live="polite"></span><button type="button" id="orderGuideNext" aria-label="Ir para o próximo campo"><span class="guide-next-label">Próximo</span><span class="guide-arrow" aria-hidden="true">↓</span></button></div><h2>Ponto de venda (caixa)</h2><div id="pdvDisplay" class="pdv-display" role="status" aria-live="polite"><small>STATUS DO PEDIDO • ABS</small><strong id="pdvNumber">Aguardando pedido</strong><span id="pdvState">PDV conectado</span><span id="pdvAlert" hidden></span></div><div class="two"><div><label for="code">Nome do cliente</label><input id="code" value="Carlos" maxlength="32" autocomplete="off"></div><div><label for="scenario">Cenário</label><select id="scenario"><option value="ok">Normal</option><option value="stock">Estoque mínimo</option><option value="fail">Falha no envio</option></select></div></div><div class="two"><div><label for="type">Bebida</label><select id="type"><option>Suco</option><option>Refrigerante</option></select></div><div><label for="flavor">Sabor</label><select id="flavor"></select></div></div><div class="two"><div><label for="size">Volume</label><select id="size"></select></div><div><label for="ice">Gelo</label><select id="ice"><option value="yes">Com gelo</option><option value="no">Sem gelo</option></select></div></div><label for="mode">Modalidade</label><select id="mode"><option>Restaurante</option><option>Delivery</option></select><p class="order-note" id="deliveryNote" hidden>Entrega com tampa sem furo. O ticket do QR Code deve ser enviado junto com o motoboy.</p><div class="buttons"><button id="start" class="primary">▶ Simular pedido</button><button id="pause" disabled>Pausar</button><button id="reset">Reiniciar</button></div>
 </section><section class="panel machine-panel" id="maquina-de-bebidas" tabindex="-1"><div class="machine-heading"><h2>Máquina ABS</h2><aside id="machineGuide" class="machine-guide postit" aria-label="Como simular um pedido" hidden><strong>Preencha os dados no ponto de venda (caixa).</strong><p>Clique em <b>Simular pedido</b> e veja o que acontece na máquina ABS.</p></aside></div><div class="cabinet"><div class="dispenser"><svg class="machine" viewBox="40 0 248 260" role="img" aria-label="Máquina de bebidas ABS com painel, bico e bandeja em perspectiva">
  <defs>
   <linearGradient id="abs-shell" x2=".9" y2="1" gradientTransform="rotate(12 .5 .5)">
@@ -1792,22 +1731,6 @@ const mobileOrderGuide = matchMedia('(max-width: 52.5rem)');
 let orderGuideIndex = -1;
 
 
-function guideFieldPosition(row, target) {
-  if (!row || matchMedia('(max-width: 18rem)').matches) return '50%';
-  return row.firstElementChild.contains(target) ? '25%' : '75%';
-}
-
-function placeGuideFinger(cue, finger, position, previousRect) {
-  cue.style.setProperty('--guide-position', position);
-  if (!previousRect.width || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const nextRect = finger.getBoundingClientRect();
-  finger.getAnimations().forEach(animation => animation.cancel());
-  finger.animate([
-    {transform: `translate(${previousRect.left - nextRect.left}px,${previousRect.top - nextRect.top}px)`},
-    {transform: 'translate(0,0)'},
-  ], {duration:380, easing:'ease-out'});
-}
-
 function showOrderGuide(index, reveal = false) {
   const previous = document.querySelector('.order-panel .guide-target');
   if (previous) {
@@ -1817,10 +1740,6 @@ function showOrderGuide(index, reveal = false) {
 
   const cue = $('orderGuide');
   const nextButton = $('orderGuideNext');
-  const finger = cue.querySelector('.order-guide-finger');
-  const previousRect = finger.getBoundingClientRect();
-  finger.getAnimations().forEach(animation => animation.cancel());
-  finger.textContent = index === orderGuideSteps.length ? '👇' : '👆';
   orderGuideIndex = index;
   if (index === orderGuideSteps.length) {
     $('machineGuide').hidden = true;
@@ -1831,7 +1750,6 @@ function showOrderGuide(index, reveal = false) {
     if (mobileOrderGuide.matches) {
       document.querySelector('.machine-panel').scrollIntoView({block:'start'});
     }
-    placeGuideFinger(cue, finger, '50%', previousRect);
     return;
   }
 
@@ -1854,18 +1772,8 @@ function showOrderGuide(index, reveal = false) {
     target.scrollIntoView({block:'nearest'});
     if (!mobileOrderGuide.matches) target.focus({preventScroll:true});
   }
-  const position = guideFieldPosition(row, target);
-  placeGuideFinger(cue, finger, position, previousRect);
 }
 
-window.addEventListener('resize', () => {
-  const finger = $('orderGuide').querySelector('.order-guide-finger');
-  finger.getAnimations().forEach(animation => animation.cancel());
-  const target = document.querySelector('.order-panel .guide-target');
-  const row = target?.closest('.two');
-  const position = guideFieldPosition(row, target);
-  $('orderGuide').style.setProperty('--guide-position', position);
-});
 
 $('orderGuideNext').addEventListener('click', () => showOrderGuide(orderGuideIndex + 1, true));
 orderGuideSteps.forEach(([id], index) => {
@@ -1920,14 +1828,6 @@ introDialog.addEventListener('close', () => {
 });
 if (!simNavLinks.some(link => link.hash === location.hash)) {
  introDialog.showModal();
- const introCue = introDialog.querySelector('.intro-tap-cue');
- const hideIntroCue = () => { introCue.hidden = true; };
- const introCueTimer = setTimeout(hideIntroCue, 10000);
- introDialog.addEventListener('click', () => {
-  clearTimeout(introCueTimer);
-  hideIntroCue();
- }, {once:true});
- introDialog.addEventListener('close', () => clearTimeout(introCueTimer), {once:true});
 }
 $('pickupOk').addEventListener('click', () => $('pickupDialog').close('ticket'));
 $('pickupDialog').addEventListener('close', () => {
@@ -2022,112 +1922,6 @@ $('requestBpmn').onclick=()=> $('bpmnDialog').showModal();$('bpmnClose').onclick
  if (origin === 'portfolio' || cameFromPortfolio) {
   document.querySelectorAll('[data-abs-portfolio-back]').forEach(link => { link.hidden = false; });
  }
-})();
-</script><script>
-(() => {
- const selector = "#orderGuideNext, #start, #ticket, #reader, #pickupOk, #requestBpmn, #expireDemo";
- const seen = new WeakSet();
- const cue = document.createElement('div');
- cue.className = 'portfolio-tap-guide';
- cue.setAttribute('aria-hidden','true');
- cue.hidden = true;
- const image = document.createElement('img');
- image.alt = '';
- image.width = 54;
- image.height = 54;
- image.src = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3Cpath%20id%3D%22click-rays%22%20d%3D%22M28%206v8M16%2010l6%206M10%2021l8%202M40%2010l-6%206M46%2021l-8%202%22%2F%3E%3C%2Fdefs%3E%3Cuse%20href%3D%22%23click-rays%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225.2%22%20stroke-linecap%3D%22round%22%2F%3E%3Cuse%20href%3D%22%23click-rays%22%20fill%3D%22none%22%20stroke%3D%22%23181818%22%20stroke-width%3D%222.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M23%2047V24a4%204%200%200%201%208%200v15-4a3.6%203.6%200%200%201%207.2%200v6-3a3.5%203.5%200%200%201%207%200v7-3a3.5%203.5%200%200%201%207%200v8c0%204-2%207-4%209H28l-5-6-8-10a4%204%200%200%201%206-5z%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224.8%22%2F%3E%3Cpath%20d%3D%22M23%2047V24a4%204%200%200%201%208%200v15-4a3.6%203.6%200%200%201%207.2%200v6-3a3.5%203.5%200%200%201%207%200v7-3a3.5%203.5%200%200%201%207%200v8c0%204-2%207-4%209H28l-5-6-8-10a4%204%200%200%201%206-5z%22%20stroke%3D%22%23181818%22%20stroke-width%3D%222.8%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E";
- cue.append(image);
- const topLayer = typeof cue.showPopover === 'function';
- if (topLayer) cue.setAttribute('popover','manual');
- document.body.append(cue);
- let active = null, frame = 0, nextChange = 0;
- let viewTop = scrollY, expiresAt = null, hideTimer;
-
- function resetView() {
-  viewTop = scrollY;
-  expiresAt = null;
-  clearTimeout(hideTimer);
-  dismiss();
- }
-
- function dismiss() {
-  if (topLayer && cue.matches(':popover-open')) cue.hidePopover();
-  cue.hidden = true;
-  active = null;
- }
-
- function hotspot(control) {
-  const target = control.querySelector('.video-play svg,.interaction-orb') || control;
-  const bounds = target.getBoundingClientRect();
-  const x = bounds.left + bounds.width * (target === control ? .7 : .63);
-  const y = bounds.top + bounds.height * .55;
-  return {control, x, y};
- }
-
- function findTargets() {
-  const dialogs = [...document.querySelectorAll('dialog:modal')];
-  const modal = document.activeElement?.closest('dialog:modal') || dialogs.at(-1);
-  const width = document.documentElement.clientWidth;
-  const height = document.documentElement.clientHeight;
-  const input = document.getElementById('chat-demo-input');
-  return [...(modal || document).querySelectorAll(selector)].flatMap(control => {
-   if (seen.has(control) || control.matches(':disabled,[aria-disabled="true"],[hidden]') ||
-       control.closest('[inert],[hidden]') ||
-       (control.matches('#chat-demo-compose button') && !input?.value.trim())) return [];
-   const point = hotspot(control);
-   if (point.x < 0 || point.x >= width || point.y < 0 || point.y >= height ||
-       !control.contains(document.elementFromPoint(point.x, point.y))) return [];
-   return [point];
-  }).sort((a,b) => Math.abs(a.y - height * .55) - Math.abs(b.y - height * .55));
- }
-
- function update() {
-  frame = 0;
-  if (document.hidden) return dismiss();
-  if (Math.abs(scrollY - viewTop) >= Math.min(120, innerHeight * .22)) resetView();
-  const now = performance.now();
-  if (expiresAt !== null && now >= expiresAt) return dismiss();
-  const options = findTargets();
-  if (!options.length) return dismiss();
-  if (expiresAt === null) {
-   viewTop = scrollY;
-   expiresAt = now + 10000;
-   hideTimer = setTimeout(dismiss, 10000);
-  }
-  const current = options.findIndex(({control}) => control === active);
-  const index = current < 0 ? 0 : now >= nextChange ? (current + 1) % options.length : current;
-  const {control,x,y} = options[index];
-  cue.style.left = Math.max(0, Math.min(x - 23, document.documentElement.clientWidth - 55)) + 'px';
-  cue.style.top = Math.max(0, Math.min(y - 19, document.documentElement.clientHeight - 55)) + 'px';
-  if (active !== control || now >= nextChange) nextChange = now + 3100;
-  active = control;
-  cue.hidden = false;
-  if (topLayer && !cue.matches(':popover-open')) cue.showPopover();
- }
-
- function queueUpdate() {
-  if (!frame) frame = requestAnimationFrame(update);
- }
-
- document.addEventListener('click', event => {
-  const control = event.target.closest(selector);
-  if (control) seen.add(control);
-  if (active) {
-   expiresAt = performance.now();
-   clearTimeout(hideTimer);
-   dismiss();
-  }
- }, true);
- document.addEventListener('input',queueUpdate);
- document.addEventListener('scroll',queueUpdate,{capture:true,passive:true});
- window.addEventListener('resize',queueUpdate,{passive:true});
- document.addEventListener('visibilitychange',queueUpdate);
- new MutationObserver(changes => {
-  if (changes.some(change => change.type === 'attributes' && change.attributeName === 'open' && change.target.matches('dialog'))) resetView();
-  if (changes.some(change => change.target !== cue)) queueUpdate();
- }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['open','hidden','disabled','aria-disabled']});
- setInterval(() => { if (!document.hidden && active) queueUpdate(); }, 700);
- queueUpdate();
 })();
 </script>
 </html>
