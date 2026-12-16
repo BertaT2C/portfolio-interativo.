@@ -1253,7 +1253,41 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  padding:3px 8px;border-radius:1rem;white-space:nowrap;
  background:#65192d;color:#fff5e7;font:800 .82rem/1.35 system-ui,sans-serif;
 }
-</style></head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
+</style><style id="import-journey-styles">
+#destaques #open-import .video-play span {max-width:8ch;text-align:center;line-height:1.15;}
+#import-journey {
+ inline-size:min(940px,calc(100% - 24px));max-inline-size:none;max-block-size:calc(100dvh - 24px);
+ padding:0;border:1px solid #527a64;border-radius:20px;background:#153a31;color:#f6f6e9;
+ box-shadow:0 24px 72px #071e1a90;overflow:auto;
+}
+#import-journey::backdrop {background:#0a201cd9;}
+.journey-head {display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px clamp(16px,4vw,32px) 12px;}
+.journey-head p {margin:0 0 .35rem;font-size:.72rem;font-weight:750;letter-spacing:.13em;color:#f5d48b;}
+.journey-head h2 {margin:0;color:inherit;font:500 clamp(1.65rem,4vw,2.7rem)/1.1 Georgia,serif;}
+.journey-close {min-width:44px;min-height:44px;border-radius:50%;border:1px solid #8ba493;background:#225143;color:#fff;font-size:1.4rem;}
+.journey-body {padding:0 clamp(12px,3vw,28px) 22px;}
+.journey-body figure {margin:0;}
+.journey-art {display:block;width:100%;height:auto;border-radius:14px;background:#e8f0e8;}
+.journey-art text {font:700 24px system-ui,sans-serif;fill:#204c3d;}
+.journey-art .journey-caption {font-size:18px;fill:#366857;}
+.journey-art .journey-track {fill:none;stroke:#ae7830;stroke-width:4;stroke-dasharray:7 10;stroke-linecap:round;}
+.journey-art .journey-pulse {transform-box:fill-box;transform-origin:center;animation:journey-pulse 1.2s ease-in-out infinite;}
+@keyframes journey-pulse {50% {opacity:.42;transform:scale(.88);}}
+#import-journey.is-paused .journey-pulse {animation-play-state:paused;}
+.journey-body figcaption {min-height:4.9rem;padding:.75rem .25rem;display:grid;gap:.24rem;align-content:start;}
+.journey-body figcaption strong {color:#ffdc86;font-size:1.1rem;}
+.journey-body figcaption span {color:#edf2e8;line-height:1.4;}
+.journey-controls {display:flex;flex-wrap:wrap;gap:7px;}
+.journey-controls button {min-height:44px;border-radius:10px;padding:.5rem .8rem;border:1px solid #6d9c86;background:#245443;color:#fff;}
+.journey-controls button:disabled {opacity:.48;cursor:default;}
+.journey-controls .journey-details {margin-inline-start:auto;background:#ffda82;color:#1e3c30;border-color:#ffda82;font-weight:750;}
+@media(max-width:760px) {
+ #destaques #open-import .video-play span {max-width:17ch;}
+ .journey-controls .journey-details {margin-inline-start:0;}
+}
+@media(prefers-reduced-motion:reduce){.journey-art .journey-pulse {animation:none;}}
+</style>
+</head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
   <div class="orbit-stage">
     <div class="orbit-ring" aria-hidden="true"></div>
@@ -1484,7 +1518,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  </form>
  <span class="chat-foot">Simulação de atendimento</span>
 </div><button type="button" id="explore-whatsapp" class="video-play" aria-label="Abrir a apresentação de WhatsApp e chatbot" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></button></div><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">PRODUTOS DIGITAIS · SEGUROS</span><h3>WhatsApp e chatbot</h3><p>Evolução da jornada de atendimento para facilitar o acesso a serviços e direcionar solicitações de autosserviço.</p></div><details><summary>Minha atuação</summary><p>Discovery, mapeamento AS IS / TO BE, requisitos e critérios de aceite. Colaboração com negócio, arquitetura, desenvolvimento e UX/UI, além do acompanhamento de testes e homologação.</p></details></div></article><article class="feature-card"><button id="open-audit" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da Auditoria Contínua"><span class="audit-cover-kicker">INTEGRAÇÕES · AUTOMAÇÃO</span><span class="audit-illustration" aria-hidden="true"><span class="audit-gear gear-one">⚙</span><span class="audit-gear gear-two">⚙</span><span class="audit-person person-one"><i></i><b></b></span><span class="audit-person person-two"><i></i><b></b></span><span class="audit-laptop"><i></i><b></b></span></span><span class="audit-cover-copy"><strong>Auditoria Contínua</strong><small>Do processo manual à integração automatizada</small></span><span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span></button><div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · AUTOMAÇÃO</span><h3>Auditoria Contínua</h3><p>Integração de dados para automatizar a auditoria, preservar arquivos de origem e ampliar a rastreabilidade. Escopo inicial: Compras e Contas a Pagar.</p></div><details><summary>Minha atuação</summary><p>Estruturação de requisitos e integrações, com foco em evidências, guarda segura dos arquivos e um processo extensível a outras áreas.</p></details></div></article><div class="featured-pair"><article class="feature-card import-feature">
-  <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Abrir os cenários AS IS e TO BE da importação no ERP Oracle R12">
+  <button id="open-import" class="audit-cover process-cover" type="button" aria-label="Clique aqui e veja como acontece a importação no ERP Oracle R12">
     <span class="audit-cover-kicker">ERP ORACLE R12 · COMÉRCIO EXTERIOR</span>
     <span class="import-cover-art" aria-hidden="true">
       <span class="import-cover-track"></span>
@@ -1502,7 +1536,7 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
       </span>
     </span>
     <span class="audit-cover-copy"><strong>Do recebimento ao estoque</strong><small>Integração de dados fiscais e de importação</small></span>
-    <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Explorar</span></span>
+    <span class="video-play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 4.5v15L20 12z"/></svg><span>Clique aqui e veja como acontece</span></span>
   </button>
   <div class="feature-copy"><div class="feature-intro"><span class="feature-tag">INTEGRAÇÕES · ERP INDUSTRIAL</span><h3>Fluxo de importação no ERP Oracle R12</h3><p>Da redigitação de itens à integração entre Compras, Logística, Fiscal e Estoque.</p></div><details><summary>Minha atuação</summary><p>Mapeei o fluxo do recebimento ao estoque com as áreas envolvidas. Apoiei a implantação e a homologação das integrações no Oracle R12, validando com a equipe o trânsito dos dados de importação entre Compras, Logística, Fiscal e Estoque.</p><p><strong>Evolução proposta</strong> — acompanhar as falhas de integração e preparar o reprocessamento de pedidos com divergência.</p></details></div>
 </article>
@@ -2188,7 +2222,7 @@ function openImport(){
  },{once:true});
  selectScenario('as-is');
 }
-document.getElementById('open-import').onclick=openImport;
+
 const studyAccessTitles={
  whatsapp:'Jornada do processo · WhatsApp e chatbot',
  auditoria:'Jornada do processo · Auditoria Contínua',
@@ -3741,6 +3775,170 @@ accessForm.addEventListener('submit',event=>{
    await pause(step.duration);
   }
   button.removeAttribute('aria-disabled');
+ });
+})();
+</script>
+<dialog id="import-journey" aria-labelledby="import-journey-title">
+ <div class="journey-head">
+  <div><p>ERP ORACLE R12 · COMÉRCIO EXTERIOR</p><h2 id="import-journey-title">Do pedido à área fabril</h2></div>
+  <form method="dialog"><button class="journey-close" aria-label="Fechar demonstração">×</button></form>
+ </div>
+ <div class="journey-body">
+  <figure>
+   <svg class="journey-art" viewBox="0 0 720 330" aria-hidden="true"></svg>
+   <figcaption aria-live="polite"><strong></strong><span></span></figcaption>
+  </figure>
+  <div class="journey-controls">
+   <button type="button" data-journey="prev">Anterior</button>
+   <button type="button" data-journey="pause">Pausar</button>
+   <button type="button" data-journey="next">Próxima</button>
+   <button type="button" data-journey="replay">Recomeçar</button>
+   <button type="button" data-journey="details" class="journey-details">Ver cenários AS IS e TO BE</button>
+  </div>
+ </div>
+</dialog>
+<script>
+(() => {
+ const cover = document.getElementById('open-import');
+ const modal = document.getElementById('import-journey');
+ const art = modal.querySelector('.journey-art');
+ const title = modal.querySelector('figcaption strong');
+ const description = modal.querySelector('figcaption span');
+ const previous = modal.querySelector('[data-journey="prev"]');
+ const next = modal.querySelector('[data-journey="next"]');
+ const pause = modal.querySelector('[data-journey="pause"]');
+ const motion = matchMedia('(prefers-reduced-motion: reduce)');
+ const stageDuration = 4400;
+ let index = 0, timer, deadline, remaining, paused, openDetails = false;
+
+ const defs = '<defs>' +
+  '<linearGradient id="journey-sky" x2="0" y2="1"><stop stop-color="#edf5ec"/><stop offset="1" stop-color="#d6e9df"/></linearGradient>' +
+  '<g id="journey-person" stroke="#24473d" stroke-width="3" stroke-linecap="round"><path d="M16 88v18m26-18v18" stroke-width="8"/><path d="M8 80V58c0-16 9-24 22-24 15 0 24 10 24 24v22z" fill="#397660"/><circle cx="30" cy="21" r="15" fill="#e4b38b"/><path d="M16 19C15 1 42-1 45 15l-9-1-4-6-8 8z" fill="#263f37"/></g>' +
+  '<g id="journey-desk" stroke="#76543d" stroke-width="3"><rect x="0" y="0" width="154" height="12" rx="4" fill="#efc695"/><path d="M10 12h134v55H10z" fill="#cb9a71"/><path d="M10 14h134" stroke="#b9855e"/></g>' +
+  '<g id="journey-pc" stroke="#214b3e" stroke-width="3" stroke-linecap="round"><rect width="65" height="40" rx="5" fill="#27584a"/><rect x="5" y="5" width="55" height="30" rx="2" fill="#c4e4c6"/><path d="M32 40v8m-10 0h20M13 14h31m-31 7h23m-23 7h12"/></g>' +
+  '<g id="journey-phone"><path d="M-12 0q12-12 24 0m-24 0h4m16 0h4" fill="none" stroke="#124a3a" stroke-width="6" stroke-linecap="round"/></g>' +
+  '<g id="journey-box" stroke="#9f754a" stroke-width="2"><rect x="-15" y="-13" width="30" height="26" rx="3" fill="#e6b779"/><path d="M0-13v12m-10 7h7"/></g>' +
+  '<g id="journey-truck"><rect x="-46" y="-30" width="62" height="35" rx="5" fill="#3d8269"/><path d="M16-22h20l13 15V5H16z" fill="#e6bc69"/><path d="M23-17h10l8 10H23z" fill="#eff7e9"/><circle cx="-28" cy="6" r="9" fill="#263c35"/><circle cx="32" cy="6" r="9" fill="#263c35"/></g>' +
+  '<g id="journey-plane"><path d="M-33 0l12-6 17 2 15-18 8 2-5 17 19 3q11 5-1 9H10l-17 14-8-1 8-13-17-1z" fill="#f5f7eb" stroke="#245440" stroke-width="2"/><path d="M-15 4h28" stroke="#c79545" stroke-width="3"/></g>' +
+  '<g id="journey-ship"><path d="M-49 0h100L34 18h-65z" fill="#2c6c59" stroke="#184639" stroke-width="2"/><path d="M18 0v-25h18v25" fill="#f0f3e7"/><path d="M-37-2v-14h19v14m4 0v-14h19v14" fill="#e9ad5f" stroke="#936432" stroke-width="2"/></g>' +
+  '<g id="journey-factory" stroke="#456d5e" stroke-width="3"><path d="M0 138V59l48-28v29l48-29v29l50-29v107z" fill="#b8d2c0"/><path d="M107 54V0h22v42" fill="#8bb49f"/><path d="M15 80h28v23H15zm47 0h28v23H62z" fill="#eaf5ec"/><path d="M99 138V91h37v47" fill="#426e5d"/></g>' +
+  '<g id="journey-rack" stroke="#53785e" stroke-width="5"><path d="M0 113V0h149v113M0 36h149M0 73h149M0 110h149" fill="none"/><use href="#journey-box" x="34" y="22"/><use href="#journey-box" x="91" y="22"/><use href="#journey-box" x="111" y="59"/><use href="#journey-box" x="46" y="96"/></g>' +
+  '<g id="journey-note"><path d="M-20-28h30l10 10v47h-40z" fill="#fff5d8" stroke="#957b47" stroke-width="2"/><path d="M-11-10H9m-20 10H9m-20 10H9" stroke="#987e48" stroke-width="2"/></g>' +
+  '<g id="journey-world" fill="#a9cab5" stroke="#7aaa95" stroke-width="2"><path d="M55 74l28-19 62-12 34 24-10 17-31 8-16 21-32 2-28-19z M134 119l35 4 33 25-10 28-14 16-14 37-20-29 3-26-20-28z M174 50l46-14 26 10-16 23-35 8z M312 74l41-25 34 12 27-15 63 16 46 4 52 24 19 24-25 19-25-9-26 22-43-2-21-26-39 8-32-14-27 5-37-19z M345 118l31 1 31 30-12 22-17 38-25-17-3-24-18-20z M531 185l29-14 31 11 17 25-33 18-49-14z"/></g>' +
+  '<g id="journey-brazil" fill="#a9cab5" stroke="#689b83" stroke-width="3"><path d="M332 51l22-18 21 14 38-3 22 21 48 10 29 22-10 28-23 13-17 39-31 20-14 32-30 40-16-16-1-24-23-23-5-26-24-12 2-25-29-17-2-25-29-2-20-24 20-18 25 2 12-18z"/></g>' +
+ '</defs>';
+ const background = '<rect width="720" height="330" rx="18" fill="url(#journey-sky)"/>';
+ const ground = '<path d="M0 249h720v81H0z" fill="#c6dbcb"/><path d="M0 249h720" stroke="#a4c6b4" stroke-width="2"/>';
+ const use = (name, x = 0, y = 0) => '<use href="#journey-' + name + '" x="' + x + '" y="' + y + '"/>';
+ const label = (x, y, text, extra = '') => '<text x="' + x + '" y="' + y + '" ' + extra + '>' + text + '</text>';
+ const mark = (x, y) => '<circle cx="' + x + '" cy="' + y + '" r="7" fill="#e3ac4c" stroke="#4e6e53" stroke-width="2"/>';
+ const dashed = path => '<path class="journey-track" d="' + path + '"/>';
+ const move = (name, path, seconds) => '<g>' + use(name) + '<animateMotion path="' + path + '" dur="' + seconds + 's" begin="indefinite" fill="freeze"/></g>';
+ const deskPerson = (x, y, phone = false) => '<g transform="translate(' + x + ' ' + y + ')">' +
+  use('person',16,0) + '<path d="M60 59q16 18 36 16" fill="none" stroke="#e4b38b" stroke-width="8" stroke-linecap="round"/>' +
+  use('desk',0,72) + use('pc',79,23) +
+  (phone ? '<path d="M28 54 20 38 23 21" fill="none" stroke="#e4b38b" stroke-width="7" stroke-linecap="round"/><g transform="translate(24 22) rotate(-68)">' + use('phone') + '</g>' : '') +
+  '<g class="journey-pulse"><circle cx="104" cy="39" r="4" fill="#bb8133"/><circle cx="115" cy="39" r="4" fill="#bb8133"/><circle cx="126" cy="39" r="4" fill="#bb8133"/></g></g>';
+
+ const stages = [
+  ['Pedido de importação','Compras registra o pedido no computador e entra em contato com o fornecedor.',
+   ground + label(46,54,'Compras') + deskPerson(150,115,true) + '<g class="journey-pulse">' + use('note',395,151) + '</g>' + label(423,158,'Pedido de importação','class="journey-caption"')],
+  ['Fornecedor recebe a ligação','O fornecedor no exterior recebe a ligação e prepara o produto para o envio.',
+   use('world',18,12) + mark(385,106) + label(415,66,'Fornecedor') + '<path class="journey-track" d="M385 107Q491 113 537 170"/>' + '<rect x="499" y="133" width="190" height="173" rx="18" fill="#f2f7ee" stroke="#8db29c"/>' + '<g transform="translate(516 155) scale(.96)">' + deskPerson(0,0,true) + '</g>'],
+  ['Avião segue para o Brasil','O avião leva o produto até o Brasil.',
+   use('world',18,12) + mark(378,103) + mark(186,192) + label(394,98,'Exterior','class="journey-caption"') + label(205,209,'Brasil') +
+   dashed('M378 103 Q244 43 186 192') + move('plane','M378 103 Q244 43 186 192',3.5)],
+  ['Navio chega ao Porto de Santos','Nesta rota ilustrativa, o trecho marítimo termina no Porto de Santos.',
+   use('brazil') + label(350,108,'Brasil') + mark(427,213) + label(375,293,'Porto de Santos') +
+   '<path d="M528 180q12-8 24 0t24 0m18 28q12-8 24 0t24 0" fill="none" stroke="#83b7ab" stroke-width="3"/>' +
+   dashed('M635 126 Q582 209 435 218') + move('ship','M635 126 Q582 209 435 218',3.5)],
+  ['Caminhão sai de Santos','Do porto, o caminhão transporta o produto até a fábrica em São Paulo.',
+   '<path d="M0 187q114-44 214 37t227 27q157-37 279-13v92H0z" fill="#abcfc4"/><path d="M40 260l123-19 99-57 81 19 101-39 190-21" fill="none" stroke="#88a89a" stroke-width="35" stroke-linecap="round"/>' +
+   dashed('M123 247 L163 241 262 184 343 203 444 164 628 143') + mark(123,247) + mark(628,143) +
+   label(50,301,'Santos') + label(555,94,'São Paulo') + move('truck','M123 247 L163 241 262 184 343 203 444 164 590 147',3.5)],
+  ['Recebimento na fábrica','O caminhão entra na fábrica e a equipe recebe a carga.',
+   ground + use('factory',468,103) + label(480,71,'Fábrica') + dashed('M85 240 L504 236') + move('truck','M85 240 L504 236',3.4)],
+  ['Nota de nacionalização','Na fábrica, a equipe fiscal emite a nota de nacionalização no Oracle R12.',
+   ground + label(44,54,'Fiscal · Oracle R12') + deskPerson(150,115) + dashed('M320 149 Q400 128 513 157') +
+   move('note','M320 149 Q400 128 513 157',2.75) + label(405,216,'Nota de nacionalização','class="journey-caption"')],
+  ['Caixas seguem para o estoque','Um colaborador descarrega as caixas. Na bancada, outro registra a entrada no estoque.',
+   ground + label(46,54,'Estoque') + use('truck',105,231) + use('rack',527,125) +
+   '<g><g transform="translate(-28 -83)">' + use('person') + '</g>' + use('box',23,-37) +
+   '<animateMotion path="M183 242 L488 242" dur="3.3s" begin="indefinite" fill="freeze"/></g>' +
+   '<g transform="translate(363 107) scale(.68)">' + deskPerson(0,0) + '</g>'],
+  ['Produto chega à área fabril','Com a entrada registrada, o material sai do estoque e segue para a produção.',
+   ground + use('rack',50,126) + use('factory',510,104) + label(54,86,'Estoque') + label(511,75,'Área fabril') +
+   dashed('M213 241 L633 241') + move('box','M226 227 L620 227',3.4)]
+ ];
+
+ function schedule() {
+  clearTimeout(timer);
+  if (paused || index === stages.length - 1) return;
+  deadline = performance.now() + remaining;
+  timer = setTimeout(() => showStage(index + 1), remaining);
+ }
+
+ function showStage(position) {
+  index = Math.min(stages.length - 1, Math.max(0, position));
+  const [heading, copy, scene] = stages[index];
+  title.textContent = (index + 1) + ' de ' + stages.length + ' · ' + heading;
+  description.textContent = copy;
+  art.innerHTML = defs + background + scene;
+  art.setCurrentTime(0);
+  art.querySelectorAll('animateMotion').forEach(animation => {
+   if (motion.matches) animation.setAttribute('dur', '.001s');
+   animation.beginElement();
+  });
+  if (paused && !motion.matches) art.pauseAnimations();
+  else art.unpauseAnimations();
+  previous.disabled = index === 0;
+  next.disabled = index === stages.length - 1;
+  pause.disabled = next.disabled;
+  remaining = stageDuration;
+  schedule();
+ }
+
+ function setPaused(value) {
+  paused = value;
+  modal.classList.toggle('is-paused', value);
+  pause.textContent = value ? 'Continuar' : 'Pausar';
+  if (value) {
+   clearTimeout(timer);
+   remaining = Math.max(0, deadline - performance.now());
+   art.pauseAnimations();
+  } else {
+   art.unpauseAnimations();
+   schedule();
+  }
+ }
+
+ cover.addEventListener('click', () => {
+  modal.showModal();
+  paused = motion.matches;
+  modal.classList.toggle('is-paused', paused);
+  pause.textContent = paused ? 'Continuar' : 'Pausar';
+  showStage(0);
+ });
+ modal.querySelector('.journey-controls').addEventListener('click', event => {
+  const action = event.target.closest('button')?.dataset.journey;
+  if (action === 'prev') showStage(index - 1);
+  if (action === 'next') showStage(index + 1);
+  if (action === 'pause') setPaused(!paused);
+  if (action === 'replay') showStage(0);
+  if (action === 'details') {
+   openDetails = true;
+   modal.close();
+  }
+ });
+ modal.addEventListener('close', () => {
+  clearTimeout(timer);
+  art.pauseAnimations();
+  if (openDetails) {
+   openDetails = false;
+   openImport();
+  } else {
+   cover.focus({preventScroll:true});
+  }
  });
 })();
 </script>
