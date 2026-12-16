@@ -1084,21 +1084,15 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 .personal-story-note.is-hanging .personal-story-pin {left:22px;}
 .personal-story-pin::before {
  content:"";display:block;width:32px;height:32px;border-radius:50%;
- background:radial-gradient(circle at 33% 28%,#ff9d9c,#b92f43 51%,#74152a 88%);
+ background:radial-gradient(circle at 33% 28%,#ff9291,#d72242 48%,#88132c 88%);
  box-shadow:2px 4px 5px #34131b70;
- animation:personal-pin-glow 2.5s ease-in-out infinite;
 }
 .personal-story-pin:focus-visible {outline:2px solid #9c2a42;outline-offset:1px;background:#fff4dfa6;}
-@keyframes personal-pin-glow {
- 0%,100% {opacity:.42;filter:brightness(.68);}
- 50% {opacity:1;filter:brightness(1.5) drop-shadow(0 0 10px #ff6d81);}
-}
 @media(max-width:760px) {
  .personal-story-note.is-hanging {rotate:6deg;translate:12px 0;}
 }
 @media(prefers-reduced-motion:reduce) {
  .personal-story-note,.personal-story-pin {transition:none;}
- .personal-story-pin::before {animation:none;}
 }
 .personal-story-note p{margin:0 0 15px;font-size:var(--portfolio-copy,1.125rem);line-height:1.6}
 .personal-story-note p:last-child{margin-bottom:0}
@@ -1258,9 +1252,6 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
  position:absolute;left:calc(100% - 4px);top:50%;translate:0 -50%;
  padding:3px 8px;border-radius:1rem;white-space:nowrap;
  background:#65192d;color:#fff5e7;font:800 .82rem/1.35 system-ui,sans-serif;
-}
-@media(prefers-reduced-motion:reduce) {
- .personal-story-pin::before {filter:brightness(1.28) drop-shadow(0 0 5px #ff6d81);}
 }
 </style></head><body><div id="topo" tabindex="-1"></div><header class="portfolio-header"><nav class="wrap portfolio-nav" aria-label="Menu principal"><div class="portfolio-identity"><a class="brand" href="#inicio"><span class="monogram">B</span>Berta Batista</a><button id="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">Modo escuro</button></div><button class="mobile-menu-toggle" type="button" aria-controls="portfolio-nav-links" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><div class="navlinks" id="portfolio-nav-links"><div class="portfolio-menu"><a href="#sobre-mim">Sobre mim</a><a href="#habilidades">Competências</a><a href="#indicadores-resultados">Resultados</a><a href="#projetos">Projetos</a><a href="#gestao-mudancas">Gestão de mudanças</a><a href="https://www.linkedin.com/in/bertabatista/" target="_blank" rel="noreferrer">LinkedIn</a><a href="#contato">Contato</a></div></div></nav></header>
 <section class="hero-new" id="inicio"><div class="wrap hero-layout"><div class="hero-copy"><p class="eyebrow">Product Owner · Analista de Negócios</p><h1>Entendo o negócio<br><em>e estruturo <span class="bb-mark">soluções.<svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 Q90 -2 196 9" fill="none" stroke="#e7b94f" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1"/></svg></span></em></h1><p class="hero-summary"><span class="hero-ai-highlight">Do discovery à homologação: entendo o negócio, estruturo a solução e acompanho até o número mudar.</span></p><div class="hero-cta"><a class="primary-cta" href="#projetos">Conhecer projetos</a><a class="outline-cta" href="#contato">Entre em contato</a></div></div><div class="hero-orbit" id="hero-orbit">
