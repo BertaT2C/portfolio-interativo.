@@ -3884,7 +3884,7 @@ accessForm.addEventListener('submit',event=>{
  // directly during the visitor's gesture instead of waiting for iframe creation.
  let coffeePlayer = null, coffeePlayerReady = false, coffeeRequested = false;
  let coffeeFrame = null, coffeeApiFailed = false, coffeePrepared = false;
- let coffeeMutedFallback = false, coffeeTimer = 0;
+ let coffeeTimer = 0;
  const coffeeHint = document.createElement('p');
  coffeeHint.hidden = true;
  coffeeHint.setAttribute('role','status');
@@ -3894,30 +3894,19 @@ accessForm.addEventListener('submit',event=>{
   coffeeHint.hidden = !message;
   if (!music.contains(coffeeHint)) music.append(coffeeHint);
  }
- function tryMutedCoffee(player){
-  if (!coffeeRequested || coffeeMutedFallback) return;
-  coffeeMutedFallback = true;
-  clearTimeout(coffeeTimer);
-  player.mute();
-  player.playVideo();
-  showCoffeeHint('Toque no ícone de som do vídeo para ouvir a música.');
-  coffeeTimer = setTimeout(() => {
-   if (!coffeeRequested) return;
-   const state = player.getPlayerState();
-   if (state !== 1 && state !== 3) showCoffeeHint('Toque no play do próprio vídeo para iniciar a música.');
-  }, 4500);
- }
  function requestCoffeePlay(player){
   if (!coffeeRequested) return;
   clearTimeout(coffeeTimer);
-  coffeeMutedFallback = false;
   showCoffeeHint('');
+  player.setVolume(100);
   player.unMute();
   player.playVideo();
   coffeeTimer = setTimeout(() => {
-   if (!coffeeRequested || coffeeMutedFallback) return;
+   if (!coffeeRequested) return;
    const state = player.getPlayerState();
-   if (state !== 1 && state !== 3 && state !== 0) tryMutedCoffee(player);
+   if (state !== 1 && state !== 3 && state !== 0) {
+    showCoffeeHint('Toque no play do vídeo para ouvir a música.');
+   }
   }, 3500);
  }
  function createCoffeeFrame(autoplay = false){
@@ -3926,7 +3915,7 @@ accessForm.addEventListener('submit',event=>{
   frame.title = 'Coffee — versão instrumental por Bloom/Pool';
   const url = new URL('https://www.youtube-nocookie.com/embed/92RuVCTgSKk');
   url.search = new URLSearchParams({
-   autoplay: autoplay ? '1' : '0', playsinline: '1', rel: '0',
+   autoplay: autoplay ? '1' : '0', playsinline: '1', rel: '0', mute: '0',
    enablejsapi: '1', origin: location.origin
   }).toString();
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
@@ -3946,10 +3935,10 @@ accessForm.addEventListener('submit',event=>{
      coffeePlayerReady = true;
      if (coffeeRequested) requestCoffeePlay(event.target);
     },
-    onAutoplayBlocked(event){
+    onAutoplayBlocked(){
      if (!coffeeRequested) return;
-     if (!coffeeMutedFallback) tryMutedCoffee(event.target);
-     else showCoffeeHint('Toque no play do próprio vídeo para iniciar a música.');
+     clearTimeout(coffeeTimer);
+     showCoffeeHint('Toque no play do vídeo para ouvir a música.');
     },
     onStateChange(event){
      if (event.data === 1) {
@@ -4004,7 +3993,6 @@ accessForm.addEventListener('submit',event=>{
  function stopCoffee(){
   coffeeRequested = false;
   clearTimeout(coffeeTimer);
-  coffeeMutedFallback = false;
   showCoffeeHint('');
   if (coffeePlayerReady) coffeePlayer.pauseVideo();
   if (coffeeApiFailed) {
