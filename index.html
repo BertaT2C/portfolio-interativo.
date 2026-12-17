@@ -3853,13 +3853,7 @@ accessForm.addEventListener('submit',event=>{
  const music = document.createElement('div');
  music.className = 'personal-coffee-player';
  music.hidden = true;
- music.style.cssText = 'margin-top:12px;max-width:340px';
- const credit = document.createElement('a');
- credit.href = 'https://www.youtube.com/watch?v=92RuVCTgSKk';
- credit.target = '_blank';
- credit.rel = 'noopener noreferrer';
- credit.textContent = 'Coffee — instrumental cover por Bloom/Pool';
- credit.style.cssText = 'display:block;color:inherit;font-size:.78rem;margin-top:6px';
+ music.style.cssText = 'margin-top:12px;width:100%;max-width:100%;min-width:0';
  button.after(music);
  function startCoffee(){
   const frame = document.createElement('iframe');
@@ -3868,8 +3862,8 @@ accessForm.addEventListener('submit',event=>{
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.style.cssText = 'display:block;width:100%;height:200px;border:0;border-radius:10px';
-  music.replaceChildren(frame,credit);
+  frame.style.cssText = 'display:block;width:100%;max-width:100%;height:215px;min-height:200px;border:0;border-radius:10px';
+  music.replaceChildren(frame);
   music.hidden = false;
  }
  function stopCoffee(){
