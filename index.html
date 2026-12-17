@@ -3855,19 +3855,86 @@ accessForm.addEventListener('submit',event=>{
  music.hidden = true;
  music.style.cssText = 'margin-top:12px;width:100%;max-width:100%;min-width:0';
  button.after(music);
- function startCoffee(){
+ // Prepare the YouTube player before the tap, so playVideo can be sent
+ // directly during the visitor's gesture instead of waiting for iframe creation.
+ let coffeePlayer = null, coffeePlayerReady = false, coffeeRequested = false;
+ let coffeeFrame = null, coffeeApiFailed = false, coffeePrepared = false;
+ function createCoffeeFrame(autoplay = false){
   const frame = document.createElement('iframe');
+  frame.id = 'personal-coffee-video';
   frame.title = 'Coffee — versão instrumental por Bloom/Pool';
-  frame.src = 'https://www.youtube-nocookie.com/embed/92RuVCTgSKk?autoplay=1&playsinline=1&rel=0';
+  const url = new URL('https://www.youtube-nocookie.com/embed/92RuVCTgSKk');
+  url.search = new URLSearchParams({
+   autoplay: autoplay ? '1' : '0', playsinline: '1', rel: '0',
+   enablejsapi: '1', origin: location.origin
+  }).toString();
   frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
   frame.allowFullscreen = true;
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.style.cssText = 'display:block;width:100%;max-width:100%;height:215px;min-height:200px;border:0;border-radius:10px';
+  frame.src = url.href;
   music.replaceChildren(frame);
+  coffeeFrame = frame;
+  return frame;
+ }
+ function connectCoffeePlayer(){
+  if (coffeePlayer || coffeeApiFailed || !coffeeFrame || !window.YT?.Player) return;
+  coffeePlayer = new window.YT.Player(coffeeFrame, {
+   events: {
+    onReady(event){
+     coffeePlayerReady = true;
+     if (coffeeRequested) event.target.playVideo();
+    }
+   }
+  });
+ }
+ function prepareCoffee(){
+  if (coffeePrepared) return;
+  coffeePrepared = true;
+  createCoffeeFrame();
+  if (window.YT?.Player) { connectCoffeePlayer(); return; }
+  const previousReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function(){
+   if (typeof previousReady === 'function') previousReady();
+   connectCoffeePlayer();
+  };
+  const script = document.createElement('script');
+  script.src = 'https://www.youtube.com/iframe_api';
+  script.async = true;
+  script.addEventListener('error', () => {
+   coffeeApiFailed = true;
+   if (coffeeRequested) createCoffeeFrame(true);
+  }, {once:true});
+  document.head.append(script);
+ }
+ if ('IntersectionObserver' in window) {
+  const coffeeObserver = new IntersectionObserver(entries => {
+   if (entries.some(entry => entry.isIntersecting)) {
+    prepareCoffee();
+    coffeeObserver.disconnect();
+   }
+  }, {rootMargin:'1000px 0px'});
+  coffeeObserver.observe(section);
+ } else {
+  prepareCoffee();
+ }
+ function startCoffee(){
+  coffeeRequested = true;
   music.hidden = false;
+  prepareCoffee();
+  if (coffeeApiFailed) {
+   createCoffeeFrame(true);
+  } else if (coffeePlayerReady) {
+   coffeePlayer.playVideo();
+  }
  }
  function stopCoffee(){
-  music.replaceChildren();
+  coffeeRequested = false;
+  if (coffeePlayerReady) coffeePlayer.pauseVideo();
+  if (coffeeApiFailed) {
+   music.replaceChildren();
+   coffeeFrame = null;
+  }
   music.hidden = true;
  }
 
