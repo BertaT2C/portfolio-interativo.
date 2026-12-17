@@ -836,6 +836,20 @@ html{scroll-padding-top:var(--portfolio-header-height,74px)}
   box-shadow:0 4px 7px #112c2644
 }
 .sx-option:has(button[aria-pressed="true"]) .sx-orb{outline:2px solid #d7aa4f;outline-offset:1px}
+/* Gentle yellow attention cue around the two skill mode orbs. */
+#habilidades .sx-modes .sx-orb{
+  cursor:pointer;
+  box-shadow:0 0 0 3px #f6cf59aa,0 0 9px 3px #ffd54f80,0 4px 7px #112c2644;
+  animation:sx-orb-yellow-pulse 1.65s ease-in-out infinite;
+}
+@keyframes sx-orb-yellow-pulse{
+  0%,100%{box-shadow:0 0 0 2px #f6cf5955,0 0 5px 1px #ffd54f55,0 4px 7px #112c2644}
+  50%{box-shadow:0 0 0 3px #ffdc62,0 0 13px 5px #ffd54faa,0 4px 7px #112c2644}
+}
+@media(prefers-reduced-motion:reduce){
+  #habilidades .sx-modes .sx-orb{animation:none}
+}
+
 .sx-motion{flex:1 1 0;min-width:0;max-width:280px;margin-inline-end:auto;pointer-events:auto}
 .sx-option[hidden],.sx-motion[hidden]{display:none}
 .sx-btn{min-height:44px;padding:8px 14px;border:1px solid var(--line,#d9dfd4);border-radius:9px;background:var(--theme-surface,#f8f8f2);color:var(--ink,#173e35);font:700 .875rem Inter,Arial,sans-serif;cursor:pointer}
@@ -2959,6 +2973,7 @@ accessForm.addEventListener('submit',event=>{
   const panel = $('sx-panel'), glowButton = $('sx-glow');
   let glowEnabled = false;
   const modeButtons = [...section.querySelectorAll('.sx-modes [data-mode]')];
+  modeButtons.forEach(button => button.closest('.sx-option').querySelector('.sx-orb')?.addEventListener('click', () => button.click()));
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const interaction = $('sx-interact');
   const compactSkills = matchMedia('(max-width: 760px)');
