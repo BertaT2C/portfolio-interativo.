@@ -3884,6 +3884,42 @@ accessForm.addEventListener('submit',event=>{
  // directly during the visitor's gesture instead of waiting for iframe creation.
  let coffeePlayer = null, coffeePlayerReady = false, coffeeRequested = false;
  let coffeeFrame = null, coffeeApiFailed = false, coffeePrepared = false;
+ let coffeeMutedFallback = false, coffeeTimer = 0;
+ const coffeeHint = document.createElement('p');
+ coffeeHint.hidden = true;
+ coffeeHint.setAttribute('role','status');
+ coffeeHint.style.cssText = 'font-size:.78rem;line-height:1.35;margin:6px 0 0;color:inherit';
+ function showCoffeeHint(message){
+  coffeeHint.textContent = message;
+  coffeeHint.hidden = !message;
+  if (!music.contains(coffeeHint)) music.append(coffeeHint);
+ }
+ function tryMutedCoffee(player){
+  if (!coffeeRequested || coffeeMutedFallback) return;
+  coffeeMutedFallback = true;
+  clearTimeout(coffeeTimer);
+  player.mute();
+  player.playVideo();
+  showCoffeeHint('Toque no ícone de som do vídeo para ouvir a música.');
+  coffeeTimer = setTimeout(() => {
+   if (!coffeeRequested) return;
+   const state = player.getPlayerState();
+   if (state !== 1 && state !== 3) showCoffeeHint('Toque no play do próprio vídeo para iniciar a música.');
+  }, 4500);
+ }
+ function requestCoffeePlay(player){
+  if (!coffeeRequested) return;
+  clearTimeout(coffeeTimer);
+  coffeeMutedFallback = false;
+  showCoffeeHint('');
+  player.unMute();
+  player.playVideo();
+  coffeeTimer = setTimeout(() => {
+   if (!coffeeRequested || coffeeMutedFallback) return;
+   const state = player.getPlayerState();
+   if (state !== 1 && state !== 3 && state !== 0) tryMutedCoffee(player);
+  }, 3500);
+ }
  function createCoffeeFrame(autoplay = false){
   const frame = document.createElement('iframe');
   frame.id = 'personal-coffee-video';
@@ -3908,7 +3944,19 @@ accessForm.addEventListener('submit',event=>{
    events: {
     onReady(event){
      coffeePlayerReady = true;
-     if (coffeeRequested) event.target.playVideo();
+     if (coffeeRequested) requestCoffeePlay(event.target);
+    },
+    onAutoplayBlocked(event){
+     if (!coffeeRequested) return;
+     if (!coffeeMutedFallback) tryMutedCoffee(event.target);
+     else showCoffeeHint('Toque no play do próprio vídeo para iniciar a música.');
+    },
+    onStateChange(event){
+     if (event.data === 1) {
+      clearTimeout(coffeeTimer);
+      if (!coffeeRequested) { event.target.pauseVideo(); return; }
+      showCoffeeHint(event.target.isMuted() ? 'Toque no ícone de som do vídeo para ouvir a música.' : '');
+     }
     }
    }
   });
@@ -3950,11 +3998,14 @@ accessForm.addEventListener('submit',event=>{
   if (coffeeApiFailed) {
    createCoffeeFrame(true);
   } else if (coffeePlayerReady) {
-   coffeePlayer.playVideo();
+   requestCoffeePlay(coffeePlayer);
   }
  }
  function stopCoffee(){
   coffeeRequested = false;
+  clearTimeout(coffeeTimer);
+  coffeeMutedFallback = false;
+  showCoffeeHint('');
   if (coffeePlayerReady) coffeePlayer.pauseVideo();
   if (coffeeApiFailed) {
    music.replaceChildren();
