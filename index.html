@@ -1352,7 +1352,32 @@ main .eyebrow,.hero-copy .eyebrow{font-size:var(--portfolio-label)}
 .dock-flyer {position:absolute;pointer-events:none;z-index:60;display:block;}
 .dock-flyer svg {display:block;width:100%;height:auto;filter:drop-shadow(0 2px 3px #102f2780);}
 @media(max-width:760px) {
- #destaques #open-import #import-open-details {inset:auto 0 0;width:100%;height:60px;}
+ /* Mobile: keep the invitation, three illustrations and play control in separate rows. */
+ #destaques #open-import.audit-cover.process-cover {
+  display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto auto auto;align-content:start;align-items:center;
+  justify-items:stretch;gap:16px;padding:54px 12px 14px;
+  min-height:0;height:auto;aspect-ratio:auto;
+ }
+ #destaques #open-import .dock-trigger {
+  position:relative;inset:auto;grid-column:1;grid-row:1;
+  width:100%;max-width:100%;min-width:0;justify-self:start;padding:0 4px;
+ }
+ #destaques #open-import .dock-trigger .interaction-orb {flex:0 0 32px;}
+ #destaques #open-import .dock-trigger .chat-invite-copy {min-width:0;overflow-wrap:anywhere;}
+ #destaques #open-import .dock-interaction {
+  grid-column:1;grid-row:2;width:100%;min-width:0;max-width:none;
+  margin:0 0 20px;gap:5px;padding-bottom:12px;align-self:center;
+ }
+ #destaques #open-import .import-cover-stage {min-width:0;}
+ #destaques #open-import #import-open-details {
+  position:relative;inset:auto;grid-column:1;grid-row:3;
+  width:auto;height:auto;min-height:60px;justify-self:end;padding:0 4px;
+  display:flex;align-items:center;justify-content:flex-end;
+ }
+ #destaques #open-import #import-open-details .video-play {
+  position:static;inset:auto;transform:none;width:auto;
+ }
 }
 @media(prefers-reduced-motion:reduce) {
  .dock-trigger:not([aria-disabled]) .interaction-orb,.dock-interaction.is-processing .dock-db-scan {animation:none;}
